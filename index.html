@@ -2750,7 +2750,11 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 #adminMoveDialog142::backdrop{background:#193d5880;}
 #adminMoveDialog142 select{width:100%;min-width:0;appearance:auto;background:#F3F9FE;border:1px solid #C4DCEB;border-radius:8px;padding:8px;color:#193D58;}
 #adminMoveDialog142 button:disabled{opacity:.55;cursor:not-allowed;}
-</style></head>
+</style><style id="party144-style">
+#registrationEntry144[hidden]{display:none!important}#registrationEntry144{max-width:1660px!important}#privacyConsentCard{padding:clamp(18px,3vw,34px)!important;max-width:1020px;margin:auto;display:flex;flex-direction:column;gap:18px;color:#193d58}#entryTitle144{font-size:clamp(23px,3vw,30px);font-weight:800;color:#214d70;text-align:center;letter-spacing:.08em}.entry-section144{border-bottom:1px solid #cbdfea;padding-bottom:15px;line-height:1.8;font-size:16px}.entry-section144 h3{font-weight:800;color:#214d70;margin-bottom:6px;font-size:17px}.entry-section144 li{margin:6px 0;padding-left:2em;text-indent:-2em}.entry-emphasis144{color:#a23b28!important;font-weight:800;background:#fff0d7;padding:1px 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.entry-actions144{display:flex;flex-direction:column;gap:14px;align-items:center}.entry-actions144 label{display:flex;align-items:flex-start;gap:10px;background:#e6f1fa;border:1px solid #b5d4e7;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;width:100%}.entry-actions144 input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#397da8}.entry-actions144 button{background:linear-gradient(135deg,#4c91ba,#28688f)!important;color:#fff!important;border-radius:12px;padding:13px 24px;font-weight:800;font-size:17px;min-width:min(100%,300px);box-shadow:0 3px 10px #28688f30;cursor:pointer}.entry-actions144 button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}.entry-actions144 button:focus-visible{outline:3px solid #214d70;outline-offset:3px}.entry-actions144 button span{margin-left:8px}#mainWorkspace:has(#consentLockOverlay.hidden):has(#registrationFormSection.hidden){display:none!important}
+.fee-toolbar144{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}.fee-toolbar144 label{font-weight:700}.fee-toolbar144 select,.fee-unit-select144{background:white;border:1px solid #a9cce4;border-radius:8px;padding:8px;color:#193d58;max-width:100%}.fee-toolbar144 button{padding:10px 14px;border:1px solid #397da8;border-radius:9px;background:#397da8;color:white;font-weight:700;cursor:pointer}.fee-toolbar144 button:first-of-type{background:#e6f1fa;color:#285d85;border-color:#bcd4e7}.fee-toolbar144 button:disabled{opacity:.45;cursor:not-allowed}.fee-cards144{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.fee-cards144>div{background:#f3f9fe;border:1px solid #cbdfea;border-radius:10px;padding:12px}.fee-cards144 strong{display:block;color:#285d85;font-size:24px}.fee-table144{overflow:auto;border:1px solid #cbdfea;border-radius:10px;background:white}.fee-table144 table{width:100%;min-width:690px;text-align:left}.fee-table144 th,.fee-table144 td{padding:10px;border-bottom:1px solid #dceaf4;vertical-align:middle}.fee-table144 th{background:#e6f1fa;color:#214d70}.fee-table144 .fee-sign144{min-width:120px;height:46px}.fee-table144 .fee-warn144{color:#a23b28;font-size:12px;display:block}.fee-table144 .fee-total144{font-weight:800;background:#e6f1fa}.fee-table144 .fee-unit-header144{background:#f0f6fa;font-weight:700;color:#214d70}
+</style>
+</head>
 <body data-page="register" class="min-h-screen flex flex-col">
 
 
@@ -2837,29 +2841,25 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
   <!-- 分頁一：事先報名與選位                                                  -->
   <!-- ===================================================================== -->
   <div id="page-register" class="flex-1 flex flex-col">
-    <!-- 隱私權與個資同意宣告條 -->
-    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-5">
-      <div id="privacyConsentCard" class="p-5 rounded-2xl bg-[#FFFFFF] border-2 border-[#D9B89C] shadow-sm flex flex-col gap-4">
-        <div class="space-y-1">
-          <div class="text-sm font-bold text-[#A85D55] tracking-wide">【個人資料蒐集與使用告知事項】</div>
-          <p class="text-base text-[#193D58] font-medium leading-relaxed">
-            本表單資料僅用於長庚科大旺年會聯繫及活動規劃、安排，不作其他用途。
-          </p>
+    <!-- 報名入口：明確同意後整區移除，不保留空白 -->
+    <div id="registrationEntry144" class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-5">
+      <section id="privacyConsentCard" aria-labelledby="entryTitle144">
+        <h2 id="entryTitle144" class="serif-title">旺年會報名須知</h2>
+        <div class="entry-section144">
+          <h3>【報名注意事項】</h3>
+          <ol>
+            <li>一、請務必填寫真實且正確的報名資料。旺年會<strong class="entry-emphasis144">當日須憑本人職員證領取獎項</strong>，若報名資料與本人身分不符，將影響得獎及領獎權益。</li>
+            <li>二、請妥善保管報名憑證及<strong class="entry-emphasis144">專屬取消碼</strong>，報名者可於開放選位期間憑取消碼自行取消報名或更換座位，請勿任意提供他人。</li>
+            <li>三、如代他人報名，請事先取得被代報名者及相關陪同者之同意，並確認所填寫資料之正確性，不得擅自冒用他人身分報名。</li>
+          </ol>
         </div>
-        <label class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#F9F1EE] border border-[#E5C6BE] cursor-pointer select-none shrink-0 hover:bg-[#F4E6E1] transition" style="align-self:flex-start">
-          <input id="privacyConsentCheckbox" type="checkbox" onchange="handlePrivacyConsentChange()"
-            class="w-5 h-5 accent-[#397DA8] rounded cursor-pointer" />
-          <span class="text-base font-bold text-[#8C534C]">我同意上述個資使用方式</span>
-        </label>
-        <div class="space-y-1" style="border-top:1px solid #D5E7F2;padding-top:14px">
-          <div class="text-sm font-bold text-[#A85D55] tracking-wide">【座位安排原則】</div>
-          <p class="text-base text-[#193D58] font-medium leading-relaxed">為妥善運用旺年會席次及維持各桌座位安排之完整性，報名截止後，福委會保有座位調整及併桌安排的權利。</p>
+        <div class="entry-section144"><h3>【個人資料蒐集與使用告知事項】</h3><p>本系統所蒐集之個人資料，僅供長庚科技大學福委會辦理本次旺年會之報名管理、活動聯繫、座位安排、報到、抽獎、領獎資格核對及相關費用收取等事務使用，不作其他用途。</p></div>
+        <div class="entry-section144"><h3>【座位安排原則】</h3><p>為有效運用旺年會席次及維持各桌座位安排之完整性，報名截止後，福委會保留視實際報名情形進行座位調整及併桌安排之權利，敬請同仁理解與配合。</p></div>
+        <div class="entry-actions144">
+          <label for="privacyConsentCheckbox"><input id="privacyConsentCheckbox" type="checkbox" onchange="handlePrivacyConsentChange()" autocomplete="off" /><span>本人已詳閱並同意上述事項，並確認如代他人報名，已取得相關當事人之同意。</span></label>
+          <button id="btnEnterRegistration144" type="button" onclick="enterRegistration144()" disabled>同意並進入報名系統 <span aria-hidden="true">›</span></button>
         </div>
-        <label class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#F9F1EE] border border-[#E5C6BE] cursor-pointer select-none" style="align-self:flex-start">
-          <input id="seatArrangementConsentCheckbox" type="checkbox" onchange="handlePrivacyConsentChange()" class="w-5 h-5 accent-[#397DA8] shrink-0" />
-          <span class="text-base font-bold text-[#8C534C]">我已閱讀並同意上述座位安排原則</span>
-        </label>
-      </div>
+      </section>
     </div>
 
     <!-- 主內容雙欄工作區 -->
@@ -3524,6 +3524,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <button type="button" id="btnToggleRegOpen" onclick="openPhaseControl()" aria-pressed="false">活動開放控制</button>
         <button type="button" id="tabAdminData" onclick="showAdminPanel('data')" aria-pressed="true">報名與候補管理</button>
         <button type="button" id="tabAdminVeg143" onclick="showAdminPanel('veg')" aria-pressed="false">🌱 素食餐點統計</button>
+        <button type="button" id="tabAdminFee144" onclick="showAdminPanel('fee')" aria-pressed="false">各單位繳費簽收名冊</button>
       </div>
       <div id="phaseControlModal" class="admin-content hidden">
         <h2>活動開放控制</h2>
@@ -3562,6 +3563,15 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <div id="vegCards143" class="veg-cards143"></div>
         <div class="veg-table143"><table><thead><tr><th>桌號</th><th>桌別</th><th>素食座位號</th><th>素食餐數</th></tr></thead><tbody id="vegRows143"></tbody></table></div>
         <p class="admin-subtitle">配送表僅包含桌號、桌別、座位及餐數，不含姓名、帳號或聯絡資料。報名截止及併桌完成後，請重新匯出最終版本。</p>
+      </section>
+      <section id="adminFeePanel144" class="admin-content hidden" aria-labelledby="feeTitle144">
+        <h2 id="feeTitle144">各單位繳費統計與簽收名冊</h2>
+        <p class="admin-subtitle">只列正式報名且應收金額大於 0 元的教職員，每位同仁僅列一次。依服務單位（非入座桌別）分組；多單位或查無單位者請先指定唯一收費單位。</p>
+        <div class="fee-toolbar144"><label for="feeUnit144">收費單位</label><select id="feeUnit144" onchange="renderFee144()"><option value="">全部單位</option></select><button type="button" id="feeRefresh144" onclick="refreshFee144()">重新讀取雲端資料</button><button type="button" id="feeCSV144" onclick="exportFee144('csv')" disabled>下載名冊 Excel（CSV）</button><button type="button" id="feePrint144" onclick="exportFee144('print')" disabled>列印／另存 PDF 簽收名冊</button></div>
+        <p id="feeStatus144" role="status" aria-live="polite" class="admin-subtitle">尚未取得雲端確認。</p>
+        <div id="feeCards144" class="fee-cards144"></div>
+        <div class="fee-table144"><table><thead><tr><th>序號</th><th>收費單位</th><th>教職員姓名</th><th>收費人數</th><th>應收金額</th><th>本人繳費簽名</th></tr></thead><tbody id="feeRows144"></tbody></table></div>
+        <p class="admin-subtitle">單位指定僅於本次管理員登入期間有效，不會改寫正式報名資料。下載前重新查驗雲端；簽名欄保持空白，供紙本繳費時親簽。名冊僅供授權收費人員使用，請妥善保管。</p>
       </section>
     </div>
   </div>
@@ -3934,7 +3944,7 @@ function phaseOpen(config,key,now=Date.now()){
     const time127=v=>{const ms=typeof v==='number'?v:v?.toMillis?.();return Number.isFinite(ms)&&ms>0?new Date(ms).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'未記錄';};
     const registrationTime129=r=>r.registeredAt?time127(r.registeredAt):time127(r.createdAt)+'（裝置時間）';
     function adminStatus127(){const el=document.getElementById('adminCloudStatus127');if(!el)return;const fmt=(x)=>x.state==='ok'?`已確認 ${x.count} 筆｜${time127(x.at)}`:x.state==='error'?`讀取失敗（${x.code}）`:'尚未取得伺服器確認';el.textContent=`場次：正式活動\n資料路徑：artifacts/${appId}/public/data/private_registrations\n報名：${fmt(adminSync127.regs)}　候補：${fmt(adminSync127.waitlist)}`;}
-    function stopAdminDataListeners(){++adminSyncGeneration127;if(unsubAdminRegs)unsubAdminRegs();if(unsubAdminWaitlist)unsubAdminWaitlist();unsubAdminRegs=unsubAdminWaitlist=null;adminSync127={regs:{state:'idle'},waitlist:{state:'idle'}};adminStatus127();renderVeg143();}
+    function stopAdminDataListeners(){++adminSyncGeneration127;if(unsubAdminRegs)unsubAdminRegs();if(unsubAdminWaitlist)unsubAdminWaitlist();unsubAdminRegs=unsubAdminWaitlist=null;adminSync127={regs:{state:'idle'},waitlist:{state:'idle'}};adminStatus127();renderVeg143();invalidateFee144();}
     function applyAdminSnapshot127(kind,snap){const rows=snap.docs.map(x=>({...x.data(),_docId:x.id})).sort((a,b)=>(b.registeredAt?.toMillis?.()??b.createdAt??0)-(a.registeredAt?.toMillis?.()??a.createdAt??0));if(kind==='regs'){adminRegistrations=rows;for(const id of selected129)if(!rows.some(r=>r._docId===id))selected129.delete(id);}else adminWaitlist=rows;adminSync127[kind]={state:'ok',count:rows.length,at:Date.now()};adminStatus127();renderAdminDashboard();}
     function adminFailure127(kind,e){adminSync127[kind]={state:'error',code:e?.code||e?.message||'unknown'};if(kind==='regs')adminRegistrations=[];else adminWaitlist=[];adminStatus127();renderAdminDashboard();console.error('Admin '+kind,e);}
     function subscribeAdminData(){stopAdminDataListeners();if(!isAdminAuthenticated)return;const gen=adminSyncGeneration127,uid=auth.currentUser?.uid;const current=()=>gen===adminSyncGeneration127&&isAdminAuthenticated&&auth.currentUser?.uid===uid;const watch=(kind,ref)=>onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(!current())return;if(snap.metadata.fromCache||snap.metadata.hasPendingWrites){adminSync127[kind]={state:'idle'};adminStatus127();renderAdminDashboard();return;}applyAdminSnapshot127(kind,snap);},e=>{if(current())adminFailure127(kind,e);});unsubAdminRegs=watch('regs',regCollection52());unsubAdminWaitlist=watch('waitlist',collection(db,'artifacts',appId,'public','data','waitlist_entries'));adminStatus127();}
@@ -4124,7 +4134,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     // V11.4: one owner of the sign-in transition; never initialize twice for the same transition.
     let manualAdminLogin52=false, handledAuthUid52=null, authEpoch52=0;
-    function resetAuthViews52(){closeAdminMove142();selected129.clear();ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
+    function resetAuthViews52(){feeOverrides144.clear();closeAdminMove142();selected129.clear();ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
     }
     function adminDiagnostic52(message){
@@ -4209,7 +4219,7 @@ function phaseOpen(config,key,now=Date.now()){
       document.getElementById('btnOpenWaitlist').disabled=!isRegistrationOpen;
       document.getElementById('btnSubmitWaitlist').disabled=!isRegistrationOpen;
       for(const k of Object.keys(PHASE_LABELS)){const e=document.getElementById('phaseState-'+k);if(e)e.textContent=phaseStatus(k);}
-      updateWorkspaceAvailability();updateLotteryAccess();renderVeg143();
+      updateWorkspaceAvailability();updateLotteryAccess();renderVeg143();syncFee144();
     }
     function subscribeBanquetConfig(){
       if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);
@@ -4224,17 +4234,17 @@ function phaseOpen(config,key,now=Date.now()){
     setInterval(()=>{refreshPhaseAccess();if(!isCloudConnected||!configReady)updateWorkspaceAvailability();},1000);
     let adminPanel='data';
     window.showAdminPanel=function(panel){
-      if(!isAdminAuthenticated||!['phase','data','veg'].includes(panel))return;
+      if(!isAdminAuthenticated||!['phase','data','veg','fee'].includes(panel))return;
       if(phaseBusy && panel!==adminPanel)return showToast('時程設定正在儲存，請完成後再切換。');
       adminPanel=panel;
-      for(const [key,id,btn] of [['phase','phaseControlModal','btnToggleRegOpen'],['data','adminDataPanel','tabAdminData'],['veg','adminVegPanel143','tabAdminVeg143']]){
+      for(const [key,id,btn] of [['phase','phaseControlModal','btnToggleRegOpen'],['data','adminDataPanel','tabAdminData'],['veg','adminVegPanel143','tabAdminVeg143'],['fee','adminFeePanel144','tabAdminFee144']]){
         document.getElementById(id).classList.toggle('hidden',panel!==key);
         document.getElementById(btn).setAttribute('aria-pressed',String(panel===key));
       }
       if(panel==='phase'){
         document.getElementById('phaseLoading').hidden=configReady;
         if(configReady)renderPhaseEditor();else document.getElementById('phaseEditor').replaceChildren();
-      }else if(panel==='veg'){renderVeg143();void refreshVeg143();}else{document.getElementById('adminSearchInput').value='';void loadAdminData();}
+      }else if(panel==='veg'){renderVeg143();void refreshVeg143();}else if(panel==='fee'){renderFee144();void refreshFee144();}else{document.getElementById('adminSearchInput').value='';void loadAdminData();}
     };
     window.openPhaseControl=function(){if(!isAdminAuthenticated||isLotterySpinning)return;showAdminPanel('phase');};
     function renderPhaseEditor(){
@@ -4286,13 +4296,17 @@ function phaseOpen(config,key,now=Date.now()){
     }
 
     // ==================== 個資同意與開放狀態控制 ====================
-    window.handlePrivacyConsentChange = function() {
-      updateWorkspaceAvailability();
+    let entryAccepted144=false;
+    window.handlePrivacyConsentChange=function(){updateWorkspaceAvailability();};
+    window.enterRegistration144=function(){
+      if(!document.getElementById('privacyConsentCheckbox').checked||!isCloudConnected||!configReady||!isRegistrationOpen)return;
+      entryAccepted144=true;updateWorkspaceAvailability();window.scrollTo({top:0,behavior:'instant'});
     };
-
-    function registrationConsent142(){return Boolean(document.getElementById('privacyConsentCheckbox')?.checked&&document.getElementById('seatArrangementConsentCheckbox')?.checked);}
+    function registrationConsent142(){return entryAccepted144;}
     function updateWorkspaceAvailability() {
       const consented = registrationConsent142();
+      document.getElementById('registrationEntry144').hidden=consented;
+      document.getElementById('btnEnterRegistration144').disabled=consented||!document.getElementById('privacyConsentCheckbox').checked||!isCloudConnected||!configReady||!isRegistrationOpen;
       const overlay = document.getElementById("consentLockOverlay");
       const formSec = document.getElementById("registrationFormSection");
       const seatSec = document.getElementById("seatSelectionSection");
@@ -4323,11 +4337,9 @@ function phaseOpen(config,key,now=Date.now()){
       }
 
       if (!consented) {
-        overlay.classList.remove("hidden");
+        overlay.classList.add("hidden");
         formSec.classList.add("hidden");
         seatSec.classList.add("hidden");
-        document.getElementById("lockOverlayTitle").textContent = "請先勾選上方兩項同意聲明";
-        document.getElementById("lockOverlayDesc").textContent = "同意個資使用及座位安排原則後，即可開始填寫報名資料及選位。";
         return;
       }
 
@@ -6322,12 +6334,14 @@ function phaseOpen(config,key,now=Date.now()){
 
     // ==================== 線上候補登記 ====================
     window.openWaitlistModal = function() {
+      if(!registrationConsent142()){switchMainPage('register');return showToast('請先閱讀報名須知並點選「同意並進入報名系統」。');}
       if(!phaseAllowed("registration"))return showToast("目前未開放候補登記。");
       if (!isCloudConnected) return showToast("雲端資料庫尚未連線，請稍後再試。");
       document.getElementById("waitlistModal").classList.remove("hidden");
     };
 
     window.submitWaitlistEntry = async function() {
+      if(!registrationConsent142())return showToast('請先同意報名須知。');
       if(!phaseAllowed("registration"))return showToast("目前未開放候補登記。");
       const fAcc = document.getElementById("wlFAccount").value.trim().toUpperCase();
       const name = document.getElementById("wlName").value.trim();
@@ -6420,7 +6434,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(maintenance129||adminMoveBusy142)return showToast('管理作業進行中，請待作業完成');closeAdminMove142();selected129.clear();
       ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       if(isLotterySpinning||prizeSaving) return showToast("請等待本輪操作完成。");
-      stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;
+      feeOverrides144.clear();stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;
       updateLotteryAccess();renderLotteryPage();
       closeModal("clearWinnersConfirmModal");closeModal("adminDashboardModal");closeModal("phaseControlModal");configReady=false;phaseConfig=null;if(unsubConfig)unsubConfig();refreshPhaseAccess(true);
       try {
@@ -6530,6 +6544,7 @@ function phaseOpen(config,key,now=Date.now()){
 
       renderAdminTable();
       renderVeg143();
+      syncFee144();
     }
 
     window.renderAdminTable = function() {
@@ -7004,6 +7019,90 @@ function phaseOpen(config,key,now=Date.now()){
         if(mode==='csv'){const url=URL.createObjectURL(new Blob([vegCSVContent143(d)],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download=`長庚科大116年旺年會_素食餐點配送表_${date}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);showToast('已匯出最新素食餐點配送表（'+d.total+'份）。');}
         else if(!popup.closed){popup.document.open();popup.document.write(`<!doctype html><html lang="zh-TW"><meta charset="utf-8"><title>旺年會素食餐點配送表</title><style>body{font-family:system-ui,sans-serif;margin:28px;color:#173e55}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #9ca9a4;padding:10px;text-align:left}th,.veg-total143{background:#e9f0ea;font-weight:bold}td:last-child{text-align:right}tr{break-inside:avoid}thead{display:table-header-group}@media print{body{margin:0}}@page{size:A4;margin:15mm}</style><body><h1>長庚科技大學116年旺年會｜素食餐點配送表</h1><p>匯出時間：${escapeHtml(time127(now.getTime()))}（臺灣）</p><p>素食專桌 ${d.dedicated} 份｜其他桌個別素食 ${d.individual} 份｜合計 ${d.total} 份</p><table><thead><tr><th>桌號</th><th>桌別</th><th>素食座位號</th><th>素食餐數</th></tr></thead><tbody>${vegRowsHTML143(d)}</tbody></table><p>依正式報名及最新座位統計；不含候補及不佔位嬰幼兒。</p></body></html>`);popup.document.close();popup.focus();popup.print();}
       }catch(e){if(popup&&!popup.closed)popup.close();showToast('無法匯出素食配送表：'+(e.code||e.message),8000);}finally{vegBusy143=false;renderVeg143();}
+    };
+
+    // V11.44: read-only payment roster. Affiliation is never inferred from a seat.
+    const feePending144='__pending__';
+    const feeOverrides144=new Map();
+    const feeKnownUnits144=()=>[...new Set(Object.values(STAFF_DIRECTORY).flat().filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-TW'));
+    let feeData144=null,feeStamp144=null,feeGeneration144=0,feeBusy144=false,feeError144='';
+    const feeMoney144=n=>'NT$ '+n.toLocaleString('zh-TW');
+    const feeUnitLabel144=u=>u===feePending144?'待確認收費單位':u;
+    function feeKey144(r){return String(r._docId||r.regId||r.fAccount);}
+    async function buildFee144(regs){
+      const seen=new Set();
+      const rows=await Promise.all(regs.map(async r=>{
+        const amount=r.totalAmount??0;
+        if(!Number.isSafeInteger(amount)||amount<0)throw Error('正式報名中有無效的應收金額，請先核對報名總表。');
+        if(amount===0)return null;
+        const id=feeKey144(r), account=String(r.fAccount||'').trim().toUpperCase();
+        if(!id||!account||seen.has(account))throw Error('收費紀錄缺少識別資料或有重複 F 帳號，請先核對報名總表。');seen.add(account);
+        const guests=(r.guests||[]).filter(g=>Number(g.fee)>0);
+        const name=String(r.name||'').trim();if(!name)throw Error('收費紀錄缺少教職員姓名。');
+        const units=[...new Set(STAFF_DIRECTORY[await staffHash(name)]||[])].filter(Boolean);
+        const override=feeOverrides144.get(id);
+        const unit=override||(units.length===1?units[0]:feePending144);
+        return {id,name,unit,units,amount,count:guests.length};
+      }));
+      return rows.filter(Boolean).sort((a,b)=>(a.unit===feePending144)-(b.unit===feePending144)||a.unit.localeCompare(b.unit,'zh-TW')||a.name.localeCompare(b.name,'zh-TW')||a.id.localeCompare(b.id));
+    }
+    function invalidateFee144(){++feeGeneration144;feeStamp144=null;feeData144=null;feeError144='';renderFee144();}
+    function feeReady144(){return isAdminAuthenticated&&isCloudConnected&&adminSync127.regs.state==='ok';}
+    function syncFee144(){
+      if(!feeReady144()){if(feeData144||feeStamp144)invalidateFee144();else renderFee144();return;}
+      if(adminPanel!=='fee')return;
+      const stamp=adminRegistrations;if(feeStamp144===stamp)return;
+      feeStamp144=stamp;feeData144=null;feeError144='';const gen=++feeGeneration144;
+      renderFee144();buildFee144(stamp).then(rows=>{if(gen!==feeGeneration144||!feeReady144())return;feeData144=rows;renderFee144();}).catch(e=>{if(gen!==feeGeneration144)return;feeError144=e.message;renderFee144();});
+    }
+    function feeSummary144(rows){return {people:rows.length,count:rows.reduce((n,r)=>n+r.count,0),amount:rows.reduce((n,r)=>n+r.amount,0)};}
+    function feeSelected144(rows,unit){return unit?rows.filter(r=>r.unit===unit):rows;}
+    function feeSelectHTML144(r){
+      const choices=feeKnownUnits144();if(r.unit!==feePending144&&!choices.includes(r.unit))choices.push(r.unit);
+      const opts=[`<option value="${feePending144}" ${r.unit===feePending144?'selected':''}>待確認</option>`,...choices.map(u=>`<option value="${escapeHtml(u)}" ${r.unit===u?'selected':''}>${escapeHtml(u)}</option>`)].join('');
+      return `<select class="fee-unit-select144" aria-label="${escapeHtml(r.name)}的收費單位" data-fee-id="${escapeHtml(r.id)}" onchange="setFeeUnit144(this.dataset.feeId,this.value)">${opts}</select>${r.units.length>1?`<small class="fee-warn144">對照單位：${escapeHtml(r.units.join('、'))}</small>`:r.units.length===0?'<small class="fee-warn144">查無對照單位</small>':''}`;
+    }
+    window.setFeeUnit144=function(id,unit){
+      if(!feeReady144()||feeBusy144||!feeData144?.some(r=>r.id===id))return;
+      if(unit!==feePending144&&!feeKnownUnits144().includes(unit))return;
+      feeOverrides144.set(id,unit);feeStamp144=null;syncFee144();
+    };
+    function renderFee144(){
+      const panel=document.getElementById('adminFeePanel144');if(!panel)return;
+      const select=document.getElementById('feeUnit144'),status=document.getElementById('feeStatus144'),cards=document.getElementById('feeCards144'),body=document.getElementById('feeRows144');
+      const exports=['feeCSV144','feePrint144'].map(id=>document.getElementById(id));exports.forEach(b=>b.disabled=true);
+      document.getElementById('feeRefresh144').disabled=!isAdminAuthenticated||feeBusy144;select.disabled=feeBusy144||!feeData144;
+      if(!feeReady144()||!feeData144){status.textContent=feeError144||(!feeReady144()?'尚未取得完整雲端確認，請重新讀取。':'正在比對服務單位…');cards.replaceChildren();body.replaceChildren();if(!isAdminAuthenticated){select.replaceChildren(new Option('全部單位',''));}return;}
+      const previous=select.value;const groups=[...new Set(feeData144.map(r=>r.unit))];
+      select.replaceChildren(new Option('全部單位',''),...groups.map(u=>new Option(feeUnitLabel144(u)+'（'+feeData144.filter(r=>r.unit===u).length+'人）',u)));
+      select.value=groups.includes(previous)?previous:'';
+      const rows=feeSelected144(feeData144,select.value),sum=feeSummary144(rows),pending=feeData144.filter(r=>r.unit===feePending144).length;
+      status.textContent=(feeBusy144?'正在查驗最新雲端報名…':'已同步正式報名｜')+(pending?` 尚有 ${pending} 位待確認收費單位，請指定後再分發名冊。`:' 收費單位已完成分組。');
+      cards.innerHTML=[['應繳費教職員',sum.people+' 人'],['付費陪同者',sum.count+' 人'],['應收總金額',feeMoney144(sum.amount)]].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
+      let last='',n=0;body.innerHTML=rows.map(r=>{const group=r.unit!==last?`<tr class="fee-unit-header144"><td colspan="6">${escapeHtml(feeUnitLabel144(r.unit))}｜${feeSummary144(rows.filter(x=>x.unit===r.unit)).people} 人｜${feeMoney144(feeSummary144(rows.filter(x=>x.unit===r.unit)).amount)}</td></tr>`:'';last=r.unit;return group+`<tr><td>${++n}</td><td>${feeSelectHTML144(r)}</td><td><strong>${escapeHtml(r.name)}</strong></td><td>${r.count}</td><td>${feeMoney144(r.amount)}</td><td class="fee-sign144"></td></tr>`;}).join('')+(rows.length?`<tr class="fee-total144"><td colspan="3">合計 ${sum.people} 位教職員</td><td>${sum.count}</td><td>${feeMoney144(sum.amount)}</td><td></td></tr>`:'<tr><td colspan="6">目前沒有需要額外繳費的正式報名紀錄。</td></tr>');
+      if(feeBusy144)body.querySelectorAll('select').forEach(x=>x.disabled=true);exports.forEach(b=>b.disabled=feeBusy144||!rows.length||rows.some(r=>r.unit===feePending144));
+    }
+    window.refreshFee144=async function(){if(!isAdminAuthenticated||feeBusy144)return;feeBusy144=true;renderFee144();try{await loadAdminData();}catch(e){showToast('重新讀取繳費名冊失敗：'+(e.code||e.message));}finally{feeBusy144=false;syncFee144();renderFee144();}};
+    async function fetchFee144(){
+      require52(isAdminAuthenticated&&auth.currentUser&&!auth.currentUser.isAnonymous,'請先登入管理員後台');const uid=auth.currentUser.uid;
+      const rs=await getDocsFromServer(regCollection52());require52(isAdminAuthenticated&&auth.currentUser?.uid===uid,'管理員已登出');require52(!rs.metadata.fromCache&&!rs.metadata.hasPendingWrites,'尚未取得伺服器確認');
+      const rows=await buildFee144(rs.docs.map(x=>({...x.data(),_docId:x.id})));require52(isAdminAuthenticated&&auth.currentUser?.uid===uid,'管理員已登出');return rows;
+    }
+    function feeCSV144(rows){const sum=feeSummary144(rows);const data=[['序號','收費單位','教職員姓名','付費陪同者人數','應收金額（元）','本人繳費簽名'],...rows.map((r,i)=>[i+1,r.unit,r.name,r.count,r.amount,'']),['合計','',sum.people+' 位教職員',sum.count,sum.amount,'']];return '\uFEFF'+data.map(row=>row.map(v=>{let x=String(v);if(/^[\s]*[=+\-@\t\r\n]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';}).join(',')).join('\r\n');}
+    function feePrintHTML144(rows,now){
+      const groups=[...new Set(rows.map(r=>r.unit))];return `<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><title>旺年會各單位繳費簽收名冊</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:"Microsoft JhengHei",system-ui,sans-serif;color:#172e40;margin:24px;font-size:14px}h1{font-size:22px;margin:0 0 10px}h2{font-size:18px;margin:12px 0}p{margin:8px 0}table{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}th,td{border:1px solid #586c79;padding:8px;text-align:left}th{background:#e6f1fa}td{height:45px}td:nth-child(3),td:nth-child(4){text-align:right}thead{display:table-header-group}tr{break-inside:avoid}.total{font-weight:bold;background:#f0f4f7}.foot{margin-top:20px}.unit{break-after:page}.unit:last-of-type{break-after:auto}button{padding:8px 18px;margin-bottom:20px}@media print{body{margin:0}button{display:none}}</style></head><body><button onclick="window.print()">列印／另存 PDF</button>${groups.map(u=>{const rs=rows.filter(r=>r.unit===u),sum=feeSummary144(rs);return `<section class="unit"><h1>長庚科技大學116年旺年會｜繳費簽收名冊</h1><h2>收費單位：${escapeHtml(u)}</h2><p>匯出時間：${escapeHtml(time127(now.getTime()))}（臺灣）</p><p>應繳費教職員 ${sum.people} 人｜付費陪同者 ${sum.count} 人｜應收總金額 ${feeMoney144(sum.amount)}</p><p>請繳費同仁確認金額並於姓名對應之簽名欄親簽。</p><table><colgroup><col style="width:9%"><col style="width:25%"><col style="width:17%"><col style="width:20%"><col style="width:29%"></colgroup><thead><tr><th>序號</th><th>教職員姓名</th><th>付費陪同者人數</th><th>應收金額（元）</th><th>本人繳費簽名</th></tr></thead><tbody>${rs.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.name)}</td><td>${r.count}</td><td>${r.amount.toLocaleString('zh-TW')}</td><td></td></tr>`).join('')}<tr class="total"><td colspan="2">合計 ${sum.people} 人</td><td>${sum.count}</td><td>${sum.amount.toLocaleString('zh-TW')}</td><td></td></tr></tbody></table><p class="foot">收費承辦人：________________　收費日期：________________</p><p>實收合計：NT$ ________________　備註：________________</p><p>本名冊僅供本次旺年會收費核對使用，請妥善保管。</p></section>`;}).join('')}</body></html>`;
+    }
+    window.exportFee144=async function(mode){
+      if(!feeReady144()||feeBusy144||!['csv','print'].includes(mode))return;
+      const unit=document.getElementById('feeUnit144').value;let popup=null;
+      if(mode==='print'){popup=window.open('','_blank');if(!popup)return showToast('請允許彈出視窗後再試。');popup.document.body.textContent='正在查驗最新雲端資料…';}
+      feeBusy144=true;renderFee144();try{
+        const all=await fetchFee144(),rows=feeSelected144(all,unit);require52(rows.length,'所選單位目前沒有應收費紀錄');require52(!rows.some(r=>r.unit===feePending144),'尚有待確認收費單位，請先指定單位再下載');
+        const now=new Date(),date=now.toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+        if(mode==='csv'){const url=URL.createObjectURL(new Blob([feeCSV144(rows)],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download=`116年旺年會_繳費簽收名冊_${(unit||'全部單位').replace(/[\\/:*?"<>|]/g,'_')}_${date}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+        else if(!popup.closed){popup.document.open();popup.document.write(feePrintHTML144(rows,now));popup.document.close();popup.focus();}
+        showToast('已產生最新繳費簽收名冊（'+rows.length+'人）。');
+      }catch(e){if(popup&&!popup.closed)popup.close();showToast('無法匯出繳費名冊：'+(e.code||e.message),8000);}finally{feeBusy144=false;renderFee144();}
     };
 
     // ==================== 共用輔助函式 ====================
