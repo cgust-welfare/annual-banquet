@@ -4799,12 +4799,13 @@ function phaseOpen(config,key,now=Date.now()){
         const btnClass = occLabel ? "seat-occupied" : "seat-vip";
         const status = occLabel ? '已報名' : '指定保留';
         const own = assignedSeat===seatNum;
-        const hoverAttr = `onmouseenter="showSeatTooltip(event, '主桌 ${seatNum} 號：${assignedAlias}（${status}，校長室固定席）')" onmouseleave="hideSeatTooltip()"`;
+        const simpleSeatLabel = `主桌 ${seatNum} 號：${assignedAlias}`;
+        const hoverAttr = `onmouseenter="showSeatTooltip(event, '${simpleSeatLabel}')" onmouseleave="hideSeatTooltip()"`;
         seatsHtml += `
           <button type="button" disabled style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px;${own?'outline:2px solid #397DA8;outline-offset:2px;':''}"
             class="seat-btn vip-assigned-seat ${btnClass}"
-            aria-label="主桌 ${seatNum} 號 ${assignedAlias}，${status}，固定不可選"
-            title="主桌 ${seatNum} 號 ${assignedAlias}（${status}，固定不可選）" ${hoverAttr}>
+            aria-label="${simpleSeatLabel}"
+            title="${simpleSeatLabel}" ${hoverAttr}>
             <span class="vip-seat-number">${String(seatNum).padStart(2, "0")}</span>
             <span class="vip-seat-alias">${assignedAlias}</span>
           </button>
