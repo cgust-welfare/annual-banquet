@@ -2754,6 +2754,13 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 #registrationEntry144[hidden]{display:none!important}#registrationEntry144{max-width:1660px!important}#privacyConsentCard{padding:clamp(18px,3vw,34px)!important;max-width:1020px;margin:auto;display:flex;flex-direction:column;gap:18px;color:#193d58}#entryTitle144{font-size:clamp(23px,3vw,30px);font-weight:800;color:#214d70;text-align:center;letter-spacing:.08em}.entry-section144{border-bottom:1px solid #cbdfea;padding-bottom:15px;line-height:1.8;font-size:16px}.entry-section144 h3{font-weight:800;color:#214d70;margin-bottom:6px;font-size:17px}.entry-section144 li{margin:6px 0;padding-left:2em;text-indent:-2em}.entry-emphasis144{color:#a23b28!important;font-weight:800;background:#fff0d7;padding:1px 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.entry-actions144{display:flex;flex-direction:column;gap:14px;align-items:center}.entry-actions144 label{display:flex;align-items:flex-start;gap:10px;background:#e6f1fa;border:1px solid #b5d4e7;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;width:100%}.entry-actions144 input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#397da8}.entry-actions144 button{background:linear-gradient(135deg,#4c91ba,#28688f)!important;color:#fff!important;border-radius:12px;padding:13px 24px;font-weight:800;font-size:17px;min-width:min(100%,300px);box-shadow:0 3px 10px #28688f30;cursor:pointer}.entry-actions144 button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}.entry-actions144 button:focus-visible{outline:3px solid #214d70;outline-offset:3px}.entry-actions144 button span{margin-left:8px}#mainWorkspace:has(#consentLockOverlay.hidden):has(#registrationFormSection.hidden){display:none!important}
 .fee-toolbar144{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}.fee-toolbar144 label{font-weight:700}.fee-toolbar144 select,.fee-unit-select144{background:white;border:1px solid #a9cce4;border-radius:8px;padding:8px;color:#193d58;max-width:100%}.fee-toolbar144 button{padding:10px 14px;border:1px solid #397da8;border-radius:9px;background:#397da8;color:white;font-weight:700;cursor:pointer}.fee-toolbar144 button:first-of-type{background:#e6f1fa;color:#285d85;border-color:#bcd4e7}.fee-toolbar144 button:disabled{opacity:.45;cursor:not-allowed}.fee-cards144{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.fee-cards144>div{background:#f3f9fe;border:1px solid #cbdfea;border-radius:10px;padding:12px}.fee-cards144 strong{display:block;color:#285d85;font-size:24px}.fee-table144{overflow:auto;border:1px solid #cbdfea;border-radius:10px;background:white}.fee-table144 table{width:100%;min-width:690px;text-align:left}.fee-table144 th,.fee-table144 td{padding:10px;border-bottom:1px solid #dceaf4;vertical-align:middle}.fee-table144 th{background:#e6f1fa;color:#214d70}.fee-table144 .fee-sign144{min-width:120px;height:46px}.fee-table144 .fee-warn144{color:#a23b28;font-size:12px;display:block}.fee-table144 .fee-total144{font-weight:800;background:#e6f1fa}.fee-table144 .fee-unit-header144{background:#f0f6fa;font-weight:700;color:#214d70}
 </style>
+<style id="vip-assigned-seats">
+#vipHeadTableContainer .vip-big-table-wrapper{zoom:1!important;flex-shrink:0;}
+#vipHeadTableContainer .vip-assigned-seat{width:44px!important;height:44px!important;gap:2px;line-height:1;}
+#vipHeadTableContainer .vip-seat-number{font-size:10px;font-weight:700;}
+#vipHeadTableContainer .vip-seat-alias{font-size:12px;font-weight:800;white-space:nowrap;}
+@media(max-width:380px){#vipHeadTableContainer .vip-big-table-wrapper{zoom:.87!important;}}
+</style>
 </head>
 <body data-page="register" class="min-h-screen flex flex-col">
 
@@ -2897,7 +2904,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
               <label class="block text-sm font-semibold text-[#35546D] mb-1">參加者姓名 <span class="text-[#C86D65]">*</span></label>
               <input id="inputName" type="text" placeholder="請輸入真實姓名" oninput="handleMainInput()"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base text-[#193D58] placeholder-[#ACA397] focus:outline-none focus:border-[#397DA8] focus:bg-[#FFFFFF] transition" />
-              <p id="committeeHint" class="committee-hint" hidden>福委專屬桌：請優先選擇第 21、28、35 桌；若已滿或需與非委員同行，可選一般桌。</p><p id="vipNameHint" class="hidden text-xs text-[#9B7744] font-bold mt-1">👑 長官專席：本人請選長官大主桌，陪同者請選一般桌次</p>
+              <p id="committeeHint" class="committee-hint" hidden>福委專屬桌：請優先選擇第 21、28、35 桌；若已滿或需與非委員同行，可選一般桌。</p><p id="vipNameHint" class="hidden text-xs text-[#9B7744] font-bold mt-1">👑 長官專席：本人座位由校長室指定，系統自動帶入，不可選位或更換。陪同者請選一般桌次。</p>
               <div id="staffAssist" class="mt-2 p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] space-y-2" aria-live="polite">
                 <p class="text-sm font-semibold text-[#35546D]">智慧桌次推薦</p>
                 <p id="staffMatchHint" class="text-xs text-[#506D82]">輸入姓名後，依公告單位與即時空位直接推薦桌次。</p>
@@ -3605,11 +3612,12 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
 
     };
 
-    const VIP_EXECUTIVES = [
-      "范君瑜", "樓迎統", "楊文進", "簡淑慧",
-      "劉杏元", "孫三能", "余怡珍", "劉倩君",
-      "林鴻銘", "周繡玲", "謝喜龍", "黃聰龍"
-    ];
+    // VIP table 0: seat numbers 01–12, assigned by the organizer.
+    const VIP_SEAT_NAMES = Object.freeze({1:"余怡珍",2:"孫三能",3:"劉杏元",4:"簡淑慧",5:"黃聰龍",6:"樓迎統",7:"范君瑜",8:"楊文進",9:"謝喜龍",10:"周繡玲",11:"林鴻銘",12:"劉倩君"});
+    const VIP_EXECUTIVES = Object.values(VIP_SEAT_NAMES);
+    const vipAssignedSeat = name => Number(Object.keys(VIP_SEAT_NAMES).find(s=>VIP_SEAT_NAMES[s]===String(name||'').trim())||0);
+    const vipAssignedAlias = seat => maskMiddleName(VIP_SEAT_NAMES[seat]);
+    const vipAssignmentValid = (name,seat) => vipAssignedSeat(name) ? seat?.table===VIP_HEAD_TABLE && seat?.seat===vipAssignedSeat(name) : seat?.table!==VIP_HEAD_TABLE;
 
     const SCHOOL_EMAIL_DOMAIN = "@mail.cgust.edu.tw";
     const VIP_HEAD_TABLE = 0; // 0 代表舞台前長官大主桌（12席）
@@ -3628,7 +3636,7 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const vegFull = slots=>Array.from({length:SEATS_PER_TABLE},(_,i)=>slots[`${VEGETARIAN_TABLE}-${i+1}`]).every(Boolean);
     const isVegSlot = (s,slots=publicSeatSlots)=>s.table===VEGETARIAN_TABLE||s.meal==='veg'||slots[`${s.table}-${s.seat}`]==='已預訂・素食';
     const dietTag = s=>s&&isVegSlot(s)?' 🌱 素食':'';
-    function validateSpecialSeats(r,slots){const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第21、28、35桌為福委專屬桌，僅名單內委員本人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第14桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第14桌為素食桌。');}}
+    function validateSpecialSeats(r,slots){if(!vipAssignmentValid(r.name,r.mainSeat)||r.guests.some(g=>g.seatInfo?.table===VIP_HEAD_TABLE))throw Error('長官主桌須依指定席號報名，陪同者請選一般桌。');const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第21、28、35桌為福委專屬桌，僅名單內委員本人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第14桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第14桌為素食桌。');}}
     function refreshMealSelector(){const el=document.getElementById('mealOverflow');if(!el)return;el.hidden=!vegFull(publicSeatSlots);if(el.hidden)document.getElementById('nextMeal').value='meat';}
 
     const COMPANION_ROLES = [
@@ -4398,7 +4406,9 @@ function phaseOpen(config,key,now=Date.now()){
       const box=document.getElementById('staffTableSuggestions');if(!box)return;
       box.replaceChildren();
       if(!staffLastName||staffLookupStatus==='loading')return;
-      const needed=getRequiredSeatCount();
+      const vip=isVipExecutiveName(formState.name);
+      const needed=getRequiredSeatCount()-(vip?1:0);
+      if(vip&&needed===0){const p=document.createElement('p');p.textContent='本人固定席位已安排；若有需佔位的陪同者，新增後才推薦一般桌次。';box.append(p);return;}
       const {matching,preferred,alternatives}=staffTablePlan(staffMatchedUnits,publicSeatSlots,needed,isReserveTableUnlocked(),staffLastName);
       const line=text=>{const p=document.createElement('p');p.textContent=text;p.className='mt-1';box.append(p);};
       const buttons=items=>{for(const {t,n} of items){const b=document.createElement('button');b.type='button';b.className='px-2 py-1 mt-1 mr-1 rounded-lg border border-[#AACDE4] bg-[#FFFFFF] text-[#285D85]';b.textContent=`第${String(t).padStart(2,'0')}桌｜${TABLE_UNITS[t]}・剩${n}席`;b.onclick=()=>{currentTableFilter='all';window.selectTableToInspect(t);};box.append(b);}};
@@ -4448,14 +4458,17 @@ function phaseOpen(config,key,now=Date.now()){
       if(!ch.hidden&&wasHidden&&!isVip&&!formState.mainSeat){inspectedTable=[28,35].find(t=>Array.from({length:10},(_,i)=>!publicSeatSlots[`${t}-${i+1}`]).some(Boolean))||28;currentTableFilter='all';}
       if(formState.mainSeat&&isCommitteeTable(formState.mainSeat.table)&&!isCommittee(formState.name)){formState.mainSeat=null;formState.guests.forEach(g=>g.seat=null);}
 
-      if (formState.mainSeat) {
-        if (isVip && formState.mainSeat.table !== VIP_HEAD_TABLE) {
-          formState.mainSeat = null;
+      // 校長室固定席：不需要點擊主桌，且姓名變更時不沿用前一位的陪同者座位。
+      if (isVip) {
+        const assigned=vipAssignedSeat(formState.name);
+        if (!vipAssignmentValid(formState.name,formState.mainSeat)) {
           formState.guests.forEach(g => { g.seat = null; });
-        } else if (!isVip && formState.mainSeat.table === VIP_HEAD_TABLE) {
-          formState.mainSeat = null;
-          formState.guests.forEach(g => { g.seat = null; });
+          formState.mainSeat = {table:VIP_HEAD_TABLE,seat:assigned,meal:"meat"};
         }
+        if(vipHintEl)vipHintEl.textContent=`👑 長官專席：校長室已安排主桌 ${String(assigned).padStart(2,'0')} 號席，本人無須選位且不可更換。若有陪同者，請新增後至一般桌次選位。`;
+      } else if (formState.mainSeat?.table === VIP_HEAD_TABLE) {
+        formState.mainSeat = null;
+        formState.guests.forEach(g => { g.seat = null; });
       }
 
       const hintEl = document.getElementById("fAccountHint");
@@ -4670,7 +4683,7 @@ function phaseOpen(config,key,now=Date.now()){
       const target = getCurrentSelectionTarget();
       const isVip = isVipExecutiveName(formState.name);
 
-      document.getElementById("seatProgressText").textContent = `需選 ${needed} 席・已選 ${selectedCount} 席`;
+      document.getElementById("seatProgressText").textContent = isVip ? `本人固定 1 席・陪同者需選 ${needed-1} 席／已選 ${selectedCount-(formState.mainSeat?1:0)} 席` : `需選 ${needed} 席・已選 ${selectedCount} 席`;
       document.getElementById("totalAmountDisplay").textContent = total.toLocaleString();
 
       const leftBanner = document.getElementById("currentTargetBanner");
@@ -4679,8 +4692,8 @@ function phaseOpen(config,key,now=Date.now()){
 
       if (!target) {
         leftBanner.className = "px-3.5 py-2.5 rounded-lg bg-[#E9F0EA] border border-[#C6D8C9] text-sm text-[#4E6B54] font-semibold";
-        leftBanner.textContent = "✓ 目前所有席次皆已選位完成！可直接檢視明細存檔，或按「+ 新增陪同者」";
-        hallTargetName.textContent = "全部已選位完成";
+        leftBanner.textContent = isVip ? "✓ 本人指定席已安排；如無其他需選位的陪同者，可直接檢視明細存檔，或按「+ 新增陪同者」。" : "✓ 目前所有席次皆已選位完成！可直接檢視明細存檔，或按「+ 新增陪同者」";
+        hallTargetName.textContent = isVip ? "本人固定席・無待選陪同者" : "全部已選位完成";
         hallTargetHint.textContent = "可點「檢視明細並確定存檔」或繼續新增陪同者";
       } else if (!target.readyToPick) {
         leftBanner.className = "px-3.5 py-2.5 rounded-lg bg-[#FFF3DF] border border-[#E8C99B] text-sm text-[#8A5A19] font-semibold";
@@ -4691,9 +4704,9 @@ function phaseOpen(config,key,now=Date.now()){
         hallTargetHint.textContent = "填妥姓名後即可在選位區點擊綠燈空位";
       } else if (target.type === "main" && isVip) {
         leftBanner.className = "px-3.5 py-2.5 rounded-lg bg-[#FBF3E4] border border-[#DFC397] text-sm text-[#8A6736] font-bold";
-        leftBanner.textContent = `👑 長官專席：請「${target.displayLabel}」至舞台前「長官大主桌」點選 1 個綠燈空位`;
+        leftBanner.textContent = `👑 長官專席：本人主桌 ${vipAssignedSeat(formState.name)} 號席由校長室指定，請重新確認姓名。`;
         hallTargetName.textContent = `${target.displayLabel}（長官大主桌）`;
-        hallTargetHint.textContent = "請直接點擊上方舞台前「長官大主桌」的綠燈空位";
+        hallTargetHint.textContent = `本人固定席位，無須點選`;
       } else {
         leftBanner.className = "px-3.5 py-2.5 rounded-lg bg-[#FFF3DF] border border-[#E8C99B] text-sm text-[#8A5A19] font-semibold";
         leftBanner.textContent = `👉 目前選位對象：${target.displayLabel}（請至選位區點擊綠燈空位）`;
@@ -4710,7 +4723,7 @@ function phaseOpen(config,key,now=Date.now()){
         }
       }
 
-      const feeParts = ["本人免費(1席)"];
+      const feeParts = [isVip?"本人免費（固定1席）":"本人免費(1席)"];
       formState.guests.forEach((g, idx) => {
         const pricing = getCompanionPricing(g);
         const gName = g.name.trim() || `陪同者 ${idx + 1}`;
@@ -4724,11 +4737,11 @@ function phaseOpen(config,key,now=Date.now()){
       const hostTag = formState.name ? `${escapeHtml(maskedHost)}（${escapeHtml(formState.name)}）` : "未填姓名";
       const mainSeatText = mainSeat
         ? `${formatTableName(mainSeat.table)}${mainSeat.table === VEGETARIAN_TABLE ? "(素食桌)" : ""}・${mainSeat.seat} 號席${dietTag(mainSeat)}`
-        : (isVip ? "請點上方長官大主桌綠燈" : "請至選位區點選綠燈");
+        : (isVip ? `校長室指定主桌 ${vipAssignedSeat(formState.name)} 號席` : "請至選位區點選綠燈");
       rows.push(`
         <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4]">
           <span class="font-medium text-[#193D58]">本人：${hostTag}</span>
-          <span class="${mainSeat ? "text-[#4E6B54] font-bold" : "text-[#C86D65]"}">${mainSeatText}</span>
+          <span class="${mainSeat ? "text-[#4E6B54] font-bold" : "text-[#C86D65]"}">${mainSeatText}${isVip?"（固定）":""}</span>
         </div>
       `);
 
@@ -4762,21 +4775,18 @@ function phaseOpen(config,key,now=Date.now()){
       previewEl.innerHTML = rows.join("");
     }
 
-    // ==================== 舞台前正中央：長官大主桌（12席・長官本人自選） ====================
+    // ==================== 舞台前正中央：長官大主桌（12席・指定席號） ====================
     function renderVipHeadTable() {
       const container = document.getElementById("vipHeadTableContainer");
       if (!container) return;
 
-      const isVipUser = isVipExecutiveName(formState.name);
-      let vipOccupiedCount = 0;
+      const assignedSeat = vipAssignedSeat(formState.name);
 
       let seatsHtml = "";
       for (let i = 0; i < VIP_SEATS_COUNT; i++) {
         const seatNum = i + 1;
         const slotKey = `${VIP_HEAD_TABLE}-${seatNum}`;
         const occLabel = publicSeatSlots[slotKey];
-        const isDraftSelected = formState.mainSeat && formState.mainSeat.table === VIP_HEAD_TABLE && formState.mainSeat.seat === seatNum;
-        if (occLabel) vipOccupiedCount++;
 
         const angleDeg = i * (360 / VIP_SEATS_COUNT) - 90;
         const rad = (angleDeg * Math.PI) / 180;
@@ -4784,53 +4794,37 @@ function phaseOpen(config,key,now=Date.now()){
         const x = 130 + radius * Math.cos(rad);
         const y = 130 + radius * Math.sin(rad);
 
-        let btnClass = isVipUser ? "seat-available" : "seat-vip";
-        let clickAttr = "";
-        let hoverAttr = "";
-
-        if (occLabel) {
-          btnClass = "seat-occupied";
-          const safeOcc = escapeHtml(occupiedLabel1112(slotKey));
-          clickAttr = `onclick="showToast('長官大主桌 ${seatNum} 號席已被「${safeOcc}」選走')"`;
-          hoverAttr = `onmouseenter="showSeatTooltip(event, '主桌 ${seatNum} 號：${safeOcc}')" onmouseleave="hideSeatTooltip()"`;
-        } else if (isDraftSelected) {
-          btnClass = "seat-selected";
-          clickAttr = `onclick="handleSeatClick(${VIP_HEAD_TABLE}, ${seatNum})"`;
-          hoverAttr = `onmouseenter="showSeatTooltip(event, '主桌 ${seatNum} 號：您目前預選（點擊可取消）')" onmouseleave="hideSeatTooltip()"`;
-        } else if (isVipUser) {
-          clickAttr = `onclick="handleSeatClick(${VIP_HEAD_TABLE}, ${seatNum})"`;
-          hoverAttr = `onmouseenter="showSeatTooltip(event, '長官大主桌 ${seatNum} 號空位（點擊選位）')" onmouseleave="hideSeatTooltip()"`;
-        } else {
-          clickAttr = `onclick="showToast('舞台前「長官大主桌」僅限 12 位受邀長官本人親自選位，一般教職員與陪同者請選下方一般桌次。')"`;
-          hoverAttr = `onmouseenter="showSeatTooltip(event, '長官大主桌 ${seatNum} 號空位（限受邀長官本人選位）')" onmouseleave="hideSeatTooltip()"`;
-        }
-
+        const assignedAlias = vipAssignedAlias(seatNum);
+        // 全部12席永久保留；紅色表示已正式報名，金色表示指定席（不是空位）。
+        const btnClass = occLabel ? "seat-occupied" : "seat-vip";
+        const status = occLabel ? '已報名' : '指定保留';
+        const own = assignedSeat===seatNum;
+        const hoverAttr = `onmouseenter="showSeatTooltip(event, '主桌 ${seatNum} 號：${assignedAlias}（${status}，校長室固定席）')" onmouseleave="hideSeatTooltip()"`;
         seatsHtml += `
-          <button type="button" style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px; width:34px; height:34px;"
-            class="seat-btn ${btnClass} text-xs"
-            ${clickAttr} ${hoverAttr}>
-            ${String(seatNum).padStart(2, "0")}
+          <button type="button" disabled style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px;${own?'outline:2px solid #397DA8;outline-offset:2px;':''}"
+            class="seat-btn vip-assigned-seat ${btnClass}"
+            aria-label="主桌 ${seatNum} 號 ${assignedAlias}，${status}，固定不可選"
+            title="主桌 ${seatNum} 號 ${assignedAlias}（${status}，固定不可選）" ${hoverAttr}>
+            <span class="vip-seat-number">${String(seatNum).padStart(2, "0")}</span>
+            <span class="vip-seat-alias">${assignedAlias}</span>
           </button>
         `;
       }
 
-      const vipFreeCount = VIP_SEATS_COUNT - vipOccupiedCount;
-      const vipRosterHint = VIP_EXECUTIVES.join("、");
+
 
       container.innerHTML = `
         <div class="max-w-lg mx-auto p-4 rounded-2xl bg-gradient-to-b from-[#FBF5EA] to-[#F7EDE0] border-2 border-[#DFC397] shadow-sm text-center">
           <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
-            <span class="px-3 py-1 rounded-lg bg-[#C6924E] text-[#FFFFFF] text-sm font-bold">👑 舞台最前方・長官大主桌（尚餘 ${vipFreeCount} 席）</span>
-            <span class="text-xs text-[#8A6736]">僅限 12 位長官本人自行選位</span>
+            <span class="px-3 py-1 rounded-lg bg-[#C6924E] text-[#FFFFFF] text-sm font-bold">👑 舞台最前方・長官大主桌</span>
+            <span class="text-xs text-[#8A6736]">校長室指定席位，不開放選位或更換</span>
           </div>
           <div class="flex justify-center py-1">
             <div class="vip-big-table-wrapper">
-              <div class="vip-big-table-surface"
-                onmouseenter="showSeatTooltip(event, '長官大主桌受邀名單：${escapeHtml(vipRosterHint)}')"
-                onmouseleave="hideSeatTooltip()">
+              <div class="vip-big-table-surface">
                 <div class="vip-big-lazy-susan">
                   <span class="serif-title text-sm font-bold text-[#9B7744]">長官主桌</span>
-                  <span class="text-xs text-[#607C91]">長官自選</span>
+                  <span class="text-xs text-[#607C91]">指定席位</span>
                 </div>
               </div>
               ${seatsHtml}
@@ -4870,7 +4864,7 @@ function phaseOpen(config,key,now=Date.now()){
       const selectableTables=Array.from({length:TOTAL_REGULAR_TABLES},(_,i)=>i+1).filter(t=>(t!==RESERVE_TABLE||reserveUnlocked)&&(!isCommitteeTable(t)||isCommittee(formState.name)));
       const totalAvailable=selectableTables.reduce((n,t)=>n+Array.from({length:SEATS_PER_TABLE},(_,i)=>!publicSeatSlots[`${t}-${i+1}`]).filter(Boolean).length,0);
       document.getElementById("statAvailable").textContent = Math.max(0, totalAvailable);
-      document.getElementById("statSelected").textContent = draftSeats.length;
+      document.getElementById("statSelected").textContent = draftSeats.filter(s=>s.table!==VIP_HEAD_TABLE).length;
       document.getElementById("statOccupied").textContent = Object.keys(publicSeatSlots).length;
 
       const gridRows=HALL_ROWS.map((tables,i)=>({label:`第 ${i+1} 排（${tables.filter(Boolean).length} 桌）`,tables}));
@@ -5102,6 +5096,7 @@ function phaseOpen(config,key,now=Date.now()){
         return showToast("目前無法選位，請確認雲端連線狀態與報名開放時間。");
       }
 
+      if (tableNum === VIP_HEAD_TABLE) return showToast("長官主桌為校長室指定席位，本人自動帶入，不開放選位或更換。陪同者請選一般桌次。");
       if (tableNum === RESERVE_TABLE && !isReserveTableUnlocked()) {
         showToast("第54桌須等第1～53桌的非福委桌全部坐滿才開放。");
         return;
@@ -5149,10 +5144,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(publicSeatSlots[`${tableNum}-${seatNum}`])return showToast('此座位已被預訂，請選擇其他空位。');
       const meal=tableNum===VEGETARIAN_TABLE?'veg':vegFull(publicSeatSlots)?document.getElementById('nextMeal').value:'meat';
       if (target.type === "main") {
-        if (isVip && tableNum !== VIP_HEAD_TABLE) {
-          showToast(`敬愛的 ${formState.name} 長官，您的座位請直接從舞台前「長官大主桌」選擇 1 個綠燈空位！`);
-          return;
-        }
+        if (isVip) return showToast("長官本人固定席位由系統自動帶入，請新增陪同者後再選一般桌次。");
         if (!isVip && tableNum === VIP_HEAD_TABLE) {
           showToast("舞台前「長官大主桌」僅限 12 位受邀長官本人選位，請選擇一般選位區的桌次。");
           return;
@@ -5250,8 +5242,8 @@ function phaseOpen(config,key,now=Date.now()){
 
       const isVip = isVipExecutiveName(formState.name);
       if (isVip) {
-        if (formState.mainSeat.table !== VIP_HEAD_TABLE) {
-          return showToast("長官本人請選擇舞台前「長官大主桌」的座位！");
+        if (!vipAssignmentValid(formState.name,formState.mainSeat)) {
+          return showToast(`本人固定席位應為主桌 ${vipAssignedSeat(formState.name)} 號席，請確認姓名或聯繫承辦人。`);
         }
         const guestSeats = formState.guests.filter(g => g.seat).map(g => g.seat);
         if (guestSeats.some(s => s.table === VIP_HEAD_TABLE)) {
@@ -5273,6 +5265,7 @@ function phaseOpen(config,key,now=Date.now()){
 
       for (const s of draftSeats) {
         if (publicSeatSlots[`${s.table}-${s.seat}`]) {
+          if(s.table===VIP_HEAD_TABLE)return showToast("您的指定席位已有正式報名紀錄，請先查詢原報名或聯繫承辦人，不可更換本人席位。");
           return showToast(`${formatTableName(s.table)} ${s.seat} 號席${dietTag(s)}已被其他同仁搶先預約，請更換其他綠燈空位！`);
         }
       }
@@ -5322,6 +5315,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     function registrationErrorText(e) {
       const code=String(e?.code||'').replace(/^firestore\//,'');
+      if(String(e?.message||'').startsWith('SEAT_TAKEN:0:'))return '您的長官固定席已有正式報名紀錄，請查詢原報名或聯繫承辦人。';
       if(e?.message==='INVALID_EMAIL_FORMAT')return '學校 Email 帳號格式不符合資料庫規則，請確認英數字及合法符號。';
       if(e?.message==='INVALID_NAME_LENGTH')return '姓名不可超過 60 字。';
       if(code==='permission-denied')return e.registrationStage==='RULES_VERSION_CHECK'?'報名暫時無法開放：雲端規則尚未通過查驗，請聯繫活動承辦人。':'報名未完成。請確認 F 帳號或學校 Email 是否已使用於其他報名紀錄；若資料無誤，請聯繫活動承辦人。請勿重複送出。';
@@ -5353,6 +5347,7 @@ function phaseOpen(config,key,now=Date.now()){
 
       try {
         if(!pendingRegistration128){
+        if(!formState.mainSeat||!vipAssignmentValid(formState.name,formState.mainSeat))throw Error('本人座位不符，請重新確認報名資料。');
         const regId = generateUniqueRegId();
         const cancelCode = generateCancelCode();
         const totalAmount = calculateTotalAmount();
@@ -5581,6 +5576,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     function renderCancelManagementView(reg) {
       const area = document.getElementById("cancelResultArea");
+      const vip=isVipExecutiveName(reg.name);
       const vegTag = reg.mainSeat.table === VEGETARIAN_TABLE ? "（素食桌）" : "";
       const tableStr = `${formatTableName(reg.mainSeat.table)}${vegTag}`;
 
@@ -5617,7 +5613,7 @@ function phaseOpen(config,key,now=Date.now()){
           </div>
 
           <div class="space-y-1.5">
-            <div class="font-semibold text-[#35546D]">主報名人（若需更換桌次，請取消整筆報名後重新選位）：</div>
+            <div class="font-semibold text-[#35546D]">${vip?"主報名人（校長室固定席位，不可更換）：":"主報名人（若需更換桌次，請取消整筆報名後重新選位）："}</div>
             <div class="flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#FFFFFF] border border-[#CADFEE]">
               <span><strong>${escapeHtml(reg.name)}</strong>（${reg.fAccount}）・${tableStr} ${reg.mainSeat.seat} 號席${dietTag(reg.mainSeat)}</span>
               <span class="text-[#6E8B74] font-semibold">本人席位</span>
@@ -5631,10 +5627,10 @@ function phaseOpen(config,key,now=Date.now()){
 
           <div class="pt-2 border-t border-[#E5D9C8] flex flex-wrap items-center justify-between gap-2">
             <button id="btnQueryReceipt142" type="button" class="px-3 py-2 rounded-xl bg-[#E6F1FA] text-[#35546D] border font-bold">下載最新報名憑證</button>
-            <span class="text-[#506D82]">報名開放期間，取消整筆後可重新選桌與登記</span>
+            <span class="text-[#506D82]">${vip?"取消整筆後重新報名時，本人仍為原固定席位；僅陪同者可重新選位。":"報名開放期間，取消整筆後可重新選桌與登記"}</span>
             <button onclick="cancelEntireRegistration('${reg.fAccount}', '${reg.cancelCode}')"
               class="px-3.5 py-2 rounded-xl bg-[#C86D65] hover:bg-[#B2564E] text-[#FFFFFF] font-bold cursor-pointer">
-              取消整筆報名並釋出所有座位
+              ${vip?"取消整筆報名（本人固定席仍保留）":"取消整筆報名並釋出所有座位"}
             </button>
           </div>
         </div>
@@ -5670,7 +5666,7 @@ function phaseOpen(config,key,now=Date.now()){
         await callBackend("cancel",{fAccount:fAccUpper,cancelCode});
         if (checkedDuplicateFAccount === fAccUpper) checkedDuplicateFAccount = null;
         closeModal("cancelQueryModal");
-        showToast(`已取消 ${fAccUpper} 的整筆報名並釋出所有座位！`);
+        showToast(`已取消 ${fAccUpper} 的整筆報名；一般桌座位已釋出，長官固定席仍為指定保留。`);
         if (isAdminAuthenticated && !document.getElementById("adminDashboardModal").classList.contains("hidden")) {
           await loadAdminData();
         }
@@ -5854,7 +5850,7 @@ function phaseOpen(config,key,now=Date.now()){
           : occ
             ? "seat-booked-coral"
             : "seat-empty-green";
-        const tip = isLit ? `主桌 ${s}號：${occupiedLabel1112(k)}（已報到亮燈）` : occ ? `主桌 ${s}號：${occupiedLabel1112(k)}（尚未報到）` : `主桌 ${s}號：空席`;
+        const tip = isLit ? `主桌 ${s}號：${occupiedLabel1112(k)}（已報到亮燈）` : occ ? `主桌 ${s}號：${occupiedLabel1112(k)}（尚未報到）` : `主桌 ${s}號：${vipAssignedAlias(s)}（指定席，尚未報名）`;
         vipDots += `
           <span onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()" onclick="showToast('${escapeHtml(tip)}')"
             class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center cursor-pointer transition ${dotCls} ${occ&&isVegSlot({table:VIP_HEAD_TABLE,seat:s})?"veg-check-seat":""}">
@@ -6026,7 +6022,7 @@ function phaseOpen(config,key,now=Date.now()){
         else if (wonSeatSet.has(k)) cls = "bg-[#C86D65] text-[#FFFFFF]";
         else if (p) cls = "lottery-dot-eligible text-[#FFFFFF]";
 
-        const tip = publicSeatSlots[k] ? `長官大主桌 ${s}號：${occupiedLabel1112(k)}${p?"（已報到具抽獎資格）":""}` : `長官大主桌 ${s}號：空席`;
+        const tip = publicSeatSlots[k] ? `長官大主桌 ${s}號：${occupiedLabel1112(k)}${p?"（已報到具抽獎資格）":""}` : `長官大主桌 ${s}號：${vipAssignedAlias(s)}（指定席，尚未報名）`;
         vipDots += `
           <span id="lot-seat-${k}" onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
             class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition ${cls}">
@@ -6670,6 +6666,7 @@ function phaseOpen(config,key,now=Date.now()){
       const k=seatKey52(seat),old=seatKey52(person.seat),meal=moveMeal142(person.seat,p);
       if(!Number.isInteger(seat.table)||seat.table<0||seat.table>54||!Number.isInteger(seat.seat)||seat.seat<1||seat.seat>(seat.table===0?VIP_SEATS_COUNT:SEATS_PER_TABLE))return false;
       if(k===old)return true;
+      if(person.guestIndex===-1&&!vipAssignmentValid(r.name,seat))return false;
       if(Object.hasOwn(p.slots,k)||Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k))return false;
       if((seat.table===VIP_HEAD_TABLE)!==(person.guestIndex===-1&&isVipExecutiveName(r.name)))return false;
       if(isCommitteeTable(seat.table)&&(!isCommittee(person.name)||!isCommittee(r.name)))return false;
