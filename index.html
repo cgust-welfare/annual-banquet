@@ -4413,25 +4413,48 @@ function phaseOpen(config,key,now=Date.now()){
       }
       return {matching,preferred,alternatives};
     }
+    // 福委推薦獨立於一般單位排名，且不改動原本的選位限制與報名資料。
+    function committeeRecommendation(name,guests,slots,needed,vip=false){
+      const member=!vip&&isCommittee(name);
+      const seatedGuests=guests.filter(g=>getCompanionPricing(g).needsSeat);
+      const pending=seatedGuests.some(g=>!String(g.name||'').trim());
+      const eligible=member&&seatedGuests.every(g=>isCommittee(g.name));
+      const tables=eligible?COMMITTEE_TABLES.map(t=>({t,n:Array.from({length:SEATS_PER_TABLE},(_,i)=>!slots[`${t}-${i+1}`]).filter(Boolean).length})).filter(x=>x.n>=needed).sort((a,b)=>b.n-a.n||a.t-b.t):[];
+      return {member,eligible,pending,tables};
+    }
     function renderStaffTables(){
       const box=document.getElementById('staffTableSuggestions');if(!box)return;
       box.replaceChildren();
-      if(!staffLastName||staffLookupStatus==='loading')return;
+      if(!staffLastName)return;
       const vip=isVipExecutiveName(formState.name);
       const needed=getRequiredSeatCount()-(vip?1:0);
       if(vip&&needed===0){const p=document.createElement('p');p.textContent='本人固定席位已安排；若有需佔位的陪同者，新增後才推薦一般桌次。';box.append(p);return;}
+      const committee=committeeRecommendation(formState.name,formState.guests,publicSeatSlots,needed,vip);
+      const line=(text,parent=box)=>{const p=document.createElement('p');p.textContent=text;p.className='mt-1';parent.append(p);return p;};
+      const buttons=(items,parent=box,special=false)=>{for(const {t,n} of items){const b=document.createElement('button');b.type='button';b.className='px-2 py-1 mt-1 mr-1 rounded-lg border border-[#AACDE4] bg-[#FFFFFF] text-[#285D85]';if(special){b.style.borderColor='#C8B0E0';b.style.color='#735098';b.style.fontWeight='600';}b.textContent=`第${String(t).padStart(2,'0')}桌｜${special?'福委專屬':TABLE_UNITS[t]}・剩${n}席`;b.onclick=()=>{currentTableFilter='all';window.selectTableToInspect(t);};parent.append(b);}};
+      if(committee.member){
+        if(committee.tables.length){
+          const group=document.createElement('div');group.className='mt-1 p-2 rounded-lg border';group.style.background='#EFE8F8';group.style.borderColor='#C8B0E0';group.style.color='#735098';box.append(group);
+          line('已辨識福利委員會委員身分',group).className='font-semibold';
+          line('建議優先選擇福委專屬桌次：',group);buttons(committee.tables,group,true);
+        }else if(committee.eligible){line(`福委專屬桌目前無法同桌容納 ${needed} 人，請參考一般桌次。`);}
+        else if(committee.pending){line('待需佔位的陪同者姓名填妥後，將重新確認福委專屬桌資格；如與非福委同行，請選一般桌。');}
+        else {line('同行者包含非福委，請選擇一般桌次，以便全員同桌。');}
+        if(formState.mainSeat&&isCommitteeTable(formState.mainSeat.table)&&!committee.eligible){line('若陪同者非福委，請先點選本人原暫選座位取消，再重新選擇一般桌；所有同行者須同桌。');}
+        else if(formState.mainSeat){line('如需更換桌次，請先點選本人原暫選座位取消，再重新選位。');}
+      }
+      if(staffLookupStatus==='loading')return;
       const {matching,preferred,alternatives}=staffTablePlan(staffMatchedUnits,publicSeatSlots,needed,isReserveTableUnlocked(),staffLastName);
-      const line=text=>{const p=document.createElement('p');p.textContent=text;p.className='mt-1';box.append(p);};
-      const buttons=items=>{for(const {t,n} of items){const b=document.createElement('button');b.type='button';b.className='px-2 py-1 mt-1 mr-1 rounded-lg border border-[#AACDE4] bg-[#FFFFFF] text-[#285D85]';b.textContent=`第${String(t).padStart(2,'0')}桌｜${TABLE_UNITS[t]}・剩${n}席`;b.onclick=()=>{currentTableFilter='all';window.selectTableToInspect(t);};box.append(b);}};
-      if(preferred.length){line('建議優先選擇所屬單位桌次：');buttons(preferred);}
+      if(preferred.length){line(committee.tables.length?'其他可選擇的所屬單位桌次：':'建議優先選擇所屬單位桌次：');buttons(preferred);}
       else {
         if(matching.length)line(`您所屬單位目前沒有可同桌容納 ${needed} 人的桌次。`);
         else if(staffMatchedUnits.length)line('目前未找到所屬單位的專屬桌次。');
         else line('未能比對服務單位，僅推薦符合容量保護的大單位桌次。');
         if(alternatives.length){line(alternatives[0].t===RESERVE_TABLE?'預備桌已開放：':'依單位性質、桌次規模及剩餘容量推薦：');buttons(alternatives);}
-        else line('目前沒有符合容量保護的推薦桌次，請查看座位圖或洽活動承辦人。');
+        else line(committee.tables.length?'目前沒有符合容量保護的其他一般桌次。':'目前沒有符合容量保護的推薦桌次，請查看座位圖或洽活動承辦人。');
       }
       if(preferred.length||alternatives.length)line('請點選建議桌號前往選位；跨單位推薦會避開單桌單位，並保留多桌單位至少10席的剩餘容量。');
+      else if(committee.tables.length)line('請點選建議桌號前往選位。');
     }
     function updateStaffMatchHint(){
       const hint=document.getElementById('staffMatchHint');if(!hint)return;
@@ -4466,7 +4489,7 @@ function phaseOpen(config,key,now=Date.now()){
       const vipHintEl = document.getElementById("vipNameHint");
       if (vipHintEl) vipHintEl.classList.toggle("hidden", !isVip);
       const ch=document.getElementById('committeeHint'), wasHidden=ch.hidden;ch.hidden=!isCommittee(formState.name);
-      if(!ch.hidden&&wasHidden&&!isVip&&!formState.mainSeat){inspectedTable=[28,35].find(t=>Array.from({length:10},(_,i)=>!publicSeatSlots[`${t}-${i+1}`]).some(Boolean))||28;currentTableFilter='all';}
+      if(!ch.hidden&&wasHidden&&!isVip&&!formState.mainSeat){const first=committeeRecommendation(formState.name,formState.guests,publicSeatSlots,getRequiredSeatCount()).tables[0];if(first){inspectedTable=first.t;currentTableFilter='all';}}
       if(formState.mainSeat&&isCommitteeTable(formState.mainSeat.table)&&!isCommittee(formState.name)){formState.mainSeat=null;formState.guests.forEach(g=>g.seat=null);}
 
       // 校長室固定席：不需要點擊主桌，且姓名變更時不沿用前一位的陪同者座位。
@@ -4587,6 +4610,7 @@ function phaseOpen(config,key,now=Date.now()){
       if (target) {
         target.name = value;
         updateBillingAndSeatPreview();
+        renderStaffTables();
       }
     };
 
