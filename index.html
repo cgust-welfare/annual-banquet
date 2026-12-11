@@ -4245,7 +4245,7 @@ function phaseOpen(config,key,now=Date.now()){
     function phaseAllowed(key){return configReady&&isCloudConnected&&phaseOpen(phaseConfig,key);}
     function taipeiInput(ms){if(!Number.isSafeInteger(ms))return "";return new Date(ms+8*3600000).toISOString().slice(0,16);}
     function parseTaipei(value){if(!value)return null;if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))throw Error("請輸入有效日期時間");const t=Date.parse(value+":00+08:00");if(!Number.isSafeInteger(t)||taipeiInput(t)!==value)throw Error("日期時間無效");return t;}
-    function phaseStatus(key){if(!configReady||!isCloudConnected)return "同步中／未連線";const p=getPhase(phaseConfig,key);if(p.mode==="open")return "開放中（手動）";if(p.mode==="closed")return "已關閉（手動）";const now=Date.now();if(now<p.start)return "尚未開放";if(p.end!==null&&now>=p.end)return "已截止";return "開放中（預約）";}
+    function phaseStatus(key){if(!configReady||!isCloudConnected)return "同步中／未連線";const p=getPhase(phaseConfig,key);if(p.mode==="open")return "開放中";if(p.mode==="closed")return "已關閉";const now=Date.now();if(now<p.start)return "尚未開放";if(p.end!==null&&now>=p.end)return "已截止";return "開放中（預約）";}
     function phaseWindow(key){const p=getPhase(phaseConfig,key);return p.mode==="scheduled"?`${taipeiInput(p.start).replace('T',' ')} 起${p.end===null?'｜無截止':` ～ ${taipeiInput(p.end).replace('T',' ')}`}`:"";}
     function refreshPhaseAccess(force=false){
       const sig=JSON.stringify([configReady,isCloudConnected,isAdminAuthenticated,phaseConfig,publicRegistrationOpen,...Object.keys(PHASE_LABELS).map(phaseStatus)]);
