@@ -3373,11 +3373,11 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 
   <!-- 彈窗 2：報名成功憑證 -->
   <div id="receiptModal" class="fixed inset-0 z-40 hidden bg-[#294A66]/45 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] max-w-lg w-full p-6 shadow-xl space-y-4">
+    <div class="bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] max-w-lg w-full p-6 shadow-xl space-y-4" style="max-height:92vh;max-height:92dvh;overflow-y:auto">
       <div class="flex items-center gap-3 border-b border-[#E1EDF5] pb-3.5">
         <div class="w-11 h-11 rounded-full bg-[#E9F0EA] text-[#4E6B54] flex items-center justify-center font-bold text-xl">✓</div>
         <div>
-          <h3 class="serif-title text-xl font-bold text-[#193D58]">報名成功！雲端座位已原子鎖定</h3>
+          <h3 class="serif-title text-xl font-bold text-[#193D58]">報名成功憑證</h3>
           <p class="text-sm text-[#506D82]">報名確認後系統會自動下載憑證。若瀏覽器阻擋，請點「重新下載憑證檔」；請妥善保存專屬取消碼。</p>
         </div>
       </div>
@@ -4245,7 +4245,7 @@ function phaseOpen(config,key,now=Date.now()){
     function phaseAllowed(key){return configReady&&isCloudConnected&&phaseOpen(phaseConfig,key);}
     function taipeiInput(ms){if(!Number.isSafeInteger(ms))return "";return new Date(ms+8*3600000).toISOString().slice(0,16);}
     function parseTaipei(value){if(!value)return null;if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))throw Error("請輸入有效日期時間");const t=Date.parse(value+":00+08:00");if(!Number.isSafeInteger(t)||taipeiInput(t)!==value)throw Error("日期時間無效");return t;}
-    function phaseStatus(key){if(!configReady||!isCloudConnected)return "同步中／未連線";const p=getPhase(phaseConfig,key);if(p.mode==="open")return "開放中";if(p.mode==="closed")return "已關閉";const now=Date.now();if(now<p.start)return "尚未開放";if(p.end!==null&&now>=p.end)return "已截止";return "開放中（預約）";}
+    function phaseStatus(key){if(!configReady||!isCloudConnected)return "同步中／未連線";const p=getPhase(phaseConfig,key);if(p.mode==="open")return "開放中（手動）";if(p.mode==="closed")return "已關閉（手動）";const now=Date.now();if(now<p.start)return "尚未開放";if(p.end!==null&&now>=p.end)return "已截止";return "開放中（預約）";}
     function phaseWindow(key){const p=getPhase(phaseConfig,key);return p.mode==="scheduled"?`${taipeiInput(p.start).replace('T',' ')} 起${p.end===null?'｜無截止':` ～ ${taipeiInput(p.end).replace('T',' ')}`}`:"";}
     function refreshPhaseAccess(force=false){
       const sig=JSON.stringify([configReady,isCloudConnected,isAdminAuthenticated,phaseConfig,publicRegistrationOpen,...Object.keys(PHASE_LABELS).map(phaseStatus)]);
@@ -5522,12 +5522,7 @@ function phaseOpen(config,key,now=Date.now()){
       lastReceiptRegId = reg.regId;
       lastReceiptPlainText = [
         `【長庚科技大學116年旺年會 報名成功憑證】`,
-        `場次：正式活動`,
-        `資料場次 ID：${reg._eventId}`,
-        `報名文件 ID：${reg._docId}`,
         `報名時間：${registrationTime129(reg)}`,
-        `雲端回讀確認時間（裝置時間）：${time127(reg._confirmedAt)}`,
-        '座位如經福委會調整，請以網站最新查詢結果為準。',
         `報名編號：${reg.regId}`,
         `專屬取消碼：${reg.cancelCode}（憑 F 帳號 + 取消碼可取消特定人或整筆重選）`,
         "請複製或下載保存報名憑證及專屬取消碼。",
@@ -5535,30 +5530,36 @@ function phaseOpen(config,key,now=Date.now()){
         `學校信箱：${reg.email}`,
         `應繳總金額：NT$ ${reg.totalAmount.toLocaleString()} 元`,
         `座位明細：`,
-        ...seatLines
+        ...seatLines,
+        "座位如經福委會調整，請以網站最新查詢結果為準。"
       ].join("\n");
 
       document.getElementById("receiptContent").innerHTML = `
-        <div class="p-2 rounded-xl bg-[#EEF4EF] text-[#4E6B54] text-sm" style="overflow-wrap:anywhere"><strong>✓ 已從 Firestore 伺服器讀回報名紀錄｜正式活動</strong><div>場次：${escapeHtml(reg._eventId)}</div><div>文件 ID：${escapeHtml(reg._docId)}</div><div>報名時間：${escapeHtml(registrationTime129(reg))}</div></div>
+        <div class="text-sm text-[#506D82]">報名時間：${escapeHtml(registrationTime129(reg))}</div>
         <div class="grid grid-cols-2 gap-3">
           <div class="p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE]">
             <div class="text-xs text-[#506D82]">報名編號</div>
             <div class="font-mono text-base font-bold text-[#193D58] mt-0.5" style="overflow-wrap:anywhere;letter-spacing:.035em;">${escapeHtml(reg.regId)}</div>
           </div>
           <div class="p-3 rounded-xl bg-[#F9F1EE] border border-[#E8CFC9]">
-            <div class="text-xs text-[#8C534C]">不可公開・專屬取消碼</div>
+            <div class="text-xs text-[#8C534C]">專屬取消碼</div>
             <div class="font-mono text-base font-bold text-[#A85D55] mt-0.5" style="overflow-wrap:anywhere;letter-spacing:.035em;">${escapeHtml(reg.cancelCode)}</div>
           </div>
         </div>
-        <div class="p-3.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-sm space-y-1.5">
+        <div class="text-xs text-[#8C534C]">憑 F 帳號 + 取消碼可取消特定人或整筆重選。請複製或下載保存報名憑證及專屬取消碼，勿任意外傳。</div>
+        <div class="p-3.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-sm space-y-1.5" style="overflow-wrap:anywhere">
+          <div>報名同仁：${escapeHtml(reg.name)}（${escapeHtml(reg.fAccount)}／分機 ${escapeHtml(reg.ext)}）</div>
+          <div>學校信箱：${escapeHtml(reg.email)}</div>
           <div class="flex justify-between">
-            <span class="text-[#506D82]">應繳交總金額：</span>
+            <span class="text-[#506D82]">應繳總金額：</span>
             <strong class="text-base text-[#A85D55]">NT$ ${reg.totalAmount.toLocaleString()} 元</strong>
           </div>
           <div class="text-[#35546D] pt-1 border-t border-[#D5E7F2] space-y-1">
+            <div class="font-semibold">座位明細：</div>
             ${seatLines.map(l => `<div>${escapeHtml(l)}</div>`).join("")}
           </div>
         </div>
+        <div class="text-xs text-[#506D82]">座位如經福委會調整，請以網站最新查詢結果為準。</div>
       `;
 
       const subject = encodeURIComponent(`【長庚科技大學116年旺年會】報名成功憑證 (${reg.regId})`);
