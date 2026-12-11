@@ -2761,6 +2761,24 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 #vipHeadTableContainer .vip-seat-alias{font-size:12px;font-weight:800;white-space:nowrap;}
 @media(max-width:380px){#vipHeadTableContainer .vip-big-table-wrapper{zoom:.87!important;}}
 </style>
+<style>
+/* Check-in only: stable yellow once 60 seconds have elapsed. No effect on lottery. */
+#page-checkin .dot-checked-in,#page-checkin .seat-checked-in{
+  animation:none!important;
+  background:radial-gradient(circle at 35% 30%,#fff8c2,#ffd54d 75%,#efad20)!important;
+  box-shadow:0 0 5px 1px #ffd64a9c,inset 0 1px 2px #fff8!important;
+  filter:none;
+}
+@keyframes ciGolden60 {
+  0%,100% {filter:brightness(1.04) drop-shadow(0 0 2px #ffd34d);}
+  50% {filter:brightness(1.35) drop-shadow(0 0 6px #ffb300) drop-shadow(0 0 9px #ffdc58);}
+}
+#page-checkin [data-checkin-flash="true"]{
+  animation:ciGolden60 2s ease-in-out var(--ci-elapsed,0ms) 30 normal none!important;
+  z-index:6!important;
+}
+@media(prefers-reduced-motion:reduce){#page-checkin [data-checkin-flash="true"]{animation:none!important;}}
+</style>
 </head>
 <body data-page="register" class="min-h-screen flex flex-col">
 
@@ -3015,7 +3033,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
             </span>
             <span class="flex items-center gap-1.5 text-[#7A7269]">
               <span class="w-3.5 h-3.5 rounded-full seat-draft-gold inline-block"></span>
-              預備桌 (第 54 桌)
+              預備桌 (第 53、54 桌)
             </span>
           </div>
         </div>
@@ -3038,7 +3056,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
           <span id="hallTargetHint" class="text-[#506D82]">請先點選下方桌次卡片，再於展開的大圓桌中點擊綠燈空位</span>
         </div>
 
-        <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
+        <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　第 53、54 桌｜依序開放之預備桌　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
         <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 14 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食，請逐人選擇。</small></div>
         <!-- 桌次快速篩選器 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
@@ -3623,7 +3641,7 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const VIP_HEAD_TABLE = 0; // 0 代表舞台前長官大主桌（12席）
     const VIP_SEATS_COUNT = 12;
     const TOTAL_REGULAR_TABLES = 54;
-    const TABLE_UNITS = {"1": "學務主管", "2": "研發處", "3": "秘書室", "4": "國際處", "5": "民生學院", "6": "護理主管", "7": "健高中心", "8": "學務處", "9": "環安室", "10": "秘書室", "11": "藥物研發", "12": "藥物研發", "13": "護理", "14": "素食", "15": "學務處", "16": "總務處", "17": "食安中心", "18": "妝品", "19": "高照", "20": "護理", "21": "福委", "22": "學務處", "23": "總務處", "24": "人事室", "25": "妝品", "26": "健科", "27": "護理", "28": "福委", "29": "學務處", "30": "會計室", "31": "圖資處", "32": "保營", "33": "健科", "34": "護理", "35": "福委", "36": "學務處", "37": "教務處", "38": "進推", "39": "保營", "40": "護理", "41": "護理", "42": "護理", "43": "通識中心", "44": "教務處", "45": "幼兒園", "46": "幼保", "47": "護理", "48": "護理", "49": "護理", "50": "通識中心", "51": "幼保", "52": "護理", "53": "護理", "54": "預備桌"};
+    const TABLE_UNITS = {"1": "學務主管", "2": "研發處", "3": "秘書室", "4": "國際處", "5": "民生學院", "6": "護理主管", "7": "健高中心", "8": "學務處", "9": "環安室", "10": "秘書室", "11": "藥物研發", "12": "藥物研發", "13": "護理", "14": "素食", "15": "學務處", "16": "總務處", "17": "食安中心", "18": "妝品", "19": "高照", "20": "護理", "21": "福委", "22": "學務處", "23": "總務處", "24": "人事室", "25": "妝品", "26": "健科", "27": "護理", "28": "福委", "29": "學務處", "30": "會計室", "31": "圖資處", "32": "保營", "33": "健科", "34": "護理", "35": "福委", "36": "學務處", "37": "教務處", "38": "進推", "39": "保營", "40": "護理", "41": "護理", "42": "護理", "43": "通識中心", "44": "教務處", "45": "幼兒園", "46": "幼保", "47": "護理", "48": "護理", "49": "護理", "50": "通識中心", "51": "幼保", "52": "護理", "53": "預備桌", "54": "預備桌"};
     const HALL_ROWS = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28], [29, 30, 31, 32, 33, 34, 35], [36, 37, 38, 39, 40, 41, 42], [43, 44, 45, 46, 47, 48, 49], [50, null, null, 51, 52, 53, 54]];
     const tableUnit = t => t===0?"長官主桌":TABLE_UNITS[t]||"";
     const SEATS_PER_TABLE = 10;
@@ -3639,7 +3657,9 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const displaySeatOf = st => displaySeatLabel(st.table,st.seat);
 
     const VEGETARIAN_TABLE = 14;
-    const RESERVE_TABLE = 54;
+    const RESERVE_TABLES = Object.freeze([53,54]);
+    const isReserveTable = t => RESERVE_TABLES.includes(Number(t));
+    const reserveTableMessage = t => Number(t)===53 ? '第53桌須等第1～52桌的非福委桌全部報滿才開放。' : '第54桌須等第1～52桌的非福委桌及第53桌全部報滿才開放。';
     const COMMITTEE_TABLES = [21,28,35];
     const COMMITTEE_NAMES = new Set(["李秉憲", "徐詠涵", "楊馥宇", "蕭國隆", "鄒柔涓", "黃郁茹", "廖柏翔", "柯秀君", "陳亭儒", "葉姵君", "黃桂祥", "余淑芬", "郭玟佑", "阮長海", "江貞紅", "陳竑錫", "林麗敏", "劉岳幗", "李玉秀", "鍾成沛", "曹燕釗", "陳楓旻", "巫蕙伶"]);
     const isCommittee = name=>COMMITTEE_NAMES.has(String(name||'').trim());
@@ -3878,8 +3898,9 @@ function phaseOpen(config,key,now=Date.now()){
       return `第 ${String(tableNum).padStart(2,"0")} 桌（${tableUnit(tableNum)}）`;
     }
 
-    function isReserveTableUnlocked(slots = publicSeatSlots) {
-      for (let t=1; t<RESERVE_TABLE; t++) {
+    function isReserveTableUnlocked(tableNum, slots = publicSeatSlots) {
+      if (!isReserveTable(tableNum)) return true;
+      for (let t=1; t<Number(tableNum); t++) {
         if (isCommitteeTable(t)) continue;
         for (let seat=1; seat<=SEATS_PER_TABLE; seat++) if (!slots[`${t}-${seat}`]) return false;
       }
@@ -4080,7 +4101,7 @@ function phaseOpen(config,key,now=Date.now()){
       }catch(e){throw ciError1111(stage,e);}
     }
     function pollGate52(){ /* V11.8: all phases use the same realtime configuration listener. */ }
-    function syncViews52(){if(!publicData)return;isCloudConnected=!isAdminAuthenticated||privateReady;publicSeatSlots=publicData.slots||{};checkedInSlots=publicData.checkedInSlots||{};const e=isAdminAuthenticated?(privateData||blankEvent52()):publicData;checkedInStaff=e.checkedInStaff||{};luckyDrawWinners=(e.luckyDrawWinners||[]).filter(w=>PRESET_PRIZES.some(p=>p[0]===w.prize));updateSyncBadge(isCloudConnected);if(isCloudConnected)hideSystemAlert();updateNavBadges();refreshPhaseAccess(true);refreshAllUI();if(activeMainPage==='checkin'){renderCheckinPage();if(checkinRecord118&&phaseAllowed('checkin')&&!checkinLookupBusy&&!checkinSubmitting118){if(!(checkinRecord118.seatKeys||regKeys52(checkinRecord118)).every(k=>publicSeatSlots[k])){checkinRecord118=null;document.getElementById('checkinResultCard').textContent='原報名已取消或變更，請重新查詢。';}else renderCheckinActionCard(checkinRecord118);}}if(!isLotterySpinning){clearRevokedDisplay119();renderLotteryPage();}}
+    function syncViews52(){if(!publicData)return;isCloudConnected=!isAdminAuthenticated||privateReady;publicSeatSlots=publicData.slots||{};trackCheckinLights(publicData);checkedInSlots=publicData.checkedInSlots||{};const e=isAdminAuthenticated?(privateData||blankEvent52()):publicData;checkedInStaff=e.checkedInStaff||{};luckyDrawWinners=(e.luckyDrawWinners||[]).filter(w=>PRESET_PRIZES.some(p=>p[0]===w.prize));updateSyncBadge(isCloudConnected);if(isCloudConnected)hideSystemAlert();updateNavBadges();refreshPhaseAccess(true);refreshAllUI();if(activeMainPage==='checkin'){renderCheckinPage();if(checkinRecord118&&phaseAllowed('checkin')&&!checkinLookupBusy&&!checkinSubmitting118){if(!(checkinRecord118.seatKeys||regKeys52(checkinRecord118)).every(k=>publicSeatSlots[k])){checkinRecord118=null;document.getElementById('checkinResultCard').textContent='原報名已取消或變更，請重新查詢。';}else renderCheckinActionCard(checkinRecord118);}}if(!isLotterySpinning){clearRevokedDisplay119();renderLotteryPage();}}
     function validEmailForRules(e){return typeof e==='string'&&e.length<=120&&/^[a-z0-9._%+-]+@mail\.cgust\.edu\.tw$/.test(e);}
     async function sparkAction52(action,d={}){
       const user=auth.currentUser;require52(user,'請先登入');const uid=user.uid, admin=isAdminAuthenticated;
@@ -4093,7 +4114,7 @@ function phaseOpen(config,key,now=Date.now()){
         try{await getDocFromServer(baseRef('system_state','reserve_rules_20261204'));}catch(e){e.registrationStage='RULES_VERSION_CHECK';throw e;}
         require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');const r={...d.registration,ownerUid:uid};r.seatKeys=regKeys52(r);require52(new Set(r.seatKeys).size===r.seatKeys.length,'座位重複');
         const id=opaqueId52();
-        return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);require52(!r.seatKeys.some(k=>k.startsWith('54-'))||isReserveTableUnlocked(p.slots),'RESERVE_CLOSED');const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),{...r,registeredAt:serverTimestamp()});t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return {...r,_docId:id};}).catch(e=>{e.registrationStage='四文件原子報名交易（本人＋'+r.guests.length+'位陪同、'+r.seatKeys.length+'席）';throw e;});
+        return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);require52(r.seatKeys.every(k=>isReserveTableUnlocked(Number(k.split('-')[0]),p.slots)),'RESERVE_CLOSED');const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),{...r,registeredAt:serverTimestamp()});t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return {...r,_docId:id};}).catch(e=>{e.registrationStage='四文件原子報名交易（本人＋'+r.guests.length+'位陪同、'+r.seatKeys.length+'席）';throw e;});
       }
       if(action==='cancel'){
         let stage='查詢原報名紀錄';
@@ -4153,7 +4174,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     // V11.4: one owner of the sign-in transition; never initialize twice for the same transition.
     let manualAdminLogin52=false, handledAuthUid52=null, authEpoch52=0;
-    function resetAuthViews52(){feeOverrides144.clear();closeAdminMove142();selected129.clear();ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
+    function resetAuthViews52(){feeOverrides144.clear();closeAdminMove142();selected129.clear();ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";document.getElementById("checkinFAccountInput").value="";
       stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
     }
     function adminDiagnostic52(message){
@@ -4224,7 +4245,7 @@ function phaseOpen(config,key,now=Date.now()){
     function phaseAllowed(key){return configReady&&isCloudConnected&&phaseOpen(phaseConfig,key);}
     function taipeiInput(ms){if(!Number.isSafeInteger(ms))return "";return new Date(ms+8*3600000).toISOString().slice(0,16);}
     function parseTaipei(value){if(!value)return null;if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))throw Error("請輸入有效日期時間");const t=Date.parse(value+":00+08:00");if(!Number.isSafeInteger(t)||taipeiInput(t)!==value)throw Error("日期時間無效");return t;}
-    function phaseStatus(key){if(!configReady||!isCloudConnected)return "同步中／未連線";const p=getPhase(phaseConfig,key);if(p.mode==="open")return "開放中（手動）";if(p.mode==="closed")return "已關閉（手動）";const now=Date.now();if(now<p.start)return "尚未開放";if(p.end!==null&&now>=p.end)return "已截止";return "開放中（預約）";}
+    function phaseStatus(key){if(!configReady||!isCloudConnected)return "同步中／未連線";const p=getPhase(phaseConfig,key);if(p.mode==="open")return "開放中";if(p.mode==="closed")return "已關閉";const now=Date.now();if(now<p.start)return "尚未開放";if(p.end!==null&&now>=p.end)return "已截止";return "開放中（預約）";}
     function phaseWindow(key){const p=getPhase(phaseConfig,key);return p.mode==="scheduled"?`${taipeiInput(p.start).replace('T',' ')} 起${p.end===null?'｜無截止':` ～ ${taipeiInput(p.end).replace('T',' ')}`}`:"";}
     function refreshPhaseAccess(force=false){
       const sig=JSON.stringify([configReady,isCloudConnected,isAdminAuthenticated,phaseConfig,publicRegistrationOpen,...Object.keys(PHASE_LABELS).map(phaseStatus)]);
@@ -4387,10 +4408,10 @@ function phaseOpen(config,key,now=Date.now()){
       ['學務處','體育室','總務處','環安室'],
       ['秘書室','校長室','人事室','會計室','總務處']
     ];
-    function staffTablePlan(units,slots,needed=1,reserveOpen=false,seed=''){
+    function staffTablePlan(units,slots,needed=1,seed=''){
       const labels=new Set(units.map(staffTableLabel).filter(Boolean));
       const affiliations=new Set([...units,...labels]);
-      const general=Object.keys(TABLE_UNITS).map(Number).filter(t=>!isCommitteeTable(t)&&t!==VEGETARIAN_TABLE&&t!==RESERVE_TABLE&&t!==1&&t!==6);
+      const general=Object.keys(TABLE_UNITS).map(Number).filter(t=>!isCommitteeTable(t)&&t!==VEGETARIAN_TABLE&&!isReserveTable(t)&&t!==1&&t!==6);
       const matching=general.filter(t=>labels.has(TABLE_UNITS[t]));
       const free=t=>Array.from({length:SEATS_PER_TABLE},(_,i)=>!slots[`${t}-${i+1}`]).filter(Boolean).length;
       const stats=new Map();
@@ -4409,7 +4430,7 @@ function phaseOpen(config,key,now=Date.now()){
         candidates.sort((a,b)=>Number(b.near)-Number(a.near)||b.tables-a.tables||b.surplus-a.surplus||b.n-a.n||tie(a.t)-tie(b.t));
         // Offer the highest-ranked tables, not the first table numbers.
         alternatives=candidates.slice(0,3);
-        if(!alternatives.length&&reserveOpen)alternatives=rankOwn([RESERVE_TABLE]);
+        if(!alternatives.length)alternatives=rankOwn(RESERVE_TABLES.filter(t=>isReserveTableUnlocked(t,slots)));
       }
       return {matching,preferred,alternatives};
     }
@@ -4444,13 +4465,13 @@ function phaseOpen(config,key,now=Date.now()){
         else if(formState.mainSeat){line('如需更換桌次，請先點選本人原暫選座位取消，再重新選位。');}
       }
       if(staffLookupStatus==='loading')return;
-      const {matching,preferred,alternatives}=staffTablePlan(staffMatchedUnits,publicSeatSlots,needed,isReserveTableUnlocked(),staffLastName);
+      const {matching,preferred,alternatives}=staffTablePlan(staffMatchedUnits,publicSeatSlots,needed,staffLastName);
       if(preferred.length){line(committee.tables.length?'其他可選擇的所屬單位桌次：':'建議優先選擇所屬單位桌次：');buttons(preferred);}
       else {
         if(matching.length)line(`您所屬單位目前沒有可同桌容納 ${needed} 人的桌次。`);
         else if(staffMatchedUnits.length)line('目前未找到所屬單位的專屬桌次。');
         else line('未能比對服務單位，僅推薦符合容量保護的大單位桌次。');
-        if(alternatives.length){line(alternatives[0].t===RESERVE_TABLE?'預備桌已開放：':'依單位性質、桌次規模及剩餘容量推薦：');buttons(alternatives);}
+        if(alternatives.length){line(isReserveTable(alternatives[0].t)?'預備桌已開放：':'依單位性質、桌次規模及剩餘容量推薦：');buttons(alternatives);}
         else line(committee.tables.length?'目前沒有符合容量保護的其他一般桌次。':'目前沒有符合容量保護的推薦桌次，請查看座位圖或洽活動承辦人。');
       }
       if(preferred.length||alternatives.length)line('請點選建議桌號前往選位；跨單位推薦會避開單桌單位，並保留多桌單位至少10席的剩餘容量。');
@@ -4894,9 +4915,9 @@ function phaseOpen(config,key,now=Date.now()){
       refreshMealSelector();
       renderStaffTables();
       const draftSeats = getAllDraftSelectedSeats();
-      const reserveUnlocked = isReserveTableUnlocked();
+      const reserveUnlocked = t => isReserveTableUnlocked(t);
 
-      const selectableTables=Array.from({length:TOTAL_REGULAR_TABLES},(_,i)=>i+1).filter(t=>(t!==RESERVE_TABLE||reserveUnlocked)&&(!isCommitteeTable(t)||isCommittee(formState.name)));
+      const selectableTables=Array.from({length:TOTAL_REGULAR_TABLES},(_,i)=>i+1).filter(t=>reserveUnlocked(t)&&(!isCommitteeTable(t)||isCommittee(formState.name)));
       const totalAvailable=selectableTables.reduce((n,t)=>n+Array.from({length:SEATS_PER_TABLE},(_,i)=>!publicSeatSlots[`${t}-${i+1}`]).filter(Boolean).length,0);
       document.getElementById("statAvailable").textContent = Math.max(0, totalAvailable);
       document.getElementById("statSelected").textContent = draftSeats.filter(s=>s.table!==VIP_HEAD_TABLE).length;
@@ -4937,7 +4958,7 @@ function phaseOpen(config,key,now=Date.now()){
       if (currentTableFilter === "22-42") return tableNum >= 22 && tableNum <= 42;
       if (currentTableFilter === "43-54") return tableNum >= 43 && tableNum <= 54;
       if (currentTableFilter === "available") {
-        if (tableNum === RESERVE_TABLE && !reserveUnlocked && !Object.keys(publicSeatSlots).some(k=>k.startsWith("54-"))) return false;
+        if (!reserveUnlocked(tableNum)) return false;
         let used = 0;
         for (let s = 1; s <= SEATS_PER_TABLE; s++) {
           if (publicSeatSlots[`${tableNum}-${s}`]) used++;
@@ -4948,12 +4969,12 @@ function phaseOpen(config,key,now=Date.now()){
     }
 
     function miniTableLabel(t){return `<span class="mini-number">${String(t).padStart(2,"0")}</span><span class="mini-special">${tableUnit(t)}</span>`;}
-    function miniTableType(t){return isCommitteeTable(t)?"table-committee":t===VEGETARIAN_TABLE?"table-veg":t===RESERVE_TABLE?"table-reserve":"";}
+    function miniTableType(t){return isCommitteeTable(t)?"table-committee":t===VEGETARIAN_TABLE?"table-veg":isReserveTable(t)?"table-reserve":"";}
     function renderMiniTableCard(tableNum, draftSeats, reserveUnlocked) {
       const isVeg = tableNum === VEGETARIAN_TABLE;
-      const isReserve = tableNum === RESERVE_TABLE;
+      const isReserve = isReserveTable(tableNum);
       const isCommitteeLocked=isCommitteeTable(tableNum)&&!isCommittee(formState.name);
-      const isReserveLocked = isReserve && !reserveUnlocked;
+      const isReserveLocked = isReserve && !reserveUnlocked(tableNum);
       const isInspected = inspectedTable === tableNum;
 
       let occupiedCount = 0;
@@ -5006,9 +5027,9 @@ function phaseOpen(config,key,now=Date.now()){
       if (!stageEl) return;
 
       const isVeg = tableNum === VEGETARIAN_TABLE;
-      const isReserve = tableNum === RESERVE_TABLE;
+      const isReserve = isReserveTable(tableNum);
       const isCommitteeLocked=isCommitteeTable(tableNum)&&!isCommittee(formState.name);
-      const isReserveLocked = isReserve && !reserveUnlocked;
+      const isReserveLocked = isReserve && !reserveUnlocked(tableNum);
 
       let occupiedCount = 0;
       let seatsHtml = "";
@@ -5033,7 +5054,7 @@ function phaseOpen(config,key,now=Date.now()){
         if (isReserveLocked && !occLabel) {
           btnClass = "seat-locked";
           subText = "未開";
-          clickAttr = `onclick="showToast('第54桌須等第1～53桌的非福委桌全部坐滿才開放。')"`;
+          clickAttr = `onclick="showToast('${reserveTableMessage(tableNum)}')"`;
           hoverAttr = `onmouseenter="showSeatTooltip(event, '預備桌（尚未開放）')" onmouseleave="hideSeatTooltip()"`;
         } else if (occLabel) {
           btnClass = isVegSlot({table:tableNum,seat:s})?"seat-occupied veg-seat":"seat-occupied";
@@ -5086,7 +5107,7 @@ function phaseOpen(config,key,now=Date.now()){
               ${badgeHtml}
             </div>
             <span class="text-sm font-semibold ${isReserveLocked ? "text-[#7A7269]" : freeCount > 0 ? "text-[#4E6B54]" : "text-[#B2564E]"}">
-              ${isReserveLocked ? "第1～53桌非福委桌全滿時自動開放" : `尚餘 ${freeCount} 席`}
+              ${isReserveLocked ? reserveTableMessage(tableNum) : `尚餘 ${freeCount} 席`}
             </span>
           </div>
 
@@ -5132,8 +5153,8 @@ function phaseOpen(config,key,now=Date.now()){
       }
 
       if (tableNum === VIP_HEAD_TABLE) return showToast("長官主桌為校長室指定席位，本人自動帶入，不開放選位或更換。陪同者請選一般桌次。");
-      if (tableNum === RESERVE_TABLE && !isReserveTableUnlocked()) {
-        showToast("第54桌須等第1～53桌的非福委桌全部坐滿才開放。");
+      if (!isReserveTableUnlocked(tableNum)) {
+        showToast(reserveTableMessage(tableNum));
         return;
       }
 
@@ -5294,8 +5315,9 @@ function phaseOpen(config,key,now=Date.now()){
         }
       }
 
-      if (draftSeats.some(s => s.table === RESERVE_TABLE) && !isReserveTableUnlocked()) {
-        return showToast("第54桌須等第1～53桌的非福委桌全部坐滿才開放。");
+      const lockedReserveSeat = draftSeats.find(s => !isReserveTableUnlocked(s.table));
+      if (lockedReserveSeat) {
+        return showToast(reserveTableMessage(lockedReserveSeat.table));
       }
 
       for (const s of draftSeats) {
@@ -5308,7 +5330,7 @@ function phaseOpen(config,key,now=Date.now()){
       const total = calculateTotalAmount();
       const maskedHost = maskMiddleName(formState.name);
       const targetTable = formState.mainSeat.table;
-      const tableSpecialTag = targetTable === VEGETARIAN_TABLE ? "（🌱 素食桌）" : targetTable === RESERVE_TABLE ? "（預備桌）" : "";
+      const tableSpecialTag = targetTable === VEGETARIAN_TABLE ? "（🌱 素食桌）" : isReserveTable(targetTable) ? "（預備桌）" : "";
       let detailHtml = `
         <div class="p-3.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] space-y-1.5 text-sm">
           <div><span class="text-[#506D82]">報名人：</span><strong>${escapeHtml(formState.name)}</strong>（${escapeHtml(formState.fAccount)}／分機 ${escapeHtml(formState.ext)}）</div>
@@ -5473,7 +5495,7 @@ function phaseOpen(config,key,now=Date.now()){
           const parts = msg.split(":");
           showToast(`抱歉！${formatTableName(Number(parts[1]))} ${displaySeatLabel(parts[1],parts[2])} 號席剛剛被其他同仁搶先一步鎖定，請點選其他綠燈空位！`);
         } else if (msg === "RESERVE_CLOSED") {
-          showToast("預備桌尚未開放：非福委桌仍有空位，請重新選位。",9000);
+          showToast("預備桌尚未開放：前序非福委桌仍有空位，請重新選位。",9000);
         } else if (msg === "REGISTRATION_CLOSED") {
           showToast("報名尚未開放或已截止。請聯繫管理員確認活動時程。", 9000);
         } else {
@@ -5740,7 +5762,7 @@ function phaseOpen(config,key,now=Date.now()){
           `;
           return;
         }
-        if(phaseAllowed("checkin")){checkinRecord118=reg;document.getElementById("checkinCodeInput").value="";renderCheckinActionCard(reg);}
+        if(phaseAllowed("checkin")){checkinRecord118=reg;document.getElementById("checkinCodeInput").value="";document.getElementById("checkinFAccountInput").value="";renderCheckinActionCard(reg);focusCheckinSeat(reg.mainSeat);}
       } catch (e) {
         console.error("Check-in lookup error:", e);
         cardEl.textContent="未取得報名紀錄，請確認資料後重新查詢。";
@@ -5779,7 +5801,7 @@ function phaseOpen(config,key,now=Date.now()){
             </div>
             ${isGLit
               ? `<span class="px-2.5 py-1 rounded-lg bg-[#F59E0B] text-[#FFFFFF] font-bold">✨ 已亮燈</span>`
-              : `<button type="button" onclick="confirmCheckInMembers('${reg.fAccount}', '${gKey}')" class="px-2.5 py-1 rounded-lg bg-[#6E8B74] hover:bg-[#5A7560] text-[#FFFFFF] font-bold cursor-pointer">簽到亮燈</button>`
+              : `<button type="button" onclick="confirmCurrentCheckin( '${gKey}')" class="px-2.5 py-1 rounded-lg bg-[#6E8B74] hover:bg-[#5A7560] text-[#FFFFFF] font-bold cursor-pointer">簽到亮燈</button>`
             }
           </div>
         `;
@@ -5789,8 +5811,7 @@ function phaseOpen(config,key,now=Date.now()){
         <div class="p-4 rounded-xl bg-[#EDF6FC] border-2 border-[#DFC397] space-y-3">
           <div class="flex items-center justify-between border-b border-[#E5D9C8] pb-2">
             <div>
-              <div class="text-xs text-[#506D82]">報名編號：${reg.regId}</div>
-              <div class="text-base font-bold text-[#193D58]">${escapeHtml(reg.name)}（${reg.fAccount}）</div>
+              <div class="text-base font-bold text-[#193D58]">${escapeHtml(maskMiddleName(reg.name))}</div>
             </div>
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${allLit ? "bg-[#E9F0EA] text-[#4E6B54]" : "bg-[#FFF3DF] text-[#8A5A19]"}">
               ${allLit ? "全組已報到亮燈" : "待完成簽到"}
@@ -5801,12 +5822,12 @@ function phaseOpen(config,key,now=Date.now()){
             <!-- 本人 -->
             <div class="flex items-center justify-between py-2.5 px-3 rounded-lg ${isMainLit ? "bg-[#FFF7E6] border-[#E6C794]" : "bg-[#FFFFFF] border-[#DCEAF4]"} border text-sm gap-2">
               <div>
-                <div class="font-bold text-[#193D58]">${escapeHtml(reg.name)}（本人・具抽獎資格）</div>
+                <div class="font-bold text-[#193D58]">${escapeHtml(maskMiddleName(reg.name))}（本人・具抽獎資格）</div>
                 <div class="text-xs text-[#46677C]">${formatTableName(reg.mainSeat.table)} ${displaySeatOf(reg.mainSeat)} 號席${dietTag(reg.mainSeat)}</div>
               </div>
               ${isMainLit
                 ? `<span class="px-3 py-1 rounded-lg bg-[#F59E0B] text-[#FFFFFF] text-xs font-bold shrink-0">✨ 已報到亮燈</span>`
-                : `<button type="button" onclick="confirmCheckInMembers('${reg.fAccount}', '${mainKey}')" class="px-3 py-1.5 rounded-lg bg-[#397DA8] hover:bg-[#27658E] text-[#FFFFFF] text-xs font-bold cursor-pointer shrink-0">本人報到亮燈</button>`
+                : `<button type="button" onclick="confirmCurrentCheckin( '${mainKey}')" class="px-3 py-1.5 rounded-lg bg-[#397DA8] hover:bg-[#27658E] text-[#FFFFFF] text-xs font-bold cursor-pointer shrink-0">本人報到亮燈</button>`
               }
             </div>
 
@@ -5814,7 +5835,7 @@ function phaseOpen(config,key,now=Date.now()){
           </div>
 
           ${!allLit ? `
-            <button type="button" onclick="confirmCheckInMembers('${reg.fAccount}', 'ALL')"
+            <button type="button" onclick="confirmCurrentCheckin( 'ALL')"
               class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#D99B38] to-[#397DA8] hover:opacity-95 text-[#FFFFFF] text-sm font-bold shadow-sm cursor-pointer">
               ✨ 一鍵全組報到並點亮所有座位
             </button>
@@ -5827,6 +5848,10 @@ function phaseOpen(config,key,now=Date.now()){
       `;
     }
 
+    window.confirmCurrentCheckin = function(target){
+      if(!checkinRecord118)return showToast('請先查詢報到資料。');
+      return confirmCheckInMembers(checkinRecord118.fAccount,target);
+    };
     window.confirmCheckInMembers = async function(fAccount, targetKeyOrAll) {
       if(checkinSubmitting118)return;
       if(!phaseAllowed("checkin"))return showToast("報到尚未開放或已關閉。");
@@ -5834,7 +5859,8 @@ function phaseOpen(config,key,now=Date.now()){
       checkinSubmitting118=true;ciNotice1111('');
       try {
         const reg=await callBackend("checkin",{fAccount:fAccUpper,target:targetKeyOrAll});
-        checkinInspectedTable = reg.mainSeat.table === VIP_HEAD_TABLE ? 1 : reg.mainSeat.table;
+        const focusSeat=targetKeyOrAll==='ALL'?reg.mainSeat:[reg.mainSeat,...(reg.guests||[]).map(g=>g.seatInfo).filter(Boolean)].find(st=>seatKey52(st)===targetKeyOrAll)||reg.mainSeat;
+        focusCheckinSeat(focusSeat);
         showToast("報到成功！本人完成報到才具抽獎資格。");
         if(phaseAllowed("checkin")){checkinRecord118=reg;renderCheckinActionCard(reg);}
       } catch (e) {
@@ -5845,6 +5871,39 @@ function phaseOpen(config,key,now=Date.now()){
       }finally{checkinSubmitting118=false;}
     };
 
+    function checkinPublicName(item){
+      const alias=occupiedLabel1112(seatKey52(item));
+      return alias.endsWith('（本人）')?alias.replace(/（本人）$/,''):(/^[㐀-鿿]O(?:O?[㐀-鿿])?$/.test(item.name||'')?item.name:seatMask1112(item.name));
+    }
+    // 60s per newly checked-in seat; subsequent snapshots/rendering never restart the timer.
+    let checkinSeenSlots=null;
+    const checkinLightStart=new Map();
+    function trackCheckinLights(data,now=Date.now()){
+      const next=data.checkedInSlots||{}, previous=checkinSeenSlots;
+      const mainTimes=new Map(Object.values(data.checkedInStaff||{}).map(item=>[seatKey52(item),Number(item.checkedInAt)]));
+      for(const k of checkinLightStart.keys())if(next[k]!==true)checkinLightStart.delete(k);
+      for(const [k,v] of Object.entries(next)){
+        if(v!==true||previous?.[k]===true)continue;
+        const recorded=mainTimes.get(k);
+        const start=Number.isFinite(recorded)&&recorded>0?Math.min(recorded,now):(previous?now:null);
+        if(start!==null&&now-start<60000)checkinLightStart.set(k,start);
+      }
+      checkinSeenSlots={...next};
+    }
+    function checkinFlashAttrs(k,now=Date.now()){
+      const start=checkinLightStart.get(k);
+      if(start===undefined||now-start>=60000)return '';
+      return ` data-checkin-flash="true" style="--ci-elapsed:-${Math.max(0,now-start)}ms"`;
+    }
+    function focusCheckinSeat(st){
+      if(!st)return;
+      if(st.table!==VIP_HEAD_TABLE)checkinInspectedTable=st.table;
+      if(activeMainPage!=='checkin')return;
+      renderCheckinPage();
+      const grid=document.getElementById('checkinHallGrid');
+      const el=grid?.querySelector(`[data-checkin-table="${st.table}"]`);
+      if(el){const r=el.getBoundingClientRect(),g=grid.getBoundingClientRect();grid.scrollTop+=r.top-g.top-(grid.clientHeight-r.height)/2;}
+    }
     function renderCheckinPage() {
       const totalBookedSeats = Object.keys(publicSeatSlots).length;
       const litSeatsCount = Object.keys(checkedInSlots).filter(k => publicSeatSlots[k]).length;
@@ -5859,13 +5918,13 @@ function phaseOpen(config,key,now=Date.now()){
 
       // 最新報到列表
       const recentListEl = document.getElementById("recentCheckinList");
-      const staffArr = Object.values(checkedInStaff).sort((a, b) => (b.checkedInAt || 0) - (a.checkedInAt || 0));
+      const staffArr = Object.values(publicData?.checkedInStaff||{}).filter(item=>checkedInSlots[seatKey52(item)]).sort((a, b) => (b.checkedInAt || 0) - (a.checkedInAt || 0));
       if (staffArr.length === 0) {
         recentListEl.innerHTML = `<div class="text-center py-3 text-[#607C91]">尚未有同仁完成報到簽到</div>`;
       } else {
         recentListEl.innerHTML = staffArr.slice(0, 15).map(item => `
           <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#FFF7E6] border border-[#EBD5B3]">
-            <span class="font-bold text-[#193D58]">✨ ${escapeHtml(item.name==='同仁'?'同仁':maskMiddleName(item.name))}（${escapeHtml(isAdminAuthenticated?item.fAccount:"已報到")}）</span>
+            <span class="font-bold text-[#193D58]">✨ ${escapeHtml(checkinPublicName(item))}</span>
             <span class="text-[#8A5A19] font-semibold">${formatTableName(item.table)} ${displaySeatOf(item)}號</span>
           </div>
         `).join("");
@@ -5888,7 +5947,7 @@ function phaseOpen(config,key,now=Date.now()){
         const tip = `主桌 ${displaySeatLabel(VIP_HEAD_TABLE,s)} 號：${vipAssignedAlias(s)}`;
         vipDots += `
           <span onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()" onclick="showToast('${escapeHtml(tip)}')"
-            class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center cursor-pointer transition ${dotCls} ${occ&&isVegSlot({table:VIP_HEAD_TABLE,seat:s})?"veg-check-seat":""}">
+            class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center cursor-pointer transition ${dotCls} ${occ&&isVegSlot({table:VIP_HEAD_TABLE,seat:s})?"veg-check-seat":""}"${isLit?checkinFlashAttrs(k):""}>
             ${displaySeatLabel(VIP_HEAD_TABLE,s)}${occ&&isVegSlot({table:VIP_HEAD_TABLE,seat:s})?"🌱":""}
           </span>
         `;
@@ -5920,11 +5979,11 @@ function phaseOpen(config,key,now=Date.now()){
                 if (occ) tableBooked++;
                 if (isLit) tableLit++;
                 const cls = isLit ? "dot-checked-in" : occ ? "seat-booked-coral" : "seat-empty-green";
-                dots.push(`<span class="w-2 h-2 rounded-full ${cls} ${occ&&isVegSlot({table:tNum,seat:s})?"veg-check-dot":""} inline-block">${occ&&isVegSlot({table:tNum,seat:s})?"🌱":""}</span>`);
+                dots.push(`<span class="w-2 h-2 rounded-full ${cls} ${occ&&isVegSlot({table:tNum,seat:s})?"veg-check-dot":""} inline-block"${isLit?checkinFlashAttrs(k):""}>${occ&&isVegSlot({table:tNum,seat:s})?"🌱":""}</span>`);
               }
               const isSelected = checkinInspectedTable === tNum;
               return `
-                <button type="button" onclick="inspectCheckinTable(${tNum})"
+                <button type="button" onclick="inspectCheckinTable(${tNum})" data-checkin-table="${tNum}"
                   class="gala-mini ${miniTableType(tNum)} p-2 rounded-xl border text-center transition flex flex-col items-center gap-1 cursor-pointer ${isSelected ? "bg-[#FFF7E6] border-2 border-[#D99B38]" : "bg-[#F3F9FE] border-[#D1E3F0] hover:border-[#D99B38]"}">
                   <div class="mini-label">${miniTableLabel(tNum)}</div>
                   <div class="text-[11px] font-semibold ${tableLit > 0 ? "text-[#B87D2E]" : "text-[#607C91]"}" aria-hidden="true"></div>
@@ -5981,9 +6040,9 @@ function phaseOpen(config,key,now=Date.now()){
 
         if(occ&&isVegSlot({table:tableNum,seat:s})){cls+=" veg-check-seat";sub="🌱"+sub;tip+="・素食";}
         seatsHtml += `
-          <div style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px;"
+          <div style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px;${isLit&&checkinLightStart.has(k)?`--ci-elapsed:-${Math.max(0,Date.now()-checkinLightStart.get(k))}ms;`:''}"
             onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()" onclick="showToast('${escapeHtml(tip)}')"
-            class="seat-btn ${cls}">
+            class="seat-btn ${cls}"${isLit&&checkinFlashAttrs(k)?' data-checkin-flash="true"':''}>
             <span class="font-bold text-xs">${displaySeatLabel(tableNum,s)}</span>
             <span class="text-[10px]">${sub}</span>
           </div>
@@ -6705,7 +6764,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(Object.hasOwn(p.slots,k)||Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k))return false;
       if((seat.table===VIP_HEAD_TABLE)!==(person.guestIndex===-1&&isVipExecutiveName(r.name)))return false;
       if(isCommitteeTable(seat.table)&&(!isCommittee(person.name)||!isCommittee(r.name)))return false;
-      if(seat.table===RESERVE_TABLE&&!isReserveTableUnlocked(p.slots))return false;
+      if(!isReserveTableUnlocked(seat.table,p.slots))return false;
       if(seat.table===VEGETARIAN_TABLE&&meal!=='veg')return false;
       if(seat.table!==VEGETARIAN_TABLE&&meal==='veg'&&!vegFull(p.slots))return false;
       return true;
@@ -6952,7 +7011,7 @@ function phaseOpen(config,key,now=Date.now()){
           ? "舞台前主桌(12席)"
           : item.table === VEGETARIAN_TABLE
             ? "素食桌"
-            : item.table === RESERVE_TABLE
+            : isReserveTable(item.table)
               ? "預備桌"
               : "一般桌";
         rows.push([
