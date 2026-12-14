@@ -2922,7 +2922,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
               <label class="block text-sm font-semibold text-[#35546D] mb-1">參加者姓名 <span class="text-[#C86D65]">*</span></label>
               <input id="inputName" type="text" placeholder="請輸入真實姓名" oninput="handleMainInput()"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base text-[#193D58] placeholder-[#ACA397] focus:outline-none focus:border-[#397DA8] focus:bg-[#FFFFFF] transition" />
-              <p id="committeeHint" class="committee-hint" hidden>福委專屬桌：請優先選擇第 21、28、35 桌；若已滿或需與非委員同行，可選一般桌。</p><p id="vipNameHint" class="hidden text-xs text-[#9B7744] font-bold mt-1">👑 長官專席：本人座位由校長室指定，系統自動帶入，不可選位或更換。陪同者請選一般桌次。</p>
+              <p id="committeeHint" class="committee-hint" hidden>福委及主持人可選第 21、28、35 桌；若已滿或需與不具選位資格者同行，可選一般桌。</p><p id="vipNameHint" class="hidden text-xs text-[#9B7744] font-bold mt-1">👑 長官專席：本人座位由校長室指定，系統自動帶入，不可選位或更換。陪同者請選一般桌次。</p>
               <div id="staffAssist" class="mt-2 p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] space-y-2" aria-live="polite">
                 <p class="text-sm font-semibold text-[#35546D]">智慧桌次推薦</p>
                 <p id="staffMatchHint" class="text-xs text-[#506D82]">輸入姓名後，依公告單位與即時空位直接推薦桌次。</p>
@@ -3662,13 +3662,13 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const isReserveTable = t => RESERVE_TABLES.includes(Number(t));
     const reserveTableMessage = t => Number(t)===53 ? '第53桌須等第1～52桌的非福委桌全部報滿才開放。' : '此桌次不存在或已取消。';
     const COMMITTEE_TABLES = [21,28,35];
-    const COMMITTEE_NAMES = new Set(["李秉憲", "徐詠涵", "楊馥宇", "蕭國隆", "鄒柔涓", "黃郁茹", "廖柏翔", "柯秀君", "陳亭儒", "葉姵君", "黃桂祥", "余淑芬", "郭玟佑", "阮長海", "江貞紅", "陳竑錫", "林麗敏", "劉岳幗", "李玉秀", "鍾成沛", "曹燕釗", "陳楓旻", "巫蕙伶"]);
+    const COMMITTEE_NAMES = new Set(["李秉憲", "徐詠涵", "楊馥宇", "蕭國隆", "鄒柔涓", "黃郁茹", "廖柏翔", "柯秀君", "陳亭儒", "葉姵君", "黃桂祥", "余淑芬", "郭玟佑", "阮長海", "江貞紅", "陳竑錫", "林麗敏", "劉岳幗", "李玉秀", "鍾成沛", "曹燕釗", "陳楓旻", "巫蕙伶", "鄭麗芬", "李興旺"]);
     const isCommittee = name=>COMMITTEE_NAMES.has(String(name||'').trim());
     const isCommitteeTable = t=>COMMITTEE_TABLES.includes(t);
     const vegFull = slots=>Array.from({length:SEATS_PER_TABLE},(_,i)=>slots[`${VEGETARIAN_TABLE}-${i+1}`]).every(Boolean);
     const isVegSlot = (s,slots=publicSeatSlots)=>s.table===VEGETARIAN_TABLE||s.meal==='veg'||slots[`${s.table}-${s.seat}`]==='已預訂・素食';
     const dietTag = s=>s&&isVegSlot(s)?' 🌱 素食':'';
-    function validateSpecialSeats(r,slots){if(!vipAssignmentValid(r.name,r.mainSeat)||r.guests.some(g=>g.seatInfo?.table===VIP_HEAD_TABLE))throw Error('長官主桌須依指定席號報名，陪同者請選一般桌。');const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第21、28、35桌為福委專屬桌，僅名單內委員本人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第14桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第14桌為素食桌。');}}
+    function validateSpecialSeats(r,slots){if(!vipAssignmentValid(r.name,r.mainSeat)||r.guests.some(g=>g.seatInfo?.table===VIP_HEAD_TABLE))throw Error('長官主桌須依指定席號報名，陪同者請選一般桌。');const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第21、28、35桌為福委專屬桌，僅名單內福委及主持人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第14桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第14桌為素食桌。');}}
     function refreshMealSelector(){const el=document.getElementById('mealOverflow');if(!el)return;el.hidden=!vegFull(publicSeatSlots);if(el.hidden)document.getElementById('nextMeal').value='meat';}
 
     const COMPANION_ROLES = [
@@ -4517,12 +4517,12 @@ function phaseOpen(config,key,now=Date.now()){
       if(committee.member){
         if(committee.tables.length){
           const group=document.createElement('div');group.className='mt-1 p-2 rounded-lg border';group.style.background='#EFE8F8';group.style.borderColor='#C8B0E0';group.style.color='#735098';box.append(group);
-          line('已辨識福利委員會委員身分',group).className='font-semibold';
+          line('已符合福委專屬桌選位資格',group).className='font-semibold';
           line('建議優先選擇福委專屬桌次：',group);buttons(committee.tables,group,true);
         }else if(committee.eligible){line(`福委專屬桌目前無法同桌容納 ${needed} 人，請參考一般桌次。`);}
-        else if(committee.pending){line('待需佔位的陪同者姓名填妥後，將重新確認福委專屬桌資格；如與非福委同行，請選一般桌。');}
-        else {line('同行者包含非福委，請選擇一般桌次，以便全員同桌。');}
-        if(formState.mainSeat&&isCommitteeTable(formState.mainSeat.table)&&!committee.eligible){line('若陪同者非福委，請先點選本人原暫選座位取消，再重新選擇一般桌；所有同行者須同桌。');}
+        else if(committee.pending){line('待需佔位的陪同者姓名填妥後，將重新確認福委專屬桌資格；如與不具福委桌選位資格者同行，請選一般桌。');}
+        else {line('同行者包含不具福委桌選位資格者，請選擇一般桌次，以便全員同桌。');}
+        if(formState.mainSeat&&isCommitteeTable(formState.mainSeat.table)&&!committee.eligible){line('若陪同者不具福委桌選位資格，請先點選本人原暫選座位取消，再重新選擇一般桌；所有同行者須同桌。');}
         else if(formState.mainSeat){line('如需更換桌次，請先點選本人原暫選座位取消，再重新選位。');}
       }
       if(staffLookupStatus==='loading')return;
@@ -5148,7 +5148,7 @@ function phaseOpen(config,key,now=Date.now()){
       let centerSubText = tableUnit(tableNum);
       let badgeHtml = "";
 
-      if (isCommitteeTable(tableNum)) {centerSubText="福委專屬桌";badgeHtml=`<span class="committee-badge">福利委員會委員專屬</span>`;} else if (isVeg) {
+      if (isCommitteeTable(tableNum)) {centerSubText="福委專屬桌";badgeHtml=`<span class="committee-badge">福委及指定主持人專屬</span>`;} else if (isVeg) {
         tableSurfaceClass = "veg-table-surface";
         centerTitleColor = "text-[#4E6B54]";
         centerSubText = "🌱 素食桌";
@@ -5257,7 +5257,7 @@ function phaseOpen(config,key,now=Date.now()){
 
       const isVip = isVipExecutiveName(formState.name);
       const targetName=target.type==='main'?formState.name:formState.guests.find(g=>g.id===target.guestId)?.name;
-      if(isCommitteeTable(tableNum)&&(!isCommittee(formState.name)||!isCommittee(targetName)))return showToast('第 21、28、35 桌為福利委員會委員專屬桌，請選擇其他桌次。');
+      if(isCommitteeTable(tableNum)&&(!isCommittee(formState.name)||!isCommittee(targetName)))return showToast('第 21、28、35 桌限福委及指定主持人選位，請選擇其他桌次。');
       if(publicSeatSlots[`${tableNum}-${seatNum}`])return showToast('此座位已被預訂，請選擇其他空位。');
       const meal=tableNum===VEGETARIAN_TABLE?'veg':vegFull(publicSeatSlots)?document.getElementById('nextMeal').value:'meat';
       if (target.type === "main") {
