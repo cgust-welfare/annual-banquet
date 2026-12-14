@@ -3057,7 +3057,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         </div>
 
         <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　第 53 桌｜一般非福委桌全滿後開放　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
-        <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 14 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食，請逐人選擇。</small></div>
+        <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 14 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食；已選座位請在座位明細逐人修改餐別。</small></div>
         <!-- 桌次快速篩選器 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
           <div class="flex items-center gap-2 flex-wrap">
@@ -3669,7 +3669,7 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const isVegSlot = (s,slots=publicSeatSlots)=>s.table===VEGETARIAN_TABLE||s.meal==='veg'||slots[`${s.table}-${s.seat}`]==='已預訂・素食';
     const dietTag = s=>s&&isVegSlot(s)?' 🌱 素食':'';
     function validateSpecialSeats(r,slots){if(!vipAssignmentValid(r.name,r.mainSeat)||r.guests.some(g=>g.seatInfo?.table===VIP_HEAD_TABLE))throw Error('長官主桌須依指定席號報名，陪同者請選一般桌。');const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第21、28、35桌為福委專屬桌，僅名單內福委及主持人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第14桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第14桌為素食桌。');}}
-    function refreshMealSelector(){const el=document.getElementById('mealOverflow');if(!el)return;el.hidden=!vegFull(publicSeatSlots);if(el.hidden)document.getElementById('nextMeal').value='meat';}
+    function refreshMealSelector(){const el=document.getElementById('mealOverflow');if(!el)return;el.hidden=!vegFull(publicSeatSlots)||!getCurrentSelectionTarget();if(el.hidden)document.getElementById('nextMeal').value='meat';}
 
     const COMPANION_ROLES = [
       { id: "family", label: "一般眷屬" },
@@ -4790,6 +4790,19 @@ function phaseOpen(config,key,now=Date.now()){
       }).join("");
     }
 
+    function draftMealLabel144(st){return st?.table===VEGETARIAN_TABLE||st?.meal==='veg'?'🌱 素食':'葷食';}
+    function draftMealSelect144(st,idx){
+      if(!st)return '';
+      if(st.table===VEGETARIAN_TABLE)return '<span class="text-xs font-bold" style="color:#6f4596">🌱 素食（專桌）</span>';
+      return `<label class="text-xs font-bold" style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">餐別 <select aria-label="${idx===-1?'本人':'陪同者 '+(idx+1)}餐別" style="appearance:auto;background:white;border:1px solid #b99ad8;border-radius:6px;padding:4px 6px" onchange="changeDraftMeal144(${idx},this.value)"><option value="meat" ${st.meal!=='veg'?'selected':''}>葷食</option><option value="veg" ${st.meal==='veg'?'selected':''} ${!vegFull(publicSeatSlots)&&st.meal!=='veg'?'disabled':''}>🌱 素食</option></select></label>`;
+    }
+    window.changeDraftMeal144=function(idx,meal){
+      if(!['meat','veg'].includes(meal))return;
+      const st=idx===-1?formState.mainSeat:formState.guests[idx]?.seat;
+      if(!st)return;
+      if(st.table===VEGETARIAN_TABLE&&meal!=='veg'||st.table!==VEGETARIAN_TABLE&&meal==='veg'&&!vegFull(publicSeatSlots)){showToast('第14桌為素食專桌；第14桌滿後才可在其他桌新增素食選位。');updateBillingAndSeatPreview();return;}
+      st.meal=meal;updateBillingAndSeatPreview();renderBanquetHall();showToast('已更新 '+formatTableName(st.table)+' '+displaySeatOf(st)+' 號席餐別：'+draftMealLabel144(st));
+    };
     function updateBillingAndSeatPreview() {
       const needed = getRequiredSeatCount();
       const draftSeats = getAllDraftSelectedSeats();
@@ -4856,9 +4869,10 @@ function phaseOpen(config,key,now=Date.now()){
         ? `${formatTableName(mainSeat.table)}${mainSeat.table === VEGETARIAN_TABLE ? "(素食桌)" : ""}・${displaySeatOf(mainSeat)} 號席${dietTag(mainSeat)}`
         : (isVip ? `校長室指定主桌 ${displaySeatLabel(VIP_HEAD_TABLE,vipAssignedSeat(formState.name))} 號席` : "請至選位區點選綠燈");
       rows.push(`
-        <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4]">
+        <div class="flex flex-wrap items-center justify-between gap-1 py-1.5 px-2.5 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4]">
           <span class="font-medium text-[#193D58]">本人：${hostTag}</span>
           <span class="${mainSeat ? "text-[#4E6B54] font-bold" : "text-[#C86D65]"}">${mainSeatText}${isVip?"（固定）":""}</span>
+          ${draftMealSelect144(mainSeat,-1)}
         </div>
       `);
 
@@ -4868,7 +4882,7 @@ function phaseOpen(config,key,now=Date.now()){
         const gRealName = escapeHtml(g.name.trim() || `陪同者 #${idx + 1}`);
         if (!pricing.needsSeat) {
           rows.push(`
-            <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4]">
+            <div class="flex flex-wrap items-center justify-between gap-1 py-1.5 px-2.5 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4]">
               <span class="text-[#35546D]">${gRealName}（${pricing.shortLabel}）</span>
               <span class="text-[#506D82]">免費・不佔位</span>
             </div>
@@ -4881,9 +4895,10 @@ function phaseOpen(config,key,now=Date.now()){
             ? `${formatTableName(s.table)}${s.table === VEGETARIAN_TABLE ? "(素食桌)" : ""}・${displaySeatOf(s)} 號席${dietTag(s)}`
             : "請至一般選位區點選綠燈";
           rows.push(`
-            <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4]">
+            <div class="flex flex-wrap items-center justify-between gap-1 py-1.5 px-2.5 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4]">
               <span class="text-[#35546D]">${aliasLabel}（${gRealName}）</span>
               <span class="${s ? "text-[#4E6B54] font-bold" : "text-[#C86D65]"}">${gSeatFormatted}</span>
+              ${draftMealSelect144(s,idx)}
             </div>
           `);
         }
@@ -5401,7 +5416,7 @@ function phaseOpen(config,key,now=Date.now()){
         <div class="space-y-1.5 text-sm">
           <div class="font-bold text-[#35546D]">出席與座位明細：</div>
           <div class="flex justify-between py-1 border-b border-[#E1EDF5]">
-            <span>1. ${escapeHtml(formState.name)}（公開標示：${escapeHtml(maskedHost)}・${formatTableName(formState.mainSeat.table)} ${displaySeatOf(formState.mainSeat)} 號席${dietTag(formState.mainSeat)}）</span>
+            <span>1. ${escapeHtml(formState.name)}（公開標示：${escapeHtml(maskedHost)}・${formatTableName(formState.mainSeat.table)} ${displaySeatOf(formState.mainSeat)} 號席・餐別：${draftMealLabel144(formState.mainSeat)}）</span>
             <span class="font-semibold">0 元</span>
           </div>
       `;
@@ -5410,7 +5425,7 @@ function phaseOpen(config,key,now=Date.now()){
       formState.guests.forEach((g, idx) => {
         const pricing = getCompanionPricing(g);
         if (pricing.needsSeat) seatedOrder += 1;
-        const seatStr = pricing.needsSeat && g.seat ? `公開標示：${escapeHtml(maskedHost)}眷屬${seatedOrder}・${formatTableName(g.seat.table)} ${displaySeatOf(g.seat)} 號席${dietTag(g.seat)}` : "不佔位";
+        const seatStr = pricing.needsSeat && g.seat ? `公開標示：${escapeHtml(maskedHost)}眷屬${seatedOrder}・${formatTableName(g.seat.table)} ${displaySeatOf(g.seat)} 號席・餐別：${draftMealLabel144(g.seat)}` : "不佔位";
         detailHtml += `
           <div class="flex justify-between py-1 border-b border-[#E1EDF5]">
             <span>${idx + 2}. ${escapeHtml(g.name.trim())}（${pricing.shortLabel}・${seatStr}）</span>
@@ -6803,12 +6818,12 @@ function phaseOpen(config,key,now=Date.now()){
         const isChecked = Boolean(checkedInStaff[r.fAccount.toUpperCase()]);
         const anyChecked127=(r.seatKeys||regKeys52(r)).some(k=>checkedInSlots[k]===true)||isChecked;
         const peopleList = [
-          `<div class="font-semibold text-[#193D58]">・${escapeHtml(r.name)}（本人・${tableStr} ${displaySeatOf(r.mainSeat)}號${dietTag(r.mainSeat)}）</div>`,
-          ...(r.guests || []).map(g => {
+          `<div class="font-semibold text-[#193D58]">・${escapeHtml(r.name)}（本人・${tableStr} ${displaySeatOf(r.mainSeat)}號・${draftMealLabel144(r.mainSeat)}） ${adminMealButton144(r,r.mainSeat,-1)}</div>`,
+          ...(r.guests || []).map((g,i) => {
             const gVegTag = g.seatInfo && g.seatInfo.table === VEGETARIAN_TABLE ? "(素食桌)" : "";
             const seatInfo = g.seatInfo ? `${formatTableName(g.seatInfo.table)}${gVegTag} ${displaySeatOf(g.seatInfo)}號${dietTag(g.seatInfo)}` : "不佔位";
             const label = g.shortLabel || g.roleLabel || "陪同者";
-            return `<div class="text-[#46677C]">・${escapeHtml(g.name)}（${escapeHtml(label)}・${seatInfo}・${g.fee}元）</div>`;
+            return `<div class="text-[#46677C]">・${escapeHtml(g.name)}（${escapeHtml(label)}・${seatInfo}・${g.fee}元） ${g.seatInfo?adminMealButton144(r,g.seatInfo,i):''}</div>`;
           })
         ].join("");
 
@@ -6835,6 +6850,53 @@ function phaseOpen(config,key,now=Date.now()){
       }).join("");
     };
 
+    let adminMealBusy144=false;
+    function adminMealButton144(r,st,idx){
+      if(!st||st.table===VEGETARIAN_TABLE)return '';
+      const current=st.meal==='veg'?'veg':'meat';
+      const target=current==='veg'?'meat':'veg';
+      const publicMeal=publicSeatSlots[seatKey52(st)];
+      const mismatch=publicMeal!==(current==='veg'?'已預訂・素食':'已預訂');
+      const btn=(meal,label)=>`<button type="button" data-id="${escapeHtml(r._docId)}" data-idx="${idx}" data-key="${seatKey52(st)}" data-person="${escapeHtml(idx===-1?'':r.guests[idx].id)}" data-meal="${meal}" onclick="adminChangeMeal144(this)" class="px-2 py-1 rounded-lg border text-xs font-bold" style="color:#633d92;background:#f1e8fc;border-color:#c6a9e2;margin:2px">${label}</button>`;
+      return btn(target,target==='veg'?'改為素食':'改為葷食')+(mismatch?btn(current,'同步'+(current==='veg'?'素食':'葷食')):'');
+    }
+    window.adminChangeMeal144=async function(btn){
+      if(adminMealBusy144||!ready129())return showToast('請先確認管理員登入及雲端名單已同步。');
+      const {id,key,person,meal}=btn.dataset,idx=Number(btn.dataset.idx);
+      if(!['veg','meat'].includes(meal)||!Number.isInteger(idx)||idx < -1||idx>2)return;
+      const shown=adminRegistrations.find(r=>r._docId===id),st=idx===-1?shown?.mainSeat:shown?.guests?.[idx]?.seatInfo;
+      if(!st||seatKey52(st)!==key||st.table===VEGETARIAN_TABLE)return showToast('座位資料已變更，請重新讀取。');
+      const name=idx===-1?shown.name:shown.guests[idx].name;
+      const label=meal==='veg'?'素食':'葷食';
+      if(!confirm(`確認將 ${name}｜${formatTableName(st.table)} ${displaySeatOf(st)} 號席改為${label}？\n保留原座位、報名編號、取消碼及費用。`))return;
+      adminMealBusy144=true;btn.disabled=true;let committed=false;
+      try{
+        const uid=auth.currentUser?.uid;require52(await adminRole52(auth.currentUser)&&auth.currentUser?.uid===uid&&isAdminAuthenticated,'管理員授權已失效');
+        const ref=regRef52(id);
+        await runTransaction(db,async t=>{
+          const [rs,ps]=await Promise.all([t.get(ref),t.get(pubRef52())]);
+          const r=readData(rs),p=readData(ps);require52(r&&p,'報名或座位資料不存在');
+          require52(auth.currentUser?.uid===uid&&isAdminAuthenticated,'管理員授權已失效');
+          const old=idx===-1?r.mainSeat:r.guests?.[idx]?.seatInfo;
+          require52(old&&seatKey52(old)===key&&old.table!==VEGETARIAN_TABLE&&(idx===-1||r.guests[idx].id===person),'人員或座位已變更，請重新讀取');
+          require52(r.seatKeys.includes(key)&&['已預訂','已預訂・素食'].includes(p.slots[key]),'座位資料異常');
+          const value=meal==='veg'?'已預訂・素食':'已預訂';
+          if(old.meal===meal&&p.slots[key]===value)return;
+          if(old.meal!==meal){
+            if(idx===-1)t.update(ref,{mainSeat:{...old,meal}});
+            else t.update(ref,{guests:r.guests.map((g,i)=>i===idx?{...g,seatInfo:{...old,meal}}:g)});
+          }
+          t.update(pubRef52(),{slots:{...p.slots,[key]:value},registrationMutation:{id,nonce:opaqueId52()}});
+        });
+        committed=true;
+        const [rs,ps]=await Promise.all([getDocFromServer(ref),getDocFromServer(pubRef52())]);
+        const r=readData(rs),p=readData(ps),saved=idx===-1?r?.mainSeat:r?.guests?.[idx]?.seatInfo;
+        require52(saved&&seatKey52(saved)===key&&saved.meal===meal&&p?.slots?.[key]===(meal==='veg'?'已預訂・素食':'已預訂'),'伺服器回讀尚未一致');
+        if(auth.currentUser?.uid===uid&&isAdminAuthenticated){publicData=p;syncViews52();await loadAdminData();renderVeg143();}
+        showToast('餐別已更新並經雲端回讀確認：'+formatTableName(st.table)+' '+displaySeatOf(st)+' 號席・'+label+'；原報名及座位保留。');
+      }catch(e){console.error('Meal correction:',e);showToast(committed?'餐別交易已提交，但回讀或重新整理未完成，請重新讀取後台核對。':('餐別未修改：'+(e.code||e.message)+'。請確認新版 Rules 已發布。'));}
+      finally{adminMealBusy144=false;btn.disabled=false;}
+    };
     const selected129=new Set();
     // V11.42: administrative seat relocation, one registration and the public map in one transaction.
     let adminMoveDraft142=null,adminMoveBusy142=false;
