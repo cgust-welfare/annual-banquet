@@ -2322,7 +2322,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
 @media(max-width:650px){#page-lottery #drawStage,#page-lottery #drawStage.president-stage{background-size:auto 100%!important;padding:14px 8px 50px!important;min-height:310px!important;}#page-lottery #btnStartLottery{width:95%!important;letter-spacing:0!important;padding:10px!important;}#page-lottery #stagePrizeName{letter-spacing:.02em!important;gap:4px!important;}#page-lottery #drawStage .award-ribbon{width:75%;}#page-lottery #stageCue:not(.countdown):before,#page-lottery #stageCue:not(.countdown):after{padding:0 .25em;}}
 </style>
 <style id="v1119-floorplan">
-.phase-card{display:grid;gap:14px}.phase-card h3{font-weight:800}.phase-state{font-weight:700;color:#28566e}.phase-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phase-actions button{border-radius:10px;font-weight:800;border:1px solid;padding:10px}.phase-open{background:#d8f2e4;color:#176344;border-color:#84c6a7!important}.phase-close{background:#ffe5df;color:#a13d30;border-color:#e8aa9e!important}
+.phase-schedule1214{display:grid;gap:9px;border-top:1px solid #d5e6ef;padding-top:14px;min-width:0}.phase-schedule1214 h4{font-weight:800;color:#234d67}.phase-schedule1214 label{font-size:13px;font-weight:700;color:#35546d}.phase-schedule1214 input{border-radius:8px;color-scheme:light;box-sizing:border-box}.phase-schedule1214 .phase-save1214{border:1px solid #397da8;border-radius:9px;background:#397da8;color:#fff;font-weight:700;padding:10px}.phase-schedule1214 small,.phase-window1214{font-size:12px;color:#506d82;overflow-wrap:anywhere}.phase-window1214{font-weight:600;min-height:1.5em}.phase-card{display:grid;gap:14px}.phase-card h3{font-weight:800}.phase-state{font-weight:700;color:#28566e}.phase-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phase-actions button{border-radius:10px;font-weight:800;border:1px solid;padding:10px}.phase-open{background:#d8f2e4;color:#176344;border-color:#84c6a7!important}.phase-close{background:#ffe5df;color:#a13d30;border-color:#e8aa9e!important}
 .gala-mini:before{width:60px!important;height:60px!important}.gala-mini>div.mini-label{width:60px!important;height:60px!important}.gala-mini .mini-special{font-size:10px!important;line-height:1.1!important;color:#244c64!important;white-space:nowrap}.hall-empty{min-width:0;pointer-events:none}
 #vipHeadTableContainer .vip-big-table-wrapper{width:260px!important;height:260px!important;aspect-ratio:1!important}#vipHeadTableContainer .vip-big-table-surface,#vipHeadTableContainer .vip-big-lazy-susan{border-radius:50%!important;aspect-ratio:1!important}#vipHeadTableContainer .vip-big-table-surface{width:128px!important;height:128px!important}#vipHeadTableContainer .vip-big-lazy-susan{width:86px!important;height:86px!important}
 .vip-ring{--ring:148px;position:relative;width:var(--ring);height:var(--ring);margin:0 auto;aspect-ratio:1;isolation:isolate}.vip-ring-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60%;height:60%;border-radius:50%;border:2px solid #e0b56b;background:#fff1d0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;font-weight:800;color:#80521e;line-height:1.05}.vip-ring-center small{font-size:10px}.vip-ring>span{position:absolute!important;left:calc(50% + var(--dx));top:calc(50% + var(--dy));transform:translate(-50%,-50%);width:calc(var(--ring)*.16)!important;height:calc(var(--ring)*.16)!important;font-size:10px!important;border:1px solid #ffffff;z-index:2;line-height:1;display:flex;align-items:center;justify-content:center}
@@ -2829,7 +2829,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <button type="button" id="mainNav-register" onclick="switchMainPage('register')"
           class="px-4 py-2.5 rounded-xl text-base font-bold bg-[#397DA8] text-[#FFFFFF] shadow-sm transition flex items-center gap-2 cursor-pointer">
           <span>📝</span>
-          <span>1. 事先報名與選位</span>
+          <span>1. 報名與選位</span>
         </button>
 
         <button type="button" id="mainNav-checkin" onclick="switchMainPage('checkin')"
@@ -2863,7 +2863,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 分頁一：事先報名與選位                                                  -->
+  <!-- 分頁一：報名與選位                                                  -->
   <!-- ===================================================================== -->
   <div id="page-register" class="flex-1 flex flex-col">
     <!-- 報名入口：明確同意後整區移除，不保留空白 -->
@@ -3005,7 +3005,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         </button>
       </section>
 
-      <!-- 選位區：長官大主桌 + 宴會廳 54 桌實景圓桌平面圖（佔 8 欄） -->
+      <!-- 選位區：長官大主桌 + 宴會廳 53 桌實景圓桌平面圖（佔 8 欄） -->
       <section id="seatSelectionSection" class="hidden lg:col-span-8 bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] shadow-sm p-5 sm:p-6">
         <!-- 圖例與統計列 -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E1EDF5]">
@@ -3033,7 +3033,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
             </span>
             <span class="flex items-center gap-1.5 text-[#7A7269]">
               <span class="w-3.5 h-3.5 rounded-full seat-draft-gold inline-block"></span>
-              預備桌 (第 53、54 桌)
+              預備桌 (第 53 桌)
             </span>
           </div>
         </div>
@@ -3056,23 +3056,23 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
           <span id="hallTargetHint" class="text-[#506D82]">請先點選下方桌次卡片，再於展開的大圓桌中點擊綠燈空位</span>
         </div>
 
-        <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　第 53、54 桌｜依序開放之預備桌　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
+        <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　第 53 桌｜一般非福委桌全滿後開放　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
         <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 14 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食，請逐人選擇。</small></div>
         <!-- 桌次快速篩選器 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-[#506D82] font-medium">快速篩選：</span>
-            <button onclick="filterTables('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-lg bg-[#397DA8] text-[#FFFFFF] font-medium cursor-pointer">全部 54 桌 (7×7+5)</button>
+            <button onclick="filterTables('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-lg bg-[#397DA8] text-[#FFFFFF] font-medium cursor-pointer">全部 53 桌 (7×7+4)</button>
             <button onclick="filterTables('veg')" id="filter-veg" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">🌱 素食桌 (14桌)</button>
             <button onclick="filterTables('1-21')" id="filter-1-21" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">前區 (01–21桌)</button>
             <button onclick="filterTables('22-42')" id="filter-22-42" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">中區 (22–42桌)</button>
-            <button onclick="filterTables('43-54')" id="filter-43-54" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">後區 (43–54桌)</button>
+            <button onclick="filterTables('43-53')" id="filter-43-53" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">後區 (43–53桌)</button>
             <button onclick="filterTables('available')" id="filter-available" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">僅看尚有空位</button>
           </div>
         </div>
 
         <!-- 上半部：一行 7 桌迷你圓點選桌總覽 -->
-        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–54 桌 · 不含長官大主桌</small></div>
+        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
         <div id="banquetHallContainer" class="max-h-[420px] overflow-y-auto pr-1 space-y-3.5 pb-2"></div>
 
         <!-- 下半部：點選桌次後展開的置中大圓桌與 10 席明細 -->
@@ -3177,8 +3177,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 
         <div class="vip-front-zone" aria-label="舞臺前獨立長官大主桌"><div id="checkinVipTableBox" class="max-w-lg mx-auto"></div></div>
 
-        <!-- 54 桌報到亮燈 7 欄網格 -->
-        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–54 桌 · 不含長官大主桌</small></div>
+        <!-- 53 桌報到亮燈 7 欄網格 -->
+        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
         <div id="checkinHallGrid" class="max-h-[520px] overflow-y-auto pr-1 space-y-3"></div>
 
         <!-- 點選桌次展開亮燈大圓桌 -->
@@ -3255,7 +3255,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
     <!-- 中央大舞台：全場參與者座位跑燈矩陣 -->
     <section class="bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] shadow-sm p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="serif-title text-lg font-bold text-[#193D58]">全場座位跑燈燈陣（舞台前長官主桌 ＋ 第 01～54 桌）</h3>
+        <h3 class="serif-title text-lg font-bold text-[#193D58]">全場座位跑燈燈陣（舞台前長官主桌 ＋ 第 01～53 桌）</h3>
         <div class="flex items-center gap-4 text-xs font-medium text-[#46677C]">
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full lottery-dot-eligible inline-block"></span>具抽獎資格座位（已報到 F 帳號）</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full seat-lottery-empty inline-block"></span>空席</span>
@@ -3272,8 +3272,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       <!-- 長官大主桌跑燈區 -->
       <div class="vip-front-zone" aria-label="舞臺前獨立長官大主桌"><div id="lotteryVipTableRow" class="flex justify-center"></div></div>
 
-      <!-- 54 桌全場跑燈矩陣 -->
-      <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–54 桌 · 不含長官大主桌</small></div>
+      <!-- 53 桌全場跑燈矩陣 -->
+      <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
         <div id="lotteryHallGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5"></div>
     </section>
 
@@ -3553,14 +3553,15 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       </div>
       <div id="phaseControlModal" class="admin-content hidden">
         <h2>活動開放控制</h2>
-        <p class="admin-subtitle">各功能獨立手動開關，設定儲存至目前活動場次。</p>
+        <p class="admin-subtitle">各功能可獨立立即開關或預約開放與關閉。所有日期時間以臺灣時間（UTC+8）為準；儲存後即使關閉後台，雲端仍依時段判斷。</p>
         <p id="phaseLoading" role="status" class="admin-subtitle" hidden>正在同步活動設定，請稍候。</p>
+        <p id="removedTableWarning1214" role="alert" class="admin-subtitle" style="color:#A13D30;font-weight:700" hidden></p>
         <div id="phaseEditor"></div>
         <p class="admin-subtitle">開放抽獎不會自動抽出得主，仍需管理員按下開始抽獎。</p>
       </div>
       <div id="adminDataPanel" class="admin-content">
       <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
-      <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–54桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
+      <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–53桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
 
       <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#E1EDF5] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 flex-wrap">
@@ -3640,9 +3641,9 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const SCHOOL_EMAIL_DOMAIN = "@mail.cgust.edu.tw";
     const VIP_HEAD_TABLE = 0; // 0 代表舞台前長官大主桌（12席）
     const VIP_SEATS_COUNT = 12;
-    const TOTAL_REGULAR_TABLES = 54;
-    const TABLE_UNITS = {"1": "學務主管", "2": "研發處", "3": "秘書室", "4": "國際處", "5": "民生學院", "6": "護理主管", "7": "健高中心", "8": "學務處", "9": "環安室", "10": "秘書室", "11": "藥物研發", "12": "藥物研發", "13": "護理", "14": "素食", "15": "學務處", "16": "總務處", "17": "食安中心", "18": "妝品", "19": "高照", "20": "護理", "21": "福委", "22": "學務處", "23": "總務處", "24": "人事室", "25": "妝品", "26": "健科", "27": "護理", "28": "福委", "29": "學務處", "30": "會計室", "31": "圖資處", "32": "保營", "33": "健科", "34": "護理", "35": "福委", "36": "學務處", "37": "教務處", "38": "進推", "39": "保營", "40": "護理", "41": "護理", "42": "護理", "43": "通識中心", "44": "教務處", "45": "幼兒園", "46": "幼保", "47": "護理", "48": "護理", "49": "護理", "50": "通識中心", "51": "教資中心", "52": "幼保", "53": "預備桌", "54": "預備桌"};
-    const HALL_ROWS = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28], [29, 30, 31, 32, 33, 34, 35], [36, 37, 38, 39, 40, 41, 42], [43, 44, 45, 46, 47, 48, 49], [50, 51, null, 52, 53, 54, null]];
+    const TOTAL_REGULAR_TABLES = 53;
+    const TABLE_UNITS = {"1": "學務主管", "2": "研發處", "3": "秘書室", "4": "國際處", "5": "民生學院", "6": "護理主管", "7": "健高中心", "8": "學務處", "9": "環安室", "10": "秘書室", "11": "藥物研發", "12": "藥物研發", "13": "護理", "14": "素食", "15": "學務處", "16": "總務處", "17": "食安中心", "18": "妝品", "19": "高照", "20": "護理", "21": "福委", "22": "學務處", "23": "總務處", "24": "人事室", "25": "妝品", "26": "健科", "27": "護理", "28": "福委", "29": "學務處", "30": "會計室", "31": "圖資處", "32": "保營", "33": "健科", "34": "護理", "35": "福委", "36": "學務處", "37": "教務處", "38": "進推", "39": "保營", "40": "護理", "41": "護理", "42": "護理", "43": "通識中心", "44": "教務處", "45": "幼兒園", "46": "幼保", "47": "護理", "48": "護理", "49": "研發處", "50": "通識中心", "51": "教資中心", "52": "幼保", "53": "預備桌"};
+    const HALL_ROWS = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28], [29, 30, 31, 32, 33, 34, 35], [36, 37, 38, 39, 40, 41, 42], [43, 44, 45, 46, 47, 48, 49], [50, 51, null, 52, 53, null, null]];
     const tableUnit = t => t===0?"長官主桌":TABLE_UNITS[t]||"";
     const SEATS_PER_TABLE = 10;
     // V11.45: public seat numbers are labels, NOT Firestore slot IDs.
@@ -3657,9 +3658,9 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const displaySeatOf = st => displaySeatLabel(st.table,st.seat);
 
     const VEGETARIAN_TABLE = 14;
-    const RESERVE_TABLES = Object.freeze([53,54]);
+    const RESERVE_TABLES = Object.freeze([53]);
     const isReserveTable = t => RESERVE_TABLES.includes(Number(t));
-    const reserveTableMessage = t => Number(t)===53 ? '第53桌須等第1～52桌的非福委桌全部報滿才開放。' : '第54桌須等第1～52桌的非福委桌及第53桌全部報滿才開放。';
+    const reserveTableMessage = t => Number(t)===53 ? '第53桌須等第1～52桌的非福委桌全部報滿才開放。' : '此桌次不存在或已取消。';
     const COMMITTEE_TABLES = [21,28,35];
     const COMMITTEE_NAMES = new Set(["李秉憲", "徐詠涵", "楊馥宇", "蕭國隆", "鄒柔涓", "黃郁茹", "廖柏翔", "柯秀君", "陳亭儒", "葉姵君", "黃桂祥", "余淑芬", "郭玟佑", "阮長海", "江貞紅", "陳竑錫", "林麗敏", "劉岳幗", "李玉秀", "鍾成沛", "曹燕釗", "陳楓旻", "巫蕙伶"]);
     const isCommittee = name=>COMMITTEE_NAMES.has(String(name||'').trim());
@@ -3899,6 +3900,7 @@ function phaseOpen(config,key,now=Date.now()){
     }
 
     function isReserveTableUnlocked(tableNum, slots = publicSeatSlots) {
+      if (!Number.isInteger(Number(tableNum)) || Number(tableNum)<0 || Number(tableNum)>TOTAL_REGULAR_TABLES) return false;
       if (!isReserveTable(tableNum)) return true;
       for (let t=1; t<Number(tableNum); t++) {
         if (isCommitteeTable(t)) continue;
@@ -4111,7 +4113,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(action==='exists'){return {exists:Boolean(await getReg52(d.fAccount))};}
       if(action==='lookup'){const r=await getCancelReg20261204(d.fAccount,d.cancelCode);require52(r&&r.cancelCode===d.cancelCode,'F 帳號或取消碼不符');return r;}
       if(action==='register'){
-        try{await getDocFromServer(baseRef('system_state','reserve_rules_20261204'));}catch(e){e.registrationStage='RULES_VERSION_CHECK';throw e;}
+        try{await getDocFromServer(baseRef('system_state','reserve_rules_20261214'));}catch(e){e.registrationStage='RULES_VERSION_CHECK';throw e;}
         require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');const r={...d.registration,ownerUid:uid};r.seatKeys=regKeys52(r);require52(new Set(r.seatKeys).size===r.seatKeys.length,'座位重複');
         const id=opaqueId52();
         return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);require52(r.seatKeys.every(k=>isReserveTableUnlocked(Number(k.split('-')[0]),p.slots)),'RESERVE_CLOSED');const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),{...r,registeredAt:serverTimestamp()});t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return {...r,_docId:id};}).catch(e=>{e.registrationStage='四文件原子報名交易（本人＋'+r.guests.length+'位陪同、'+r.seatKeys.length+'席）';throw e;});
@@ -4258,7 +4260,11 @@ function phaseOpen(config,key,now=Date.now()){
       else if(!document.getElementById('checkinResultCard').children.length)document.getElementById('checkinResultCard').textContent='請輸入 F 帳號查詢報到。';
       document.getElementById('btnOpenWaitlist').disabled=!isRegistrationOpen;
       document.getElementById('btnSubmitWaitlist').disabled=!isRegistrationOpen;
-      for(const k of Object.keys(PHASE_LABELS)){const e=document.getElementById('phaseState-'+k);if(e)e.textContent=phaseStatus(k);}
+      for(const k of Object.keys(PHASE_LABELS)){
+         const e=document.getElementById('phaseState-'+k);if(e)e.textContent=phaseStatus(k);
+         const w=document.getElementById('phaseWindow-'+k);if(w)w.textContent=phaseWindow(k)?'已儲存時段：'+phaseWindow(k):'目前未啟用預約時段';
+       }
+       updateRemovedTableWarning1214();
       updateWorkspaceAvailability();updateLotteryAccess();renderVeg143();syncFee144();
     }
     function subscribeBanquetConfig(){
@@ -4272,6 +4278,8 @@ function phaseOpen(config,key,now=Date.now()){
       },err=>{if(auth.currentUser?.uid!==uid)return;console.error('活動時程同步失敗',err);configReady=false;phaseConfig=null;refreshPhaseAccess(true);});
     }
     setInterval(()=>{refreshPhaseAccess();if(!isCloudConnected||!configReady)updateWorkspaceAvailability();},1000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPhaseAccess(true);});
+    window.addEventListener('focus',()=>refreshPhaseAccess(true));
     let adminPanel='data';
     window.showAdminPanel=function(panel){
       if(!isAdminAuthenticated||!['phase','data','veg','fee'].includes(panel))return;
@@ -4287,18 +4295,49 @@ function phaseOpen(config,key,now=Date.now()){
       }else if(panel==='veg'){renderVeg143();void refreshVeg143();}else if(panel==='fee'){renderFee144();void refreshFee144();}else{document.getElementById('adminSearchInput').value='';void loadAdminData();}
     };
     window.openPhaseControl=function(){if(!isAdminAuthenticated||isLotterySpinning)return;showAdminPanel('phase');};
+    function updateRemovedTableWarning1214(){
+      const el=document.getElementById('removedTableWarning1214');if(!el)return;
+      const count=Object.keys(publicSeatSlots||{}).filter(k=>/^54-\d+$/.test(k)).length;
+      el.hidden=!isAdminAuthenticated||count===0;
+      el.textContent=count?'注意：雲端仍有第54桌 '+count+' 個已預訂座位。第54桌已自座位圖移除，請先由後台核對並調整或取消這些舊紀錄；系統不會自動刪除。':'';
+    }
     function renderPhaseEditor(){
-      document.getElementById('phaseEditor').innerHTML=Object.keys(PHASE_LABELS).map(k=>`<section class="phase-card"><h3>${PHASE_LABELS[k]}</h3><p id="phaseState-${k}" class="phase-state">${phaseStatus(k)}</p><div class="phase-actions"><button class="phase-open" onclick="savePhase('${k}','open')">開放</button><button class="phase-close" onclick="savePhase('${k}','closed')">關閉</button></div><p id="phaseMsg-${k}" role="status" class="text-sm text-[#506D82]"></p></section>`).join('');
+      document.getElementById('phaseEditor').innerHTML=Object.keys(PHASE_LABELS).map(k=>{
+        const p=getPhase(phaseConfig,k), start=p.mode==='scheduled'?taipeiInput(p.start):'', end=p.mode==='scheduled'?taipeiInput(p.end):'';
+        return `<section class="phase-card"><h3>${PHASE_LABELS[k]}</h3>
+          <p id="phaseState-${k}" class="phase-state">${phaseStatus(k)}</p>
+          <div class="phase-actions"><button type="button" class="phase-open" onclick="savePhase('${k}','open')">立即開放</button><button type="button" class="phase-close" onclick="savePhase('${k}','closed')">立即關閉</button></div>
+          <div class="phase-schedule1214"><h4>預約開放與關閉</h4>
+            <label for="phaseStart-${k}">開放日期與時間</label><input id="phaseStart-${k}" type="datetime-local" step="60" value="${start}" required>
+            <label for="phaseEnd-${k}">關閉日期與時間</label><input id="phaseEnd-${k}" type="datetime-local" step="60" value="${end}" required>
+            <button type="button" class="phase-save1214" onclick="savePhase('${k}','scheduled')">儲存預約時段</button>
+            <p id="phaseWindow-${k}" class="phase-window1214">${phaseWindow(k)?'已儲存時段：'+phaseWindow(k):'目前未啟用預約時段'}</p>
+            <small>立即開放或關閉將取代原預約設定。</small>
+          </div><p id="phaseMsg-${k}" role="status" class="text-sm text-[#506D82]"></p></section>`;
+      }).join('');
+      updateRemovedTableWarning1214();
     }
     window.savePhase=async function(key,mode){
-      if(!Object.keys(PHASE_LABELS).includes(key)||!['open','closed'].includes(mode))return;
+      if(!Object.keys(PHASE_LABELS).includes(key)||!['open','closed','scheduled'].includes(mode))return;
       if(!isAdminAuthenticated||!isCloudConnected||!configReady||phaseBusy||isLotterySpinning)return showToast('請先登入並確認雲端同步。');
-      const msg=document.getElementById('phaseMsg-'+key),buttons=document.querySelectorAll('#phaseEditor button');
-      try{phaseBusy=true;buttons.forEach(b=>b.disabled=true);msg.textContent='儲存中…';
-        await callBackend('setPhase',{phase:key,settings:{mode,start:null,end:null}});
+      const msg=document.getElementById('phaseMsg-'+key),controls=document.querySelectorAll('#phaseEditor button,#phaseEditor input');
+      let settings={mode,start:null,end:null};
+      try{
+        if(mode==='scheduled'){
+          settings.start=parseTaipei(document.getElementById('phaseStart-'+key).value);
+          settings.end=parseTaipei(document.getElementById('phaseEnd-'+key).value);
+          if(settings.start===null||settings.end===null)throw Error('請完整選擇開放及關閉日期時間。');
+          if(settings.end<=settings.start)throw Error('關閉時間必須晚於開放時間。');
+          if(settings.end<=Date.now())throw Error('關閉時間已過，請選擇未來的關閉時間。');
+        }
+        phaseBusy=true;controls.forEach(b=>b.disabled=true);msg.textContent='儲存中…';
+        await callBackend('setPhase',{phase:key,settings});
         const confirmed=await getDocFromServer(cfgRef52());require52(confirmed.exists(),'設定文件不存在');phaseConfig=confirmed.data();configReady=true;refreshPhaseAccess(true);
+        const saved=getPhase(phaseConfig,key);
+        document.getElementById('phaseStart-'+key).value=saved.mode==='scheduled'?taipeiInput(saved.start):'';
+        document.getElementById('phaseEnd-'+key).value=saved.mode==='scheduled'?taipeiInput(saved.end):'';
         msg.textContent='雲端已確認｜'+phaseStatus(key);showToast(PHASE_LABELS[key]+'設定已儲存。');
-      }catch(e){msg.textContent=e.message||'儲存失敗';}finally{phaseBusy=false;buttons.forEach(b=>b.disabled=false);}
+      }catch(e){msg.textContent=e.message||'儲存失敗';}finally{phaseBusy=false;controls.forEach(b=>b.disabled=false);}
     };
 
     function updateSyncBadge(connected) {
@@ -4956,7 +4995,7 @@ function phaseOpen(config,key,now=Date.now()){
       if (currentTableFilter === "veg") return tableNum === VEGETARIAN_TABLE;
       if (currentTableFilter === "1-21") return tableNum >= 1 && tableNum <= 21;
       if (currentTableFilter === "22-42") return tableNum >= 22 && tableNum <= 42;
-      if (currentTableFilter === "43-54") return tableNum >= 43 && tableNum <= 54;
+      if (currentTableFilter === "43-53") return tableNum >= 43 && tableNum <= TOTAL_REGULAR_TABLES;
       if (currentTableFilter === "available") {
         if (!reserveUnlocked(tableNum)) return false;
         let used = 0;
@@ -5761,7 +5800,7 @@ function phaseOpen(config,key,now=Date.now()){
           cardEl.innerHTML = `
             <div class="p-4 rounded-xl bg-[#F9F1EE] border border-[#E8CFC9] text-sm text-[#A85D55] space-y-1">
               <div class="font-bold">查無此 F 帳號之事前報名資料</div>
-              <div>請確認 F 帳號是否輸入正確，或請同仁先至「1. 事先報名與選位」完成報名。</div>
+              <div>請確認 F 帳號是否輸入正確，或請同仁先至「1. 報名與選位」完成報名。</div>
             </div>
           `;
           return;
@@ -5963,7 +6002,7 @@ function phaseOpen(config,key,now=Date.now()){
         </div>
       `;
 
-      // 54 桌報到亮燈 7 欄網格
+      // 53 桌報到亮燈 7 欄網格
       const gridRows=HALL_ROWS.map((tables,i)=>({label:`第 ${i+1} 排`,tables}));
 
       const gridEl = document.getElementById("checkinHallGrid");
@@ -6135,7 +6174,7 @@ function phaseOpen(config,key,now=Date.now()){
         </div>
       `;
 
-      // 54 桌全場跑燈燈陣
+      // 53 桌全場跑燈燈陣
       const gridEl = document.getElementById("lotteryHallGrid");
       const cards = [];
       for (let tNum = 1; tNum <= TOTAL_REGULAR_TABLES; tNum++) {
@@ -6782,7 +6821,7 @@ function phaseOpen(config,key,now=Date.now()){
     const moveMeal142=(seat,p)=>p.slots[seatKey52(seat)]==='已預訂・素食'||seat.meal==='veg'||seat.table===VEGETARIAN_TABLE?'veg':'meat';
     function moveCandidate142(r,person,seat,p){
       const k=seatKey52(seat),old=seatKey52(person.seat),meal=moveMeal142(person.seat,p);
-      if(!Number.isInteger(seat.table)||seat.table<0||seat.table>54||!Number.isInteger(seat.seat)||seat.seat<1||seat.seat>(seat.table===0?VIP_SEATS_COUNT:SEATS_PER_TABLE))return false;
+      if(!Number.isInteger(seat.table)||seat.table<0||seat.table>TOTAL_REGULAR_TABLES||!Number.isInteger(seat.seat)||seat.seat<1||seat.seat>(seat.table===0?VIP_SEATS_COUNT:SEATS_PER_TABLE))return false;
       if(k===old)return true;
       if(person.guestIndex===-1&&!vipAssignmentValid(r.name,seat))return false;
       if(Object.hasOwn(p.slots,k)||Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k))return false;
@@ -6846,7 +6885,7 @@ function phaseOpen(config,key,now=Date.now()){
         const group=people.map((person,i)=>({person,i})).filter(x=>!isVipExecutiveName(r.name)||x.i!==0);
         adminMoveDraft142.group=group;
         const tableOptions=[];
-        for(let table=1;table<=54;table++){
+        for(let table=1;table<=TOTAL_REGULAR_TABLES;table++){
           if(!group.length)break;
           const used=new Set(),chosen=[];
           for(const {person,i} of group){const opts=moveOptions142(r,person,p,table);const st=opts.find(x=>seatKey52(x)===expected[i]&&!used.has(seatKey52(x)))||opts.find(x=>!used.has(seatKey52(x)));if(!st)break;used.add(seatKey52(st));chosen.push({i,key:seatKey52(st)});}
