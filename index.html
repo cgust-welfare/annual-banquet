@@ -3057,7 +3057,6 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         </div>
 
         <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　第 53 桌｜一般非福委桌全滿後開放　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
-        <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 14 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食；已選座位請在座位明細逐人修改餐別。</small></div>
         <!-- 桌次快速篩選器 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
           <div class="flex items-center gap-2 flex-wrap">
@@ -3669,7 +3668,6 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const isVegSlot = (s,slots=publicSeatSlots)=>s.table===VEGETARIAN_TABLE||s.meal==='veg'||slots[`${s.table}-${s.seat}`]==='已預訂・素食';
     const dietTag = s=>s&&isVegSlot(s)?' 🌱 素食':'';
     function validateSpecialSeats(r,slots){if(!vipAssignmentValid(r.name,r.mainSeat)||r.guests.some(g=>g.seatInfo?.table===VIP_HEAD_TABLE))throw Error('長官主桌須依指定席號報名，陪同者請選一般桌。');const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第21、28、35桌為福委專屬桌，僅名單內福委及主持人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第14桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第14桌為素食桌。');}}
-    function refreshMealSelector(){const el=document.getElementById('mealOverflow');if(!el)return;el.hidden=!vegFull(publicSeatSlots)||!getCurrentSelectionTarget();if(el.hidden)document.getElementById('nextMeal').value='meat';}
 
     const COMPANION_ROLES = [
       { id: "family", label: "一般眷屬" },
@@ -4988,7 +4986,6 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     function renderBanquetHall() {
-      refreshMealSelector();
       renderStaffTables();
       const draftSeats = getAllDraftSelectedSeats();
       const reserveUnlocked = t => isReserveTableUnlocked(t);
@@ -5274,7 +5271,7 @@ function phaseOpen(config,key,now=Date.now()){
       const targetName=target.type==='main'?formState.name:formState.guests.find(g=>g.id===target.guestId)?.name;
       if(isCommitteeTable(tableNum)&&(!isCommittee(formState.name)||!isCommittee(targetName)))return showToast('第 21、28、35 桌限福委及指定主持人選位，請選擇其他桌次。');
       if(publicSeatSlots[`${tableNum}-${seatNum}`])return showToast('此座位已被預訂，請選擇其他空位。');
-      const meal=tableNum===VEGETARIAN_TABLE?'veg':vegFull(publicSeatSlots)?document.getElementById('nextMeal').value:'meat';
+      const meal=tableNum===VEGETARIAN_TABLE?'veg':'meat';
       if (target.type === "main") {
         if (isVip) return showToast("長官本人固定席位由系統自動帶入，請新增陪同者後再選一般桌次。");
         if (!isVip && tableNum === VIP_HEAD_TABLE) {
@@ -5311,7 +5308,6 @@ function phaseOpen(config,key,now=Date.now()){
         }
       }
 
-      document.getElementById("nextMeal").value="meat";
       renderVipHeadTable();
       renderGuestsForm();
       updateBillingAndSeatPreview();
