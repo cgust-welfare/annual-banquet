@@ -4435,7 +4435,10 @@ function phaseOpen(config,key,now=Date.now()){
       [/環境安全|環安/,'環安室'],[/健康暨高齡照護(?:研發|研究)?中心|健高中心/,'健高中心'],[/健康暨高齡照護|高齡暨健康照護/,'高照'],[/食品暨化妝品安全|食安/,'食安中心'],[/健康產業科技/,'健科'],[/保健營養/,'保營'],[/化妝品應用/,'妝品'],[/實驗幼兒園/,'幼兒園'],[/幼兒保育/,'幼保'],[/教學發展與資源中心|雙語教學推動資源中心|教資中心/,'教資中心'],[/藥物研發/,'藥物研發'],[/通識教育/,'通識中心'],[/護理系|護理學院/,'護理'],[/圖資處/,'圖資處'],[/研究發展處/,'研發處'],[/國際事務處/,'國際處'],[/進修推廣處/,'進推'],[/學務處/,'學務處'],[/總務處/,'總務處'],[/教務處/,'教務處'],[/人事室/,'人事室'],[/會計室/,'會計室'],[/秘書室/,'秘書室'],[/民生學院/,'民生學院']];
     const STAFF_TABLE_LABELS=[...new Set(Object.values(TABLE_UNITS))].filter(x=>!['福委','素食','預備桌','學務主管','護理主管'].includes(x));
     const staffTableLabel=u=>STAFF_TABLE_LABELS.includes(u)?u:(STAFF_UNIT_MAP.find(([p])=>p.test(u))?.[1]||'');
-    let staffLookupKey=null, staffLookupGeneration=0, staffLastName='', staffMatchedUnits=[], staffLookupStatus='idle';
+    // Name-based priority for table 06; use the same hashed lookup as the staff directory.
+    const NURSING_LEAD_TABLE=6;
+    const NURSING_LEAD_HASHES=new Set(["014d987eb4ac91497e4384f5b6baf20787a12e9f8ae95d33eeb320642fc0e1b0", "e8efd79148ad52ef2247942e9d34a65b14dff5e1cdcb37cc5a861b1c5bed16bc", "fa6e5f122fda7572a921a64da141146e4e89742a0d75757e6e121616753e1967", "ebe3b10939a7d0c358fe268799c0147070da092046a177836eef14abc955d3b1", "0e053b64bae4c0e5e72af53a6d4f2bcba13f3fdf3d8a7b9c0b51e7e98b77fd99", "c0442cb1b53883a5b836ccbac667a42ae6b5ac9d9b834b64605bc95659ebe1b3", "0153b2eb6ad7b96be069c55945f5a00088eb7183d104730f5c40dde2aa1246ec", "e89d4a0b9488cd95b6ee13f26602c29d5df8d35d04895a543e9bf48297cec946", "638ccee3b180bbb80fa635ac847de08b826c2cd597c472665658a57820ff05fd"]);
+    let staffLookupKey=null, staffLookupGeneration=0, staffLastName='', staffMatchedUnits=[], staffLookupStatus='idle', staffNursingLead=false;
     const staffHash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text.normalize('NFKC')))),b=>b.toString(16).padStart(2,'0')).join('');
     // Recommendation only: never assigns or reserves seats, never changes registration fields.
     // Similarity groups are recommendation heuristics, not official organization affiliations.
@@ -4492,6 +4495,25 @@ function phaseOpen(config,key,now=Date.now()){
       const committee=committeeRecommendation(formState.name,formState.guests,publicSeatSlots,needed,vip);
       const line=(text,parent=box)=>{const p=document.createElement('p');p.textContent=text;p.className='mt-1';parent.append(p);return p;};
       const buttons=(items,parent=box,special=false)=>{for(const {t,n} of items){const b=document.createElement('button');b.type='button';b.className='px-2 py-1 mt-1 mr-1 rounded-lg border border-[#AACDE4] bg-[#FFFFFF] text-[#285D85]';if(special){b.style.borderColor='#C8B0E0';b.style.color='#735098';b.style.fontWeight='600';}b.textContent=`第${String(t).padStart(2,'0')}桌｜${special?'福委專屬':TABLE_UNITS[t]}・剩${n}席`;b.onclick=()=>{currentTableFilter='all';window.selectTableToInspect(t);};parent.append(b);}};
+      if(!vip&&staffNursingLead){
+        const n=Array.from({length:SEATS_PER_TABLE},(_,i)=>!publicSeatSlots[`${NURSING_LEAD_TABLE}-${i+1}`]).filter(Boolean).length;
+        const nursing=staffTablePlan(['護理系'],publicSeatSlots,needed,staffLastName);
+        if(n>=needed){
+          line('護理系主管桌次建議：請優先選擇第 06 桌（護理主管），亦可選擇其他護理桌。').className='font-semibold';
+          buttons([{t:NURSING_LEAD_TABLE,n},...nursing.preferred]);
+          if(!nursing.preferred.length)line('其他護理桌目前沒有足夠的同桌空位。');
+        }else{
+          line(`第 06 桌（護理主管）目前剩 ${n} 席，無法同桌容納 ${needed} 人，請參考其他桌次。`);
+          if(nursing.preferred.length){line('其他護理桌次：');buttons(nursing.preferred);}
+          else{
+            line('其他護理桌目前沒有足夠的同桌空位。');
+            if(nursing.alternatives.length){line(isReserveTable(nursing.alternatives[0].t)?'預備桌已開放：':'其他建議桌次：');buttons(nursing.alternatives);}
+            else line('目前沒有符合容量保護的推薦桌次，請查看座位圖或洽活動承辦人。');
+          }
+        }
+        line('請點選建議桌號前往選位；此為建議，亦可自行選擇其他符合資格的桌次。');
+        return;
+      }
       if(committee.member){
         if(committee.tables.length){
           const group=document.createElement('div');group.className='mt-1 p-2 rounded-lg border';group.style.background='#EFE8F8';group.style.borderColor='#C8B0E0';group.style.color='#735098';box.append(group);
@@ -4528,9 +4550,9 @@ function phaseOpen(config,key,now=Date.now()){
     async function updateStaffAssist(){
       const name=formState.name.trim().normalize('NFKC');
       if(name===staffLookupKey)return;staffLookupKey=name;const gen=++staffLookupGeneration;
-      staffLastName=name;staffMatchedUnits=[];staffLookupStatus=name?'loading':'idle';updateStaffMatchHint();renderStaffTables();
+      staffLastName=name;staffMatchedUnits=[];staffNursingLead=false;staffLookupStatus=name?'loading':'idle';updateStaffMatchHint();renderStaffTables();
       if(!name)return;
-      try{const rec=STAFF_DIRECTORY[await staffHash(name)]||[];if(gen!==staffLookupGeneration)return;staffMatchedUnits=rec;staffLookupStatus='ready';}
+      try{const hash=await staffHash(name);const rec=STAFF_DIRECTORY[hash]||[];if(gen!==staffLookupGeneration)return;staffNursingLead=NURSING_LEAD_HASHES.has(hash);staffMatchedUnits=staffNursingLead?[...new Set(['護理系',...rec])]:rec;staffLookupStatus='ready';}
       catch(e){if(gen!==staffLookupGeneration)return;staffLookupStatus='error';}
       updateStaffMatchHint();renderStaffTables();
     }
