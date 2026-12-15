@@ -7018,7 +7018,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(!ready129()||adminMoveBusy142)return showToast('請確認管理員登入及雲端名單已同步。');
       const uid=auth.currentUser.uid;
       try{
-        await getDocFromServer(baseRef('system_state','admin_live_rules_20261215'));
+        await getDocFromServer(baseRef('system_state','admin_group_move_rules_20261215b'));
         const [rs,ps,es]=await Promise.all([getDocFromServer(regRef52(id)),getDocFromServer(pubRef52()),getDocFromServer(evtRef52())]);
         require52(isAdminAuthenticated&&auth.currentUser?.uid===uid,'管理員登入已失效');
         const r=readData(rs),p=readData(ps),e=readData(es);require52(r&&p&&e,'找不到報名或座位資料');
@@ -7028,7 +7028,7 @@ function phaseOpen(config,key,now=Date.now()){
         adminMoveDraft142={id,r,p,people,expected};
         document.getElementById('adminMoveInfo142').textContent=`${r.name}（${r.fAccount}）｜${people.length} 席。可逐人選新席，或快速整組併桌；僅可使用空位，保留餐別、原報名編號及取消碼。`;
         document.getElementById('adminMovePeople142').innerHTML=people.map((person,i)=>{
-          const groups=Array.from({length:55},(_,table)=>{
+          const groups=Array.from({length:TOTAL_REGULAR_TABLES+1},(_,table)=>{
             const opts=moveOptions142(r,person,p,table).filter(st=>seatKey52(st)!==expected[i]);
             return opts.length?`<optgroup label="${escapeHtml(formatTableName(table))}｜${opts.length} 空席">${opts.slice().sort((a,b)=>displaySeatNo(a.table,a.seat)-displaySeatNo(b.table,b.seat)).map(st=>`<option value="${seatKey52(st)}">${escapeHtml(moveSeatLabel142(st))}</option>`).join('')}</optgroup>`:'';
           }).join('');
@@ -7049,7 +7049,7 @@ function phaseOpen(config,key,now=Date.now()){
         document.getElementById('adminMoveMessage142').textContent='';
         const dialog=document.getElementById('adminMoveDialog142');if(!dialog.open)dialog.showModal();
         dialog.oncancel=ev=>{if(adminMoveBusy142)ev.preventDefault();else adminMoveDraft142=null;};
-      }catch(e){showToast(e.message||'無法讀取座位資料',8000);}
+      }catch(e){showToast(e.code==='permission-denied'?'無法開啟換位：請先發布多人換位版 Firestore Rules（20261215b），並確認管理員登入有效。':(e.message||'無法讀取座位資料'),8000);}
     };
     window.autoMoveGroup142=function(){const d=adminMoveDraft142;if(!d||adminMoveBusy142)return;const table=document.getElementById('adminMoveGroupTable142').value;const opt=d.tableOptions.find(x=>String(x.table)===table);if(!opt)return;for(const x of opt.chosen)document.getElementById('adminMoveSeat142_'+x.i).value=x.key;};
     window.saveAdminMove142=async function(){
@@ -7091,7 +7091,7 @@ function phaseOpen(config,key,now=Date.now()){
             }
           }catch(verifyError){console.error('Seat move verification:',verifyError);}
         }
-        message.textContent=committed?'換位已提交；若名單尚未更新，請重新讀取名單確認。':e.code==='permission-denied'?'換位未提交：請確認本版 Firestore Rules 已發布、管理員權限有效，以及座位／報到狀態未變更。':String(e.message||'換位結果未確認，請重新查詢');
+        message.textContent=committed?'換位已提交；若名單尚未更新，請重新讀取名單確認。':e.code==='permission-denied'?'換位未提交（permission-denied）：本次整組均未確認寫入。請重新讀取名單後再試；若仍失敗，請提供瀏覽器 Console 的 Seat move 錯誤供檢查。':String(e.message||'換位結果未確認，請重新查詢');
       }
       finally{adminMoveBusy142=false;for(const el of document.querySelectorAll('#adminMoveDialog142 button,#adminMoveDialog142 select'))el.disabled=false;if(committed)closeAdminMove142();}
     };
