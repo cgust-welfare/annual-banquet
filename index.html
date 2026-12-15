@@ -3005,7 +3005,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         </button>
       </section>
 
-      <!-- 選位區：長官大主桌 + 宴會廳 53 桌實景圓桌平面圖（佔 8 欄） -->
+      <!-- 選位區：長官大主桌 + 宴會廳 52 桌實景圓桌平面圖（佔 8 欄） -->
       <section id="seatSelectionSection" class="hidden lg:col-span-8 bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] shadow-sm p-5 sm:p-6">
         <!-- 圖例與統計列 -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E1EDF5]">
@@ -3033,7 +3033,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
             </span>
             <span class="flex items-center gap-1.5 text-[#7A7269]">
               <span class="w-3.5 h-3.5 rounded-full seat-draft-gold inline-block"></span>
-              預備桌 (第 53 桌)
+              預備桌 (第 52 桌)
             </span>
           </div>
         </div>
@@ -3056,22 +3056,22 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
           <span id="hallTargetHint" class="text-[#506D82]">請先點選下方桌次卡片，再於展開的大圓桌中點擊綠燈空位</span>
         </div>
 
-        <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　第 53 桌｜一般非福委桌全滿後開放　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
+        <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　第 52 桌｜一般非福委桌全滿後開放　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
         <!-- 桌次快速篩選器 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-[#506D82] font-medium">快速篩選：</span>
-            <button onclick="filterTables('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-lg bg-[#397DA8] text-[#FFFFFF] font-medium cursor-pointer">全部 53 桌 (7×7+4)</button>
+            <button onclick="filterTables('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-lg bg-[#397DA8] text-[#FFFFFF] font-medium cursor-pointer">全部 52 桌 (7×7+3)</button>
             <button onclick="filterTables('veg')" id="filter-veg" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">🌱 素食桌 (14桌)</button>
             <button onclick="filterTables('1-21')" id="filter-1-21" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">前區 (01–21桌)</button>
             <button onclick="filterTables('22-42')" id="filter-22-42" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">中區 (22–42桌)</button>
-            <button onclick="filterTables('43-53')" id="filter-43-53" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">後區 (43–53桌)</button>
+            <button onclick="filterTables('43-52')" id="filter-43-52" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">後區 (43–52桌)</button>
             <button onclick="filterTables('available')" id="filter-available" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">僅看尚有空位</button>
           </div>
         </div>
 
         <!-- 上半部：一行 7 桌迷你圓點選桌總覽 -->
-        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
+        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–52 桌 · 不含長官大主桌</small></div>
         <div id="banquetHallContainer" class="max-h-[420px] overflow-y-auto pr-1 space-y-3.5 pb-2"></div>
 
         <!-- 下半部：點選桌次後展開的置中大圓桌與 10 席明細 -->
@@ -3176,8 +3176,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 
         <div class="vip-front-zone" aria-label="舞臺前獨立長官大主桌"><div id="checkinVipTableBox" class="max-w-lg mx-auto"></div></div>
 
-        <!-- 53 桌報到亮燈 7 欄網格 -->
-        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
+        <!-- 52 桌報到亮燈 7 欄網格 -->
+        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–52 桌 · 不含長官大主桌</small></div>
         <div id="checkinHallGrid" class="max-h-[520px] overflow-y-auto pr-1 space-y-3"></div>
 
         <!-- 點選桌次展開亮燈大圓桌 -->
@@ -3254,7 +3254,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
     <!-- 中央大舞台：全場參與者座位跑燈矩陣 -->
     <section class="bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] shadow-sm p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="serif-title text-lg font-bold text-[#193D58]">全場座位跑燈燈陣（舞台前長官主桌 ＋ 第 01～53 桌）</h3>
+        <h3 class="serif-title text-lg font-bold text-[#193D58]">全場座位跑燈燈陣（舞台前長官主桌 ＋ 第 01～52 桌）</h3>
         <div class="flex items-center gap-4 text-xs font-medium text-[#46677C]">
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full lottery-dot-eligible inline-block"></span>具抽獎資格座位（已報到 F 帳號）</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full seat-lottery-empty inline-block"></span>空席</span>
@@ -3271,8 +3271,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       <!-- 長官大主桌跑燈區 -->
       <div class="vip-front-zone" aria-label="舞臺前獨立長官大主桌"><div id="lotteryVipTableRow" class="flex justify-center"></div></div>
 
-      <!-- 53 桌全場跑燈矩陣 -->
-      <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
+      <!-- 52 桌全場跑燈矩陣 -->
+      <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–52 桌 · 不含長官大主桌</small></div>
         <div id="lotteryHallGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5"></div>
     </section>
 
@@ -3560,7 +3560,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       </div>
       <div id="adminDataPanel" class="admin-content">
       <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
-      <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–53桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
+      <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–52桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
 
       <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#E1EDF5] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 flex-wrap">
@@ -3653,9 +3653,9 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const SCHOOL_EMAIL_DOMAIN = "@mail.cgust.edu.tw";
     const VIP_HEAD_TABLE = 0; // 0 代表舞台前長官大主桌（12席）
     const VIP_SEATS_COUNT = 12;
-    const TOTAL_REGULAR_TABLES = 53;
-    const TABLE_UNITS = {"1": "學務主管", "2": "研發處", "3": "秘書室", "4": "國際處", "5": "民生學院", "6": "護理主管", "7": "健高中心", "8": "學務處", "9": "環安室", "10": "秘書室", "11": "藥物研發", "12": "藥物研發", "13": "護理", "14": "素食", "15": "學務處", "16": "總務處", "17": "食安中心", "18": "妝品", "19": "高照", "20": "護理", "21": "福委", "22": "學務處", "23": "總務處", "24": "人事室", "25": "妝品", "26": "健科", "27": "護理", "28": "福委", "29": "學務處", "30": "會計室", "31": "圖資處", "32": "保營", "33": "健科", "34": "護理", "35": "福委", "36": "學務處", "37": "教務處", "38": "進推", "39": "保營", "40": "護理", "41": "護理", "42": "護理", "43": "通識中心", "44": "教務處", "45": "幼兒園", "46": "幼保", "47": "護理", "48": "護理", "49": "研發處", "50": "通識中心", "51": "教資中心", "52": "幼保", "53": "預備桌"};
-    const HALL_ROWS = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28], [29, 30, 31, 32, 33, 34, 35], [36, 37, 38, 39, 40, 41, 42], [43, 44, 45, 46, 47, 48, 49], [50, 51, null, 52, 53, null, null]];
+    const TOTAL_REGULAR_TABLES = 52;
+    const TABLE_UNITS = {"1": "學務主管", "2": "研發處", "3": "教資中心", "4": "國際處", "5": "民生學院", "6": "護理主管", "7": "健高中心", "8": "學務處", "9": "環安室", "10": "秘書室", "11": "藥物研發", "12": "藥物研發", "13": "護理", "14": "素食", "15": "學務處", "16": "總務處", "17": "食安中心", "18": "妝品", "19": "高照", "20": "護理", "21": "福委", "22": "學務處", "23": "總務處", "24": "人事室", "25": "妝品", "26": "健科", "27": "護理", "28": "福委", "29": "學務處", "30": "會計室", "31": "圖資處", "32": "保營", "33": "健科", "34": "護理", "35": "福委", "36": "學務處", "37": "教務處", "38": "進推", "39": "保營", "40": "護理", "41": "護理", "42": "護理", "43": "通識中心", "44": "教務處", "45": "幼兒園", "46": "幼保", "47": "護理", "48": "護理", "49": "研發處", "50": "通識中心", "51": "幼保", "52": "預備桌"};
+    const HALL_ROWS = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28], [29, 30, 31, 32, 33, 34, 35], [36, 37, 38, 39, 40, 41, 42], [43, 44, 45, 46, 47, 48, 49], [50, null, null, 51, 52, null, null]];
     const tableUnit = t => t===0?"長官主桌":TABLE_UNITS[t]||"";
     const SEATS_PER_TABLE = 10;
     // V11.45: public seat numbers are labels, NOT Firestore slot IDs.
@@ -3670,9 +3670,9 @@ apiKey: "AIzaSyCYAPk1givUYMZpAPML8k0_dJNJDEHfBTc",
     const displaySeatOf = st => displaySeatLabel(st.table,st.seat);
 
     const VEGETARIAN_TABLE = 14;
-    const RESERVE_TABLES = Object.freeze([53]);
+    const RESERVE_TABLES = Object.freeze([52]);
     const isReserveTable = t => RESERVE_TABLES.includes(Number(t));
-    const reserveTableMessage = t => Number(t)===53 ? '第53桌須等第1～52桌的非福委桌全部報滿才開放。' : '此桌次不存在或已取消。';
+    const reserveTableMessage = t => Number(t)===52 ? '第52桌須等第1～51桌的非福委桌全部報滿才開放。' : '此桌次不存在或已取消。';
     const COMMITTEE_TABLES = [21,28,35];
     const COMMITTEE_NAMES = new Set(["李秉憲", "徐詠涵", "楊馥宇", "蕭國隆", "鄒柔涓", "黃郁茹", "廖柏翔", "柯秀君", "陳亭儒", "葉姵君", "黃桂祥", "余淑芬", "郭玟佑", "阮長海", "江貞紅", "陳竑錫", "林麗敏", "劉岳幗", "李玉秀", "鍾成沛", "曹燕釗", "陳楓旻", "巫蕙伶", "鄭麗芬", "李興旺"]);
     const isCommittee = name=>COMMITTEE_NAMES.has(String(name||'').trim());
@@ -4124,7 +4124,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(action==='exists'){return {exists:Boolean(await getReg52(d.fAccount))};}
       if(action==='lookup'){const r=await getCancelReg20261204(d.fAccount,d.cancelCode);require52(r&&r.cancelCode===d.cancelCode,'F 帳號或取消碼不符');return r;}
       if(action==='register'){
-        try{await getDocFromServer(baseRef('system_state','reserve_rules_20261214'));}catch(e){e.registrationStage='RULES_VERSION_CHECK';throw e;}
+        try{await getDocFromServer(baseRef('system_state','reserve_rules_20261215'));}catch(e){e.registrationStage='RULES_VERSION_CHECK';throw e;}
         require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');const r={...d.registration,ownerUid:uid};r.seatKeys=regKeys52(r);require52(new Set(r.seatKeys).size===r.seatKeys.length,'座位重複');
         const id=opaqueId52();
         return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);require52(r.seatKeys.every(k=>isReserveTableUnlocked(Number(k.split('-')[0]),p.slots)),'RESERVE_CLOSED');const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),{...r,registeredAt:serverTimestamp()});t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return {...r,_docId:id};}).catch(e=>{e.registrationStage='四文件原子報名交易（本人＋'+r.guests.length+'位陪同、'+r.seatKeys.length+'席）';throw e;});
@@ -4308,9 +4308,10 @@ function phaseOpen(config,key,now=Date.now()){
     window.openPhaseControl=function(){if(!isAdminAuthenticated||isLotterySpinning)return;showAdminPanel('phase');};
     function updateRemovedTableWarning1214(){
       const el=document.getElementById('removedTableWarning1214');if(!el)return;
-      const count=Object.keys(publicSeatSlots||{}).filter(k=>/^54-\d+$/.test(k)).length;
-      el.hidden=!isAdminAuthenticated||count===0;
-      el.textContent=count?'注意：雲端仍有第54桌 '+count+' 個已預訂座位。第54桌已自座位圖移除，請先由後台核對並調整或取消這些舊紀錄；系統不會自動刪除。':'';
+      const keys=Object.keys(publicSeatSlots||{});
+      const removed=[53,54].map(t=>({t,count:keys.filter(k=>k.startsWith(t+'-')).length})).filter(x=>x.count);
+      el.hidden=!isAdminAuthenticated||removed.length===0;
+      el.textContent=removed.length?'注意：雲端仍有已移除桌次的預訂：'+removed.map(x=>'第'+x.t+'桌 '+x.count+' 席').join('、')+'。請先停止報名並核對原桌次的座位調整；系統不會自動刪除任何紀錄。':'';
     }
     function renderPhaseEditor(){
       document.getElementById('phaseEditor').innerHTML=Object.keys(PHASE_LABELS).map(k=>{
@@ -4977,7 +4978,7 @@ function phaseOpen(config,key,now=Date.now()){
       `;
     }
 
-    // ==================== 選位區渲染（7×7 + 4 桌迷你總覽 + 展開大圓桌） ====================
+    // ==================== 選位區渲染（7×7 + 3 桌迷你總覽 + 展開大圓桌） ====================
     window.filterTables = function(mode) {
       currentTableFilter = mode;
       document.querySelectorAll(".filter-chip").forEach(btn => {
@@ -5042,7 +5043,7 @@ function phaseOpen(config,key,now=Date.now()){
       if (currentTableFilter === "veg") return tableNum === VEGETARIAN_TABLE;
       if (currentTableFilter === "1-21") return tableNum >= 1 && tableNum <= 21;
       if (currentTableFilter === "22-42") return tableNum >= 22 && tableNum <= 42;
-      if (currentTableFilter === "43-53") return tableNum >= 43 && tableNum <= TOTAL_REGULAR_TABLES;
+      if (currentTableFilter === "43-52") return tableNum >= 43 && tableNum <= TOTAL_REGULAR_TABLES;
       if (currentTableFilter === "available") {
         if (!reserveUnlocked(tableNum)) return false;
         let used = 0;
@@ -6048,7 +6049,7 @@ function phaseOpen(config,key,now=Date.now()){
         </div>
       `;
 
-      // 53 桌報到亮燈 7 欄網格
+      // 52 桌報到亮燈 7 欄網格
       const gridRows=HALL_ROWS.map((tables,i)=>({label:`第 ${i+1} 排`,tables}));
 
       const gridEl = document.getElementById("checkinHallGrid");
@@ -6220,7 +6221,7 @@ function phaseOpen(config,key,now=Date.now()){
         </div>
       `;
 
-      // 53 桌全場跑燈燈陣
+      // 52 桌全場跑燈燈陣
       const gridEl = document.getElementById("lotteryHallGrid");
       const cards = [];
       for (let tNum = 1; tNum <= TOTAL_REGULAR_TABLES; tNum++) {
