@@ -2266,8 +2266,6 @@ body > #adminDashboardModal > div:first-child{width:100%!important;max-width:100
 #adminDiagnosticsPanel details{background:white!important;border:1px solid #cbdfea;border-radius:12px;padding:20px!important;}
 .veg-toolbar143{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.veg-toolbar143 button{padding:11px 15px;border:1px solid #a8c5ad;border-radius:9px;background:#4e6b54;color:white;font-weight:700;cursor:pointer}.veg-toolbar143 button:first-child{background:white;color:#35546d;border-color:#bfd7e6}.veg-toolbar143 button:disabled{opacity:.5;cursor:not-allowed}.veg-cards143{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}.veg-cards143>div{background:#fff;border:1px solid #c6d8c9;border-radius:12px;padding:14px}.veg-cards143 strong{display:block;font-size:clamp(23px,3vw,36px);color:#4e6b54}.veg-cards143 span{font-size:13px;color:#506d82}.veg-table143{overflow:auto;background:white;border:1px solid #cbdfea;border-radius:12px}.veg-table143 table{width:100%;min-width:320px;text-align:left}.veg-table143 th,.veg-table143 td{padding:12px;border-bottom:1px solid #dceaf4}.veg-table143 th{background:#e9f0ea;color:#35546d}.veg-table143 .veg-total143{font-weight:700;background:#f3f9fe}.veg-table143 td:last-child{text-align:right}.veg-table143 th:last-child{text-align:right}@media(max-width:500px){.veg-cards143{gap:6px}.veg-cards143>div{padding:8px}.veg-table143 th,.veg-table143 td{padding:8px;font-size:13px}}
 #adminDataPanel>div{margin-bottom:12px;}#adminDataPanel>div:last-child{overflow:auto!important;}
-.admin-seat-filter145{padding:16px 18px;background:#fff;border:1px solid #BCD4E7;border-radius:14px;box-shadow:0 3px 12px #193d5808;color:#193D58;}
-.admin-seat-filter145[hidden]{display:none!important}.admin-seat-title145{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px;margin-bottom:12px}.admin-seat-title145 strong{font-size:18px;color:#193D58}.admin-seat-title145 span,.admin-seat-hint145{font-size:13px;color:#506D82}.admin-seat-controls145{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px}.admin-seat-controls145 label{display:flex;flex:1 1 230px;min-width:0;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#35546D}.admin-seat-controls145 select{width:100%;min-width:0;appearance:auto;border:1px solid #BCD4E7;border-radius:9px;padding:10px;background:#F3F9FE;color:#193D58;cursor:pointer;font-size:14px}.admin-seat-controls145 button{border:1px solid #BCD4E7;background:#E6F1FA;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.admin-seat-hint145{margin-top:10px}.admin-seat-number145{font-size:17px;font-weight:800;color:#285D85;font-variant-numeric:tabular-nums;white-space:nowrap}.admin-seat-first145 td{border-top:2px solid #BCD4E7!important}.admin-seat-focus145{outline:2px solid #397DA8;outline-offset:2px;background:#F3F9FE}.admin-seat-table145{min-width:880px;}
 body > #toastBox{z-index:1200!important;position:fixed!important;max-width:calc(100vw - 32px);}
 body > #winnerCelebrationModal:not(.hidden){z-index:1100!important;background:radial-gradient(ellipse at 50% 45%,#67421f88,#201a16e8)!important;}
 body > #winnerCelebrationModal.grand-prize:not(.hidden){background:radial-gradient(ellipse at 50% 35%,#a66b17 0%,#402409 38%,#130b06 80%)!important;}
@@ -3562,15 +3560,6 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       </div>
       <div id="adminDataPanel" class="admin-content">
       <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
-      <div id="adminSeatFilter145" class="admin-seat-filter145" aria-label="桌次與座位查找">
-        <div class="admin-seat-title145"><strong>桌次與座位快速查找</strong><span>選擇排次或桌次，立即列出座位名單。</span></div>
-        <div class="admin-seat-controls145">
-          <label>排次／桌次<select id="adminSeatScope145" onchange="adminSeatScopeChanged145()" aria-label="依排次或桌次篩選"><option value="all">全部桌次（含長官主桌）</option></select></label>
-          <label>顯示方式<select id="adminSeatOrder145" onchange="renderAdminTable()"><option value="seat">依桌次、座號排序（逐人）</option><option value="group">依報名時間排序（整組）</option></select></label>
-          <button type="button" onclick="resetAdminSeatFilter145()">清除篩選</button>
-        </div>
-        <div id="adminSeatHint145" class="admin-seat-hint145" aria-live="polite">逐人顯示本人及佔位陪同者；勾選、取消整組仍以報名組為單位。</div>
-      </div>
       <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–53桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
 
       <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#E1EDF5] flex flex-wrap items-center justify-between gap-3">
@@ -3582,6 +3571,19 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         </div>
         <button type="button" id="btnBackfillAliases1112" onclick="backfillAliases1112()" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#E6F1FA] text-[#35546D] border border-[#C4DCEB] cursor-pointer">更新既有座位眷屬匿名標籤</button>
         <span id="adminRowCount" class="text-sm text-[#506D82]"></span>
+      </div>
+
+      <!-- Additional lookup only; original registration table and actions are preserved. -->
+      <div id="adminSeatLookup1215" class="px-6 py-3 bg-[#F3F9FE] border-b border-[#E1EDF5]" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
+        <strong class="text-sm text-[#35546D]">桌次與座位快速查找</strong>
+        <label class="text-sm text-[#35546D]" for="adminSeatScope1215">排次／桌次</label>
+        <select id="adminSeatScope1215" class="px-3 py-2 rounded-xl border bg-white text-sm" onchange="adminSeatScopeChanged1215()"><option value="all">全部桌次</option></select>
+        <label class="text-sm text-[#35546D]" for="adminSeatNumber1215">座號</label>
+        <select id="adminSeatNumber1215" class="px-3 py-2 rounded-xl border bg-white text-sm" onchange="adminSeatNumberChanged1215()"><option value="all">全部座號</option></select>
+        <label class="text-sm text-[#35546D]" for="adminSeatOrder1215">排序</label>
+        <select id="adminSeatOrder1215" class="px-3 py-2 rounded-xl border bg-white text-sm" onchange="renderAdminTable()"><option value="latest">最新報名優先（原始）</option><option value="seat">依桌次、座號排序</option></select>
+        <button type="button" class="px-3 py-2 rounded-xl border bg-white text-sm font-bold" onclick="resetAdminSeatLookup1215()">恢復原始報名名單</button>
+        <span id="adminSeatHint1215" class="text-xs text-[#506D82]" style="flex-basis:100%">預設維持最新報名在最上方；選擇排次、桌次或座號後，只列出符合條件的整組報名，保留完整明細與操作。</span>
       </div>
 
       <div class="flex-1 overflow-auto px-6 py-3">
@@ -6744,79 +6746,60 @@ function phaseOpen(config,key,now=Date.now()){
       syncFee144();
     }
 
-    // Admin-only display: local filtering/sorting of the confirmed registration snapshot.
-    function initAdminSeatScopes145(){
-      const el=document.getElementById('adminSeatScope145');
-      if(el.dataset.ready)return;
-      el.innerHTML='<option value="all">全部桌次（含長官主桌）</option><option value="table:0">長官大主桌</option>'+HALL_ROWS.map((row,i)=>{
-        const tables=row.filter(t=>t!==null);
-        return `<optgroup label="第 ${i+1} 排"><option value="row:${i+1}">第 ${i+1} 排｜全部桌次（${String(tables[0]).padStart(2,'0')}–${String(tables[tables.length-1]).padStart(2,'0')}桌）</option>${tables.map(t=>`<option value="table:${t}">${escapeHtml(formatTableName(t))}</option>`).join('')}</optgroup>`;
-      }).join('');
-      el.dataset.ready='1';
+    // Local-only filtering: no new reads, no changes to registration data or original row rendering.
+    function adminSeatLookupOptions1215(){
+      const scope=document.getElementById('adminSeatScope1215');
+      if(scope.options.length===1){
+        const groups=HALL_ROWS.map((row,i)=>{
+          const tables=row.filter(t=>t!==null);
+          return `<option value="row:${i}">第${i+1}排（${String(tables[0]).padStart(2,'0')}–${String(tables.at(-1)).padStart(2,'0')}桌）</option>`;
+        }).join('');
+        const tables=HALL_ROWS.flat().filter(t=>t!==null).map(t=>`<option value="table:${t}">第${String(t).padStart(2,'0')}桌｜${escapeHtml(tableUnit(t))}</option>`).join('');
+        scope.insertAdjacentHTML('beforeend',`<optgroup label="依排次查找">${groups}</optgroup><optgroup label="依桌次查找"><option value="table:0">長官主桌</option>${tables}</optgroup>`);
+        adminSeatNumberOptions1215();
+      }
     }
-    window.adminSeatScopeChanged145=function(){document.getElementById('adminSeatOrder145').value='seat';document.getElementById('adminSearchInput').value='';renderAdminTable();};
-    window.resetAdminSeatFilter145=function(){document.getElementById('adminSeatScope145').value='all';document.getElementById('adminSeatOrder145').value='seat';document.getElementById('adminSearchInput').value='';renderAdminTable();};
-    function adminSeatEntries145(r){
-      return [{r,name:r.name,idx:-1,seat:r.mainSeat||null,role:'本人'},...(r.guests||[]).map((g,i)=>({r,name:g.name,idx:i,seat:g.seatInfo||null,role:g.shortLabel||g.roleLabel||'陪同者'}))];
+    function adminSeatNumberOptions1215(){
+      const scope=document.getElementById('adminSeatScope1215').value;
+      const el=document.getElementById('adminSeatNumber1215');
+      const max=scope==='table:0'||scope==='all'?VIP_SEATS_COUNT:SEATS_PER_TABLE;
+      el.innerHTML='<option value="all">全部座號</option>'+Array.from({length:max},(_,i)=>`<option value="${i+1}">${String(i+1).padStart(2,'0')}號</option>`).join('');
     }
-    function adminSeatScopeMatch145(entry,scope){
-      if(scope==='all')return true;
-      if(!entry.seat)return false;
-      const [kind,num]=scope.split(':');const t=Number(entry.seat.table),n=Number(num);
-      return kind==='table'?t===n:kind==='row'&&Boolean(HALL_ROWS[n-1]?.includes(t));
+    window.adminSeatScopeChanged1215=function(){
+      adminSeatNumberOptions1215();
+      document.getElementById('adminSeatOrder1215').value=document.getElementById('adminSeatScope1215').value==='all'?'latest':'seat';
+      renderAdminTable();
+    };
+    window.adminSeatNumberChanged1215=function(){
+      if(document.getElementById('adminSeatNumber1215').value!=='all')document.getElementById('adminSeatOrder1215').value='seat';
+      renderAdminTable();
+    };
+    window.resetAdminSeatLookup1215=function(){
+      document.getElementById('adminSeatScope1215').value='all';
+      adminSeatNumberOptions1215();
+      document.getElementById('adminSeatOrder1215').value='latest';
+      document.getElementById('adminSearchInput').value='';
+      renderAdminTable();
+    };
+    function adminSeatMatches1215(r,scope,number){
+      const [kind,raw]=scope.split(':');
+      const tables=kind==='row'?HALL_ROWS[Number(raw)]?.filter(t=>t!==null):kind==='table'?[Number(raw)]:null;
+      return [r.mainSeat,...(r.guests||[]).map(g=>g.seatInfo)].filter(st=>st&&(!tables||tables.includes(Number(st.table)))&&(number==='all'||displaySeatNo(st.table,st.seat)===Number(number))).map(st=>({table:Number(st.table),seat:displaySeatNo(st.table,st.seat)})).sort((a,b)=>a.table-b.table||a.seat-b.seat);
     }
-    function adminSeatSearchMatch145(entry,kw){
-      if(!kw)return true;
-      const {r,seat,name,role}=entry;
-      const t=seat?Number(seat.table):null;
-      const label=seat?displaySeatLabel(t,seat.seat):'';
-      const loc=seat?`${formatTableName(t)} ${t}桌 ${String(t).padStart(2,'0')}桌 ${label}號 ${Number(label)}號 ${t}桌${label}號 第${t}桌${label}號 第${t}桌 ${label}號`: '不佔位';
-      return `${r.regId||''} ${r.fAccount||''} ${r.name||''} ${r.ext||''} ${r.email||''} ${name||''} ${role||''} ${loc}`.toLowerCase().includes(kw);
+    function adminSeatFilter1215(rows,scope,number,order){
+      if(scope==='all'&&number==='all'&&order==='latest')return rows;
+      const matches=rows.map((r,i)=>({r,i,seats:adminSeatMatches1215(r,scope,number)})).filter(x=>scope==='all'&&number==='all'||x.seats.length);
+      if(order==='seat')matches.sort((a,b)=>(a.seats[0]?.table??Infinity)-(b.seats[0]?.table??Infinity)||(a.seats[0]?.seat??Infinity)-(b.seats[0]?.seat??Infinity)||a.i-b.i);
+      return matches.map(x=>x.r);
     }
-    function adminSeatCompare145(a,b){
-      if(!a.seat||!b.seat)return a.seat?-1:b.seat?1:0;
-      const at=Number(a.seat.table),bt=Number(b.seat.table);
-      return at-bt||displaySeatNo(at,a.seat.seat)-displaySeatNo(bt,b.seat.seat);
-    }
-    function renderAdminSeats145(entries,thead,tbody){
-      const rows=entries.slice().sort(adminSeatCompare145);
-      const groups=new Set(rows.map(x=>x.r._docId));
-      const seated=rows.filter(x=>x.seat).length;
-      document.getElementById('adminRowCount').textContent=`顯示 ${seated} 席${rows.length>seated?`、${rows.length-seated} 位不佔位`:''}｜${groups.size} 組報名`;
-      thead.innerHTML='<tr class="border-b-2 border-[#CADFEE] text-[#35546D] bg-[#F3F9FE]"><th class="py-2.5 px-2.5">勾選整組</th><th class="py-2.5 px-2.5">桌次</th><th class="py-2.5 px-2.5">座號</th><th class="py-2.5 px-2.5">出席人員／身分</th><th class="py-2.5 px-2.5">主報名人／F 帳號</th><th class="py-2.5 px-2.5">報名編號／分機</th><th class="py-2.5 px-2.5">餐別／報到</th><th class="py-2.5 px-2.5">管理操作</th></tr>';
-      updateSelection129();
-      if(!rows.length){tbody.innerHTML='<tr><td colspan="8" class="py-8 text-center text-[#607C91]">此篩選範圍尚無符合條件的出席人員。</td></tr>';return;}
-      tbody.innerHTML=rows.map((entry,i)=>{
-        const {r,seat,name,idx,role}=entry;
-        const isChecked=Boolean(checkedInStaff[String(r.fAccount||'').toUpperCase()]);
-        const anyChecked=(r.seatKeys||regKeys52(r)).some(k=>checkedInSlots[k]===true)||isChecked;
-        const personChecked=seat&&(Boolean(checkedInSlots[seatKey52(seat)])||(idx===-1&&isChecked));
-        const t=seat?Number(seat.table):null;
-        const startsTable=i>0&&t!==(rows[i-1].seat?Number(rows[i-1].seat.table):null);
-        return `<tr class="hover:bg-[#F3F9FE] ${startsTable?'admin-seat-first145':''}">
-          <td class="py-2.5 px-2.5"><input type="checkbox" aria-label="勾選整組報名" data-reg-id="${escapeHtml(r._docId)}" ${selected129.has(r._docId)?'checked':''} onchange="toggleSelection129(this.dataset.regId,this.checked)" style="width:18px;height:18px;accent-color:#397DA8"></td>
-          <td class="py-2.5 px-2.5 font-bold" style="white-space:nowrap">${seat?escapeHtml(formatTableName(t)):'不佔位'}</td>
-          <td class="py-2.5 px-2.5 admin-seat-number145">${seat?displaySeatLabel(t,seat.seat):'—'}</td>
-          <td class="py-2.5 px-2.5"><strong>${escapeHtml(name)}</strong><div class="text-xs text-[#506D82]">${idx===-1?'本人':'陪同者｜'+escapeHtml(role)}</div></td>
-          <td class="py-2.5 px-2.5">${escapeHtml(r.name)}<div class="text-xs text-[#506D82]">${escapeHtml(r.fAccount)}</div></td>
-          <td class="py-2.5 px-2.5">${escapeHtml(r.regId)}<div class="text-xs text-[#506D82]">分機 ${escapeHtml(r.ext)}</div></td>
-          <td class="py-2.5 px-2.5">${seat?`${draftMealLabel144(seat)} ${adminMealButton144(r,seat,idx)}<div class="text-xs text-[#506D82]">${personChecked?'✨ 已報到':'未報到'}</div>`:'—'}</td>
-          <td class="py-2.5 px-2.5 space-y-1">${seat?`<button type="button" data-move-id="${escapeHtml(r._docId)}" data-seat-key="${escapeHtml(seatKey52(seat))}" onclick="openAdminMove142(this.dataset.moveId,this.dataset.seatKey)" ${anyChecked?'disabled title="已報到，不可調整"':''} class="block w-full px-2.5 py-1 rounded-lg bg-[#E6F1FA] text-[#35546D] border text-xs font-bold cursor-pointer">調整此人座位</button>`:''}<button type="button" data-reg-id-view="${escapeHtml(r._docId)}" onclick="showAdminGroup145(this.dataset.regIdView)" class="block w-full px-2.5 py-1 rounded-lg border text-xs font-bold text-[#35546D]">查看整組</button></td>
-        </tr>`;
-      }).join('');
-    }
-    window.showAdminGroup145=function(id){const r=adminRegistrations.find(x=>x._docId===id);if(!r)return;document.getElementById('adminSeatScope145').value='all';document.getElementById('adminSeatOrder145').value='group';document.getElementById('adminSearchInput').value=r.regId||r.fAccount;renderAdminTable();};
+
     window.renderAdminTable = function() {
       const kw = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
       document.getElementById("adminBulk129").style.display=activeAdminTab==="regs"?"flex":"none";
+      document.getElementById('adminSeatLookup1215').style.display=activeAdminTab==='regs'?'flex':'none';
+      adminSeatLookupOptions1215();
       const thead = document.getElementById("adminTableHead");
       const tbody = document.getElementById("adminTableBody");
-      initAdminSeatScopes145();
-      document.getElementById('adminSeatFilter145').hidden=activeAdminTab!=='regs';
-      const seatOrder=activeAdminTab==='regs'&&document.getElementById('adminSeatOrder145').value==='seat';
-      const scope=document.getElementById('adminSeatScope145').value;
-      tbody.closest('table').classList.toggle('admin-seat-table145',seatOrder);
-      document.getElementById('adminSeatHint145').textContent=seatOrder?'逐人依桌號及畫面座號排列；同一報名組的勾選同步，批次取消仍以整組為單位。需查看聯絡資訊、取消碼或取消整組時，請按「查看整組」。':'依報名時間顯示整組；篩選命中本人或任一陪同者時，仍保留完整報名組資料。';
 
       if(adminSync127[activeAdminTab==='waitlist'?'waitlist':'regs'].state!=='ok'){
         thead.replaceChildren();tbody.innerHTML='<tr><td class="py-8 text-center">名單尚未取得雲端確認，請查看上方同步狀態並重新讀取。</td></tr>';document.getElementById('adminRowCount').textContent='未確認';return;
@@ -6859,9 +6842,6 @@ function phaseOpen(config,key,now=Date.now()){
         return;
       }
 
-      const matchingEntries=adminRegistrations.flatMap(adminSeatEntries145).filter(x=>adminSeatScopeMatch145(x,scope)&&adminSeatSearchMatch145(x,kw));
-      if(seatOrder){renderAdminSeats145(matchingEntries,thead,tbody);return;}
-      const matchingIds=new Set(matchingEntries.map(x=>x.r._docId));
       thead.innerHTML = `
         <tr class="border-b-2 border-[#CADFEE] text-[#35546D] bg-[#F3F9FE]">
           <th class="py-2.5 px-2.5">勾選</th><th class="py-2.5 px-2.5">報名編號</th><th class="py-2.5 px-2.5">報名時間（臺灣）</th>
@@ -6875,8 +6855,18 @@ function phaseOpen(config,key,now=Date.now()){
         </tr>
       `;
 
-      const filtered = adminRegistrations.filter(r=>matchingIds.has(r._docId));
+      const searched = adminRegistrations.filter(r => {
+        if (!kw) return true;
+        const guestNames = (r.guests || []).map(g => `${g.name} ${g.roleLabel || ""}`).join(" ");
+        const tableStr = `${formatTableName(r.mainSeat.table)} ${r.mainSeat.table}桌 ${r.mainSeat.table === VEGETARIAN_TABLE ? "素食桌" : ""}`;
+        return `${escapeHtml(r.regId)} ${r.fAccount} ${r.name} ${r.ext} ${r.email} ${guestNames} ${tableStr}`.toLowerCase().includes(kw);
+      });
 
+      const lookupScope=document.getElementById('adminSeatScope1215').value;
+      const lookupNumber=document.getElementById('adminSeatNumber1215').value;
+      const lookupOrder=document.getElementById('adminSeatOrder1215').value;
+      const filtered=adminSeatFilter1215(searched,lookupScope,lookupNumber,lookupOrder);
+      document.getElementById('adminSeatHint1215').textContent=lookupOrder==='seat'?'依符合條件的最前桌號、座號排列整組報名；同組人員與管理操作完整保留。按「恢復原始報名名單」即可回到最新報名優先。':'最新報名優先；如有篩選條件，僅顯示符合條件的報名組別。';
       document.getElementById("adminRowCount").textContent = `顯示 ${filtered.length} / ${adminRegistrations.length} 筆紀錄`;
 
       updateSelection129();
@@ -7019,7 +7009,7 @@ function phaseOpen(config,key,now=Date.now()){
       return {next,slots,aliases};
     }
     window.closeAdminMove142=function(){if(adminMoveBusy142)return;const d=document.getElementById('adminMoveDialog142');if(d?.open)d.close();adminMoveDraft142=null;};
-    window.openAdminMove142=async function(id,focusSeatKey=null){
+    window.openAdminMove142=async function(id){
       if(!ready129()||adminMoveBusy142)return showToast('請確認管理員登入及雲端名單已同步。');
       if(!allClosed129(phaseConfig))return showToast('請先關閉報名、報到、抽獎三項功能，再進行併桌。');
       const uid=auth.currentUser.uid;
@@ -7054,7 +7044,6 @@ function phaseOpen(config,key,now=Date.now()){
         document.getElementById('adminMoveMessage142').textContent='';
         const dialog=document.getElementById('adminMoveDialog142');if(!dialog.open)dialog.showModal();
         dialog.oncancel=ev=>{if(adminMoveBusy142)ev.preventDefault();else adminMoveDraft142=null;};
-        if(focusSeatKey){const i=expected.indexOf(focusSeatKey);if(i>=0){const control=document.getElementById('adminMoveSeat142_'+i);control?.parentElement?.classList.add('admin-seat-focus145');control?.focus({preventScroll:true});control?.parentElement?.scrollIntoView({block:'nearest'});}else document.getElementById('adminMoveMessage142').textContent='原查找座位已變更，請核對最新座位資料再調整。';}
       }catch(e){showToast(e.message||'無法讀取座位資料',8000);}
     };
     window.autoMoveGroup142=function(){const d=adminMoveDraft142;if(!d||adminMoveBusy142)return;const table=document.getElementById('adminMoveGroupTable142').value;const opt=d.tableOptions.find(x=>String(x.table)===table);if(!opt)return;for(const x of opt.chosen)document.getElementById('adminMoveSeat142_'+x.i).value=x.key;};
@@ -7089,7 +7078,7 @@ function phaseOpen(config,key,now=Date.now()){
     let maintenance129=false;
     function updateSelection129(){const el=document.getElementById('selectedCount129');if(el)el.textContent=`已選 ${selected129.size} 組`;}
     function ready129(){return isAdminAuthenticated&&adminSync127.regs.state==='ok'&&isCloudConnected&&!maintenance129&&!isLotterySpinning&&!prizeSaving;}
-    window.toggleSelection129=(id,checked)=>{if(ready129()){checked?selected129.add(id):selected129.delete(id);}document.querySelectorAll('#adminTableBody input[data-reg-id]').forEach(el=>{if(el.dataset.regId===id)el.checked=selected129.has(id);});updateSelection129();};
+    window.toggleSelection129=(id,checked)=>{if(!ready129())return;checked?selected129.add(id):selected129.delete(id);updateSelection129();};
     window.clearSelection129=()=>{selected129.clear();renderAdminTable();};
     window.selectVisible129=()=>{if(!ready129())return showToast('請先確認雲端名單');document.querySelectorAll('#adminTableBody input[data-reg-id]').forEach(x=>selected129.add(x.dataset.regId));renderAdminTable();};
     window.selectAll129=()=>{if(!ready129())return showToast('請先確認雲端名單');adminRegistrations.forEach(r=>selected129.add(r._docId));renderAdminTable();};
