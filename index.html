@@ -6994,7 +6994,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(isCommitteeTable(seat.table)&&(!isCommittee(person.name)||!isCommittee(r.name)))return false;
       if(!isReserveTableUnlocked(seat.table,p.slots))return false;
       if(seat.table===VEGETARIAN_TABLE&&meal!=='veg')return false;
-      if(seat.table!==VEGETARIAN_TABLE&&meal==='veg'&&!vegFull(p.slots))return false;
+      if(seat.table!==VEGETARIAN_TABLE&&person.seat.table===VEGETARIAN_TABLE&&meal==='veg'&&!vegFull(p.slots))return false;
       return true;
     }
     function moveOptions142(r,person,p,table){
@@ -7009,6 +7009,7 @@ function phaseOpen(config,key,now=Date.now()){
       require52(JSON.stringify(people.map(x=>seatKey52(x.seat)))===JSON.stringify(expected),'原座位已變更，請重新開啟調整視窗');
       require52(Array.isArray(r.seatKeys)&&JSON.stringify(r.seatKeys)===JSON.stringify(oldKeys)&&new Set(oldKeys).size===oldKeys.length,'原報名座位資料異常，請先核對');
       require52(!Object.hasOwn(e.checkedInStaff||{},r.fAccount)&&!oldKeys.some(k=>Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k)),'已有報到紀錄，不可調整座位');
+      require52(!(e.luckyDrawWinners||[]).some(w=>w.fAccount===r.fAccount),'已有得獎紀錄，不可調整座位');
       require52(oldKeys.every(k=>['已預訂','已預訂・素食'].includes(p.slots[k])),'原座位與報名資料不一致，請先核對');
       require52(Array.isArray(targets)&&targets.length===people.length,'座位數量不符');
       const keys=targets.map(seatKey52);require52(new Set(keys).size===keys.length,'新座位不可重複');
@@ -7020,26 +7021,29 @@ function phaseOpen(config,key,now=Date.now()){
       for(let i=0;i<people.length;i++){
         if(keys[i]===oldKeys[i])continue;
         const person=people[i],st={...targets[i],meal:moveMeal142(person.seat,p)};
-        delete slots[oldKeys[i]];delete aliases[oldKeys[i]];slots[keys[i]]=st.meal==='veg'?'已預訂・素食':'已預訂';
+        // Transfer only this person's existing public masked alias; never rewrite unrelated labels.
+        const hadAlias=Object.hasOwn(aliases,oldKeys[i]),oldAlias=aliases[oldKeys[i]];
+        delete slots[oldKeys[i]];delete aliases[oldKeys[i]];delete aliases[keys[i]];
+        if(hadAlias)aliases[keys[i]]=oldAlias;
+        slots[keys[i]]=st.meal==='veg'?'已預訂・素食':'已預訂';
         if(person.guestIndex===-1)next.mainSeat=st;else next.guests[person.guestIndex].seatInfo=st;
       }
-      Object.assign(aliases,registrationAliases1112(next));
       return {next,slots,aliases};
     }
     window.closeAdminMove142=function(){if(adminMoveBusy142)return;const d=document.getElementById('adminMoveDialog142');if(d?.open)d.close();adminMoveDraft142=null;};
     window.openAdminMove142=async function(id){
       if(!ready129()||adminMoveBusy142)return showToast('請確認管理員登入及雲端名單已同步。');
-      if(!allClosed129(phaseConfig))return showToast('請先關閉報名、報到、抽獎三項功能，再進行併桌。');
       const uid=auth.currentUser.uid;
       try{
-        const [rs,ps,es,cs]=await Promise.all([getDocFromServer(regRef52(id)),getDocFromServer(pubRef52()),getDocFromServer(evtRef52()),getDocFromServer(cfgRef52())]);
+        const [rs,ps,es]=await Promise.all([getDocFromServer(regRef52(id)),getDocFromServer(pubRef52()),getDocFromServer(evtRef52())]);
         require52(isAdminAuthenticated&&auth.currentUser?.uid===uid,'管理員登入已失效');
-        const r=readData(rs),p=readData(ps),e=readData(es);require52(r&&p&&e,'找不到報名或座位資料');require52(allClosed129(readData(cs)),'請先關閉報名、報到、抽獎三項功能');
+        const r=readData(rs),p=readData(ps),e=readData(es);require52(r&&p&&e,'找不到報名或座位資料');
         const people=movePeople142(r),expected=people.map(x=>seatKey52(x.seat));
         require52(!Object.hasOwn(e.checkedInStaff||{},r.fAccount)&&!expected.some(k=>Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k)),'已有報到紀錄，不可調整座位');
+        require52(!(e.luckyDrawWinners||[]).some(w=>w.fAccount===r.fAccount),'已有得獎紀錄，不可調整座位');
         require52(expected.every(k=>['已預訂','已預訂・素食'].includes(p.slots[k])),'原座位資料異常，請先核對');
         adminMoveDraft142={id,r,p,people,expected};
-        document.getElementById('adminMoveInfo142').textContent=`${r.name}（${r.fAccount}）｜${people.length} 席。可逐人選新席，或快速整組併桌；僅可使用空位，保留餐別、原報名編號及取消碼。`;
+        document.getElementById('adminMoveInfo142').textContent=`${r.name}（${r.fAccount}）｜${people.length} 席。可逐人選新席，或快速整組併桌；僅可使用空位，保留餐別、原報名編號及取消碼。不需關閉活動；已報到或已得獎者不可調整。`;
         document.getElementById('adminMovePeople142').innerHTML=people.map((person,i)=>{
           const groups=Array.from({length:55},(_,table)=>{
             const opts=moveOptions142(r,person,p,table).filter(st=>seatKey52(st)!==expected[i]);
@@ -7076,21 +7080,21 @@ function phaseOpen(config,key,now=Date.now()){
       try{
         require52(await adminRole52(auth.currentUser)&&auth.currentUser?.uid===uid&&isAdminAuthenticated,'管理員授權已失效');
         const ref=regRef52(d.id);
+        await getDocFromServer(baseRef('system_state','admin_live_move_rules_154'));
         await runTransaction(db,async t=>{
-          const [rs,ps,es,cs]=await Promise.all([t.get(ref),t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52())]);
+          const [rs,ps,es]=await Promise.all([t.get(ref),t.get(pubRef52()),t.get(evtRef52())]);
           const r=readData(rs),p=readData(ps),e=readData(es);require52(r&&p&&e,'報名已取消或座位圖不存在');
-          require52(allClosed129(readData(cs)),'請先關閉報名、報到及抽獎');
           require52(auth.currentUser?.uid===uid&&isAdminAuthenticated,'管理員登入已失效');
           const {next,slots,aliases}=buildMove142(r,p,e,d.expected,targets);
           t.update(ref,{mainSeat:next.mainSeat,guests:next.guests,seatKeys:next.seatKeys});
-          t.update(pubRef52(),{slots,seatAliases:aliases,registrationMutation:{id:d.id,nonce:opaqueId52()}});
+          t.update(pubRef52(),{slots,seatAliases:aliases,registrationMutation:{id:d.id,nonce:opaqueId52(),kind:'adminLiveMove154'}});
         });
         committed=true;
         message.textContent='座位調整已儲存，正在確認雲端資料。';
         const [savedReg,savedPub]=await Promise.all([getDocFromServer(ref),getDocFromServer(pubRef52())]);
         const saved=readData(savedReg),savedMap=readData(savedPub),targetKeys=targets.map(seatKey52);
         require52(saved&&savedMap&&JSON.stringify(regKeys52(saved))===JSON.stringify(targetKeys)&&JSON.stringify(saved.seatKeys)===JSON.stringify(targetKeys)&&targetKeys.every(k=>['已預訂','已預訂・素食'].includes(savedMap.slots[k])),'雲端回讀未確認新座位');
-        // All phases are closed; the old seats should remain empty unless another admin has since used one.
+        // Live operation: a released seat may already be booked again by another participant.
         publicData=savedMap;syncViews52();
         await loadAdminData();
         showToast('已完成換位，舊座位已釋出，新座位已鎖定。');
@@ -7105,7 +7109,7 @@ function phaseOpen(config,key,now=Date.now()){
             }
           }catch(verifyError){console.error('Seat move verification:',verifyError);}
         }
-        message.textContent=committed?'換位已提交；若名單尚未更新，請重新讀取名單確認。':e.code==='permission-denied'?'換位未提交：請先發布本版 Firestore Rules，並確認三項功能均關閉。':String(e.message||'換位結果未確認，請重新查詢');
+        message.textContent=committed?'換位已提交；若名單尚未更新，請重新讀取名單確認。':e.code==='permission-denied'?'換位未提交：請確認已發布本版 Firestore Rules、管理員授權及座位資料一致。一般換位不需關閉活動。':String(e.message||'換位結果未確認，請重新查詢');
       }
       finally{adminMoveBusy142=false;for(const el of document.querySelectorAll('#adminMoveDialog142 button,#adminMoveDialog142 select'))el.disabled=false;if(committed)closeAdminMove142();}
     };
