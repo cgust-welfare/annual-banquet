@@ -2617,6 +2617,9 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 </style>
 
 
+<style id="reserve-lock-recovery153">
+#banquetHallContainer .reserve-locked152 span.bg-\[\#BDB5AB\],#activeTableDetailStage .seat-btn.reserve-empty153,#checkinHallGrid .gala-mini .reserve-empty153,#checkinExpandedTableStage .seat-btn.reserve-empty153,#lotteryHallGrid .lot-seat-dot.reserve-empty153{background:linear-gradient(145deg,#F1F2F3,#CDD2D5)!important;border:1px dashed #929DA4!important;color:#59666E!important;opacity:1!important;}
+</style>
 <style id="seat-colors-v1126">
 :root{--seat-available-1:#C4EED4;--seat-available-2:#58C5AA;--seat-available-border:#359E85;--seat-available-text:#174E43;--seat-locked-1:#E3F5E9;--seat-locked-2:#B8DDCB;--seat-locked-border:#78B39D;--seat-locked-text:#376C5C;--table-regular-1:#FFFDF0;--table-regular-2:#F8E9B0;}
 /* Same actual seat colors in map, details, VIP and legends. */
@@ -3560,7 +3563,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       </div>
       <div id="adminDataPanel" class="admin-content">
       <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
-      <div class="admin-rehearsal-help" style="border:1px solid #E0B973;background:#FFF7E6;margin:8px 0"><strong>幼保桌原報名恢復（舊52桌 → 新51桌）</strong><div class="text-xs mt-1">僅供本次桌號改版使用。保留原座號、報名時間、取消碼、餐別及費用；不取消報名、不新增報名。請先關閉報名、報到與抽獎，確認第52桌現有紀錄都是原幼保桌名單，而非新版預備桌的新報名。</div><button id="nurseryRestoreBtn151" type="button" onclick="restoreNursery151()" class="mt-2 px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">核對並恢復幼保桌名單</button><div id="reserveStatus152" role="status" aria-live="polite" class="text-xs mt-2 font-bold"></div><div id="nurseryRestoreStatus151" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px"></div></div>
+      <div class="admin-rehearsal-help" style="border:1px solid #E0B973;background:#FFF7E6;margin:8px 0"><strong>幼保桌原報名恢復（舊52桌 → 新51桌）</strong><div class="text-xs mt-1">僅供本次桌號改版使用。保留原座號、報名時間、取消碼、餐別及費用；不取消報名、不新增報名。請先關閉報名、報到與抽獎，確認第52桌現有紀錄都是原幼保桌名單，而非新版預備桌的新報名。</div><button id="nurseryRestoreBtn151" type="button" onclick="restoreNursery151()" class="mt-2 px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">繼續恢復幼保桌剩餘名單</button><div id="reserveStatus152" role="status" aria-live="polite" class="text-xs mt-2 font-bold"></div><div id="nurseryRestoreStatus151" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px"></div></div>
       <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–52桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
 
       <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#E1EDF5] flex flex-wrap items-center justify-between gap-3">
@@ -4337,7 +4340,7 @@ function phaseOpen(config,key,now=Date.now()){
     }
     window.savePhase=async function(key,mode){
       if(!Object.keys(PHASE_LABELS).includes(key)||!['open','closed','scheduled'].includes(mode))return;
-      if(!isAdminAuthenticated||!isCloudConnected||!configReady||phaseBusy||isLotterySpinning)return showToast('請先登入並確認雲端同步。');
+      if(!isAdminAuthenticated||!isCloudConnected||!configReady||phaseBusy||isLotterySpinning||maintenance129)return showToast('請先登入並確認雲端同步；資料移轉期間不得變更活動狀態。');
       const msg=document.getElementById('phaseMsg-'+key),controls=document.querySelectorAll('#phaseEditor button,#phaseEditor input');
       let settings={mode,start:null,end:null};
       try{
@@ -5145,7 +5148,7 @@ function phaseOpen(config,key,now=Date.now()){
         let clickAttr = `onclick="handleSeatClick(${tableNum}, ${s})"`;
 
         if (isReserveLocked && !occLabel) {
-          btnClass = "seat-locked";
+          btnClass = "seat-locked reserve-empty153";
           subText = "未開";
           clickAttr = `onclick="showToast('${reserveTableMessage(tableNum)}')"`;
           hoverAttr = `onmouseenter="showSeatTooltip(event, '預備桌（尚未開放）')" onmouseleave="hideSeatTooltip()"`;
@@ -6074,7 +6077,7 @@ function phaseOpen(config,key,now=Date.now()){
                 const isLit = Boolean(occ && checkedInSlots[k]);
                 if (occ) tableBooked++;
                 if (isLit) tableLit++;
-                const cls = isLit ? "dot-checked-in" : occ ? "seat-booked-coral" : "seat-empty-green";
+                const cls = isLit ? "dot-checked-in" : occ ? "seat-booked-coral" : !isReserveTableUnlocked(tNum) ? "reserve-empty153" : "seat-empty-green";
                 dots.push(`<span class="w-2 h-2 rounded-full ${cls} ${occ&&isVegSlot({table:tNum,seat:s})?"veg-check-dot":""} inline-block"${isLit?checkinFlashAttrs(k):""}>${occ&&isVegSlot({table:tNum,seat:s})?"🌱":""}</span>`);
               }
               const isSelected = checkinInspectedTable === tNum;
@@ -6120,9 +6123,10 @@ function phaseOpen(config,key,now=Date.now()){
         if (occ) bookedCount++;
         if (isLit) litCount++;
 
-        let cls = "seat-empty-green";
-        let sub = "空席";
-        let tip = `${formatTableName(tableNum)} ${displaySeatLabel(tableNum,s)} 號：空席`;
+        const reserveLocked=!isReserveTableUnlocked(tableNum);
+        let cls = reserveLocked?"reserve-empty153":"seat-empty-green";
+        let sub = reserveLocked?"未開":"空席";
+        let tip = `${formatTableName(tableNum)} ${displaySeatLabel(tableNum,s)} 號：${reserveLocked?'預備桌尚未開放':'空席'}`;
 
         if (isLit) {
           cls = "seat-checked-in";
@@ -6235,7 +6239,7 @@ function phaseOpen(config,key,now=Date.now()){
         for (let s = 1; s <= SEATS_PER_TABLE; s++) {
           const k = `${tNum}-${s}`;
           const p = eligibleSeatMap.get(k);
-          let cls = publicSeatSlots[k] ? "seat-lottery-inactive" : "seat-lottery-empty";
+          let cls = publicSeatSlots[k] ? "seat-lottery-inactive" : !isReserveTableUnlocked(tNum) ? "reserve-empty153" : "seat-lottery-empty";
           if (currentWinnerKey === k) cls = "lottery-dot-winner";
           else if (currentSweepKey === k) cls = "lottery-dot-sweep";
           else if (wonSeatSet.has(k)) cls = "bg-[#C86D65]";
@@ -7157,10 +7161,10 @@ function phaseOpen(config,key,now=Date.now()){
       const btn=document.getElementById('nurseryRestoreBtn151'),status=document.getElementById('nurseryRestoreStatus151');
       if(!ready129()||adminMoveBusy142||adminMealBusy144||btn.disabled)return showToast('請先登入管理員並確認正式名單同步完成');
       if(!allClosed129(phaseConfig))return showToast('請先將報名、報到、抽獎三項功能設為關閉');
-      btn.disabled=true;maintenance129=true;const uid=auth.currentUser?.uid;let completed=0,attempted=false;
+      btn.disabled=true;maintenance129=true;const uid=auth.currentUser?.uid;let completed=0,attempted=false;const failures=[];
       try{
         require52(await adminRole52(auth.currentUser)&&isAdminAuthenticated&&auth.currentUser?.uid===uid,'管理員授權失效');
-        await getDocFromServer(baseRef('system_state','reserve_rules_20261215b'));
+        await getDocFromServer(baseRef('system_state','nursery_recovery_rules_153'));
         status.textContent='正在核對舊52桌與新51桌的正式雲端資料…';
         const preview=await nurseryRead151();
         if(!preview.people){status.textContent=`舊52桌沒有待移轉的正式報名座位；新51桌目前有 ${preview.existing} 席。若原名單仍缺少，請核對備份，系統不會捏造或新增報名。`;return;}
@@ -7175,20 +7179,42 @@ ${names}
         require52(signature(current)===signature(preview)&&current.existing===preview.existing,'預覽後名單已變動，請重新核對');
         for(const item of current.plans){
           require52(isAdminAuthenticated&&auth.currentUser?.uid===uid,'管理員已登出');
-          status.textContent=`正在恢復 ${completed+1}/${current.plans.length} 組…`;
+          status.textContent=`正在恢復：已確認 ${completed}/${current.plans.length} 組；${failures.length} 組待處理。`;
           attempted=true;const ref=regRef52(item.id);
-          await runTransaction(db,async t=>{
-            const [rs,ps,es,cs]=await Promise.all([t.get(ref),t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52())]);
-            require52(isAdminAuthenticated&&auth.currentUser?.uid===uid&&allClosed129(readData(cs)),'管理員或活動狀態已變更');
-            const {next,slots,seatAliases}=nurseryBuild151(readData(rs),readData(ps),readData(es),item.r.seatKeys);
-            t.update(ref,{mainSeat:next.mainSeat,guests:next.guests,seatKeys:next.seatKeys});
-            t.update(pubRef52(),{slots,seatAliases,registrationMutation:{id:item.id,nonce:opaqueId52(),kind:'nursery52to51'}});
-          });completed++;
+          const desired=item.r.seatKeys.map(k=>k.startsWith('52-')?'51-'+k.slice(3):k);
+          const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+          const already=(r,p)=>r&&p&&same(r.seatKeys,desired)&&same(regKeys52(r),desired)&&item.r.seatKeys.filter(k=>k.startsWith('52-')).every(k=>!Object.hasOwn(p.slots,k)&&['已預訂','已預訂・素食'].includes(p.slots['51-'+k.slice(3)]));
+          let verified=false,lastError;
+          for(let attempt=0;attempt<3&&!verified;attempt++){
+            try{
+              await runTransaction(db,async t=>{
+                const [rs,ps,es,cs]=await Promise.all([t.get(ref),t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52())]);
+                require52(isAdminAuthenticated&&auth.currentUser?.uid===uid&&allClosed129(readData(cs)),'管理員或活動狀態已變更');
+                const r=readData(rs),p=readData(ps);
+                if(already(r,p))return;
+                const {next,slots,seatAliases}=nurseryBuild151(r,p,readData(es),item.r.seatKeys);
+                t.update(ref,{mainSeat:next.mainSeat,guests:next.guests,seatKeys:next.seatKeys});
+                t.update(pubRef52(),{slots,seatAliases,registrationMutation:{id:item.id,nonce:opaqueId52(),kind:'nursery52to51'}});
+              });
+              verified=true;
+            }catch(err){
+              lastError=err;
+              // The server may have committed even if the acknowledgement was lost.
+              try{const [rs,ps]=await Promise.all([getDocFromServer(ref),getDocFromServer(pubRef52())]);if(already(readData(rs),readData(ps))){verified=true;break;}}catch(readErr){console.warn('Nursery recovery verification',readErr);}
+              if(!['aborted','unavailable','deadline-exceeded','resource-exhausted','internal','unknown'].includes(err?.code))break;
+              if(attempt<2)await new Promise(resolve=>setTimeout(resolve,750*(attempt+1)));
+            }
+          }
+          if(verified)completed++;else failures.push({id:item.r.regId||item.id,names:item.affected.map(x=>x.name).join('、'),error:lastError?.code||lastError?.message||'未確認'});
         }
         const final=await nurseryRead151();
-        require52(final.people===0&&final.existing===preview.existing+preview.people&&!Object.keys(final.p.slots).some(k=>k.startsWith('52-')),'雲端回讀人數不一致，請勿重新開放報名');
-        for(const item of preview.plans){const saved=final.regs.find(r=>r._docId===item.id);require52(saved&&JSON.stringify(saved.seatKeys)===JSON.stringify(item.r.seatKeys.map(k=>k.startsWith('52-')?'51-'+k.slice(3):k)),'回讀座位不一致：'+item.r.regId);}
         if(isAdminAuthenticated&&auth.currentUser?.uid===uid){publicData=final.p;syncViews52();await loadAdminData();}
+        if(final.people!==0||final.existing!==preview.existing+preview.people||Object.keys(final.p.slots).some(k=>k.startsWith('52-'))){
+          const remaining=final.plans.flatMap(x=>x.affected.map(y=>`${displaySeatOf(y.seat)}號 ${y.name}`)).join('、');
+          status.textContent=`尚未完成：51桌 ${final.existing} 席，52桌仍有 ${final.people} 席。請維持三項關閉，不要取消或新增報名。\n尚待移轉：${remaining}\n${failures.map(x=>x.id+' '+x.names+'：'+x.error).join('\n')}\n可再次按本按鈕，只處理剩餘52桌紀錄。`;
+          showToast('尚有幼保名單未恢復，請勿重新開放報名。',9000);return;
+        }
+        for(const item of preview.plans){const saved=final.regs.find(r=>r._docId===item.id);require52(saved&&JSON.stringify(saved.seatKeys)===JSON.stringify(item.r.seatKeys.map(k=>k.startsWith('52-')?'51-'+k.slice(3):k)),'回讀座位不一致：'+item.r.regId);}
         status.textContent=`恢復完成，雲端已確認：${preview.people} 席已移至51桌，51桌共 ${final.existing} 席，52桌為0席。${reserveVacancies152(final.p.slots)?'預備桌維持鎖定。':'一般桌已全部報滿，預備桌符合開放條件。'}原報名紀錄保留。請核對座位圖後再開放報名。`;
         showToast('幼保桌名單已恢復並經雲端確認');
       }catch(err){console.error('Nursery table migration:',err);status.textContent=`${attempted?'移轉尚未全部確認':'未開始移轉'}（已收到成功回應 ${completed} 組）：${err?.code||''} ${err?.message||err}。請維持三項關閉，重新按本功能核對剩餘紀錄；不要取消報名。`;}
