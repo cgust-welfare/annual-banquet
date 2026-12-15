@@ -2779,6 +2779,25 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 }
 @media(prefers-reduced-motion:reduce){#page-checkin [data-checkin-flash="true"]{animation:none!important;}}
 </style>
+<style id="reserve-lock-20261215c">
+/* Distinct neutral gray for reserve seats that cannot be booked. */
+body .reserve-locked-dot, body #banquetHallContainer .gala-mini .reserve-locked-dot,
+body #checkinHallGrid .gala-mini .reserve-locked-dot, body #lotteryHallGrid .lot-seat-dot.reserve-locked-dot,
+body #activeTableDetailStage .seat-btn.reserve-locked-dot, body #checkinExpandedTableStage .seat-btn.reserve-locked-dot {
+ background:linear-gradient(145deg,#E5EAF0,#A7B1BD)!important;border:1px dashed #718091!important;color:#344558!important;box-shadow:none!important;opacity:1!important;
+}
+body #banquetHallContainer .gala-mini.table-reserve.reserve-table-locked:before,
+body #checkinHallGrid .gala-mini.table-reserve.reserve-table-locked:before,
+body #lotteryHallGrid .reserve-table-locked .lot-center,
+body #activeTableDetailStage .round-table-surface.reserve-table-locked,
+body #checkinExpandedTableStage .round-table-surface.reserve-table-locked {
+ background:radial-gradient(circle at 30% 20%,#F6F8FA,#CBD3DC)!important;border-color:#8996A5!important;box-shadow:none!important;
+}
+body .reserve-state-mini{font-size:9px!important;line-height:1.1!important;font-weight:800!important;color:#344558!important;white-space:nowrap!important;}
+body .reserve-table-locked .mini-special{color:#344558!important;}
+body .reserve-table-locked .round-table-lazy-susan{background:#EEF1F4!important;}
+.reserve-progress{font-weight:700;color:#35546D;font-size:12px;}
+</style>
 </head>
 <body data-page="register" class="min-h-screen flex flex-col">
 
@@ -3033,7 +3052,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
             </span>
             <span class="flex items-center gap-1.5 text-[#7A7269]">
               <span class="w-3.5 h-3.5 rounded-full seat-draft-gold inline-block"></span>
-              預備桌 (第 52 桌)
+              預備桌 (第 52 桌) <span class="reserve-progress" data-reserve-progress></span>
             </span>
           </div>
         </div>
@@ -3166,6 +3185,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
               <span class="w-3.5 h-3.5 rounded-full seat-empty-green inline-block"></span>
               空席
             </span>
+            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full reserve-locked-dot inline-block"></span>預備桌未開放</span>
+            <span class="reserve-progress" data-reserve-progress></span>
           </div>
         </div>
 
@@ -3258,6 +3279,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <div class="flex items-center gap-4 text-xs font-medium text-[#46677C]">
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full lottery-dot-eligible inline-block"></span>具抽獎資格座位（已報到 F 帳號）</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full seat-lottery-empty inline-block"></span>空席</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full reserve-locked-dot inline-block"></span>預備桌未開放</span>
+          <span class="reserve-progress" data-reserve-progress></span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full seat-lottery-inactive inline-block"></span>未具抽獎資格</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full seat-draft-gold inline-block"></span>跑燈掃描亮起</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full seat-win-coral inline-block"></span>中獎席位</span>
@@ -3912,16 +3935,24 @@ function phaseOpen(config,key,now=Date.now()){
       return `第 ${String(tableNum).padStart(2,"0")} 桌（${tableUnit(tableNum)}）`;
     }
 
-    function isReserveTableUnlocked(tableNum, slots = publicSeatSlots) {
-      if (!Number.isInteger(Number(tableNum)) || Number(tableNum)<0 || Number(tableNum)>TOTAL_REGULAR_TABLES) return false;
-      if (!isReserveTable(tableNum)) return true;
-      // Only committed bookings at all 480 non-committee seats on tables 01–51 count.
+    function regularVacanciesForReserve(slots = publicSeatSlots) {
+      let missing=0;
       for (let t=1; t<52; t++) {
         if (isCommitteeTable(t)) continue;
-        for (let seat=1; seat<=SEATS_PER_TABLE; seat++) if (!["已預訂","已預訂・素食"].includes(slots?.[`${t}-${seat}`])) return false;
+        for (let seat=1; seat<=SEATS_PER_TABLE; seat++) if (!["已預訂","已預訂・素食"].includes(slots?.[`${t}-${seat}`])) missing++;
       }
-      return true;
+      return missing;
     }
+    function isReserveTableUnlocked(tableNum, slots = publicSeatSlots) {
+      if (!Number.isInteger(Number(tableNum)) || Number(tableNum)<0 || Number(tableNum)>TOTAL_REGULAR_TABLES) return false;
+      return !isReserveTable(tableNum) || regularVacanciesForReserve(slots)===0;
+    }
+    function reserveStatusText(slots = publicSeatSlots){
+      const missing=regularVacanciesForReserve(slots);
+      return missing ? `第52桌未開放（一般桌尚有 ${missing} 席；不含長官主桌及福委桌）` : '第52桌已開放（一般桌480席已報滿）';
+    }
+    function refreshReserveStatus(){for(const el of document.querySelectorAll('[data-reserve-progress]'))el.textContent=reserveStatusText();}
+
 
     // ==================== 陪同者計費與選位狀態工具 ====================
     function getCompanionPricing(guest) {
@@ -5003,6 +5034,7 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     function renderBanquetHall() {
+      refreshReserveStatus();
       renderStaffTables();
       const draftSeats = getAllDraftSelectedSeats();
       const reserveUnlocked = t => isReserveTableUnlocked(t);
@@ -5058,8 +5090,8 @@ function phaseOpen(config,key,now=Date.now()){
       return true;
     }
 
-    function miniTableLabel(t){return `<span class="mini-number">${String(t).padStart(2,"0")}</span><span class="mini-special">${tableUnit(t)}</span>`;}
-    function miniTableType(t){return isCommitteeTable(t)?"table-committee":t===VEGETARIAN_TABLE?"table-veg":isReserveTable(t)?"table-reserve":"";}
+    function miniTableLabel(t){return `<span class="mini-number">${String(t).padStart(2,"0")}</span><span class="mini-special">${tableUnit(t)}</span>${isReserveTable(t)?`<span class="reserve-state-mini">${isReserveTableUnlocked(t)?'已開放':'未開放'}</span>`:''}`;}
+    function miniTableType(t){return isCommitteeTable(t)?"table-committee":t===VEGETARIAN_TABLE?"table-veg":isReserveTable(t)?`table-reserve${isReserveTableUnlocked(t)?'':' reserve-table-locked'}`:"";}
     function renderMiniTableCard(tableNum, draftSeats, reserveUnlocked) {
       const isVeg = tableNum === VEGETARIAN_TABLE;
       const isReserve = isReserveTable(tableNum);
@@ -5078,7 +5110,8 @@ function phaseOpen(config,key,now=Date.now()){
         let dotColor = "bg-[#6E8B74]";
         if (occLabel&&isVegSlot({table:tableNum,seat:s})) dotColor="veg-dot";
         else if (occLabel) dotColor = "bg-[#C86D65]";
-        else if (isReserveLocked||isCommitteeLocked) dotColor = "bg-[#BDB5AB]";
+        else if (isReserveLocked) dotColor = "reserve-locked-dot";
+        else if (isCommitteeLocked) dotColor = "bg-[#BDB5AB]";
         else if (isSelected) dotColor = "bg-[#E09F3E]";
 
         dotsHtml.push(`<span class="w-2 h-2 rounded-full ${dotColor} inline-block" title="${occLabel&&isVegSlot({table:tableNum,seat:s})?"素食":""}">${dotColor==="veg-dot"?"🌱":""}</span>`);
@@ -5142,7 +5175,7 @@ function phaseOpen(config,key,now=Date.now()){
         let clickAttr = `onclick="handleSeatClick(${tableNum}, ${s})"`;
 
         if (isReserveLocked && !occLabel) {
-          btnClass = "seat-locked";
+          btnClass = "seat-locked reserve-locked-dot";
           subText = "未開";
           clickAttr = `onclick="showToast('${reserveTableMessage(tableNum)}')"`;
           hoverAttr = `onmouseenter="showSeatTooltip(event, '預備桌（尚未開放）')" onmouseleave="hideSeatTooltip()"`;
@@ -5197,7 +5230,7 @@ function phaseOpen(config,key,now=Date.now()){
               ${badgeHtml}
             </div>
             <span class="text-sm font-semibold ${isReserveLocked ? "text-[#7A7269]" : freeCount > 0 ? "text-[#4E6B54]" : "text-[#B2564E]"}">
-              ${isReserveLocked ? reserveTableMessage(tableNum) : `尚餘 ${freeCount} 席`}
+              ${isReserveLocked ? reserveStatusText() : `尚餘 ${freeCount} 席`}
             </span>
           </div>
 
@@ -5215,7 +5248,7 @@ function phaseOpen(config,key,now=Date.now()){
           </div>
 
           <p class="text-center text-xs text-[#506D82] mt-2">
-            綠燈為可選空位；黃燈為您目前暫選（點擊可取消）；紅燈為其他人已預約（滑鼠移至紅燈可查看座位占用狀態）。
+            灰色為預備桌未開放座位；綠燈為可選空位；黃燈為您目前暫選（點擊可取消）；紅燈為其他人已預約（滑鼠移至紅燈可查看座位占用狀態）。
           </p>
         </div>
       `;
@@ -5998,6 +6031,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(el){const r=el.getBoundingClientRect(),g=grid.getBoundingClientRect();grid.scrollTop+=r.top-g.top-(grid.clientHeight-r.height)/2;}
     }
     function renderCheckinPage() {
+      refreshReserveStatus();
       const totalBookedSeats = Object.keys(publicSeatSlots).length;
       const litSeatsCount = Object.keys(checkedInSlots).filter(k => publicSeatSlots[k]).length;
       const staffCheckedCount = Object.keys(checkedInStaff).length;
@@ -6071,7 +6105,7 @@ function phaseOpen(config,key,now=Date.now()){
                 const isLit = Boolean(occ && checkedInSlots[k]);
                 if (occ) tableBooked++;
                 if (isLit) tableLit++;
-                const cls = isLit ? "dot-checked-in" : occ ? "seat-booked-coral" : "seat-empty-green";
+                const cls = isLit ? "dot-checked-in" : occ ? "seat-booked-coral" : !isReserveTableUnlocked(tNum) ? "reserve-locked-dot" : "seat-empty-green";
                 dots.push(`<span class="w-2 h-2 rounded-full ${cls} ${occ&&isVegSlot({table:tNum,seat:s})?"veg-check-dot":""} inline-block"${isLit?checkinFlashAttrs(k):""}>${occ&&isVegSlot({table:tNum,seat:s})?"🌱":""}</span>`);
               }
               const isSelected = checkinInspectedTable === tNum;
@@ -6117,9 +6151,10 @@ function phaseOpen(config,key,now=Date.now()){
         if (occ) bookedCount++;
         if (isLit) litCount++;
 
-        let cls = "seat-empty-green";
-        let sub = "空席";
-        let tip = `${formatTableName(tableNum)} ${displaySeatLabel(tableNum,s)} 號：空席`;
+        const reserveLocked = !isReserveTableUnlocked(tableNum);
+        let cls = reserveLocked ? "reserve-locked-dot" : "seat-empty-green";
+        let sub = reserveLocked ? "未開" : "空席";
+        let tip = `${formatTableName(tableNum)} ${displaySeatLabel(tableNum,s)} 號：${reserveLocked?'預備桌尚未開放':'空席'}`;
 
         if (isLit) {
           cls = "seat-checked-in";
@@ -6145,7 +6180,7 @@ function phaseOpen(config,key,now=Date.now()){
       box.innerHTML = `
         <div class="rounded-2xl bg-[#F3F9FE] border border-[#CADFEE] p-4">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="serif-title text-lg font-bold text-[#193D58]">${formatTableName(tableNum)}・報到亮燈狀態</h3>
+            <h3 class="serif-title text-lg font-bold text-[#193D58]">${formatTableName(tableNum)}・報到亮燈狀態${isReserveTable(tableNum)?`（${isReserveTableUnlocked(tableNum)?'已開放':'未開放'}）`:''}</h3>
             ${bookedCount ? `<span class="text-sm font-bold text-[#B87D2E]">已報到：${litCount} / ${bookedCount} 席</span>` : ""}
           </div>
           <div class="flex justify-center py-1">
@@ -6181,6 +6216,7 @@ function phaseOpen(config,key,now=Date.now()){
     }
 
     function renderLotteryPage() {
+      refreshReserveStatus();
 
       updateLotteryAccess();
       if (isLotterySpinning) return;
@@ -6232,13 +6268,13 @@ function phaseOpen(config,key,now=Date.now()){
         for (let s = 1; s <= SEATS_PER_TABLE; s++) {
           const k = `${tNum}-${s}`;
           const p = eligibleSeatMap.get(k);
-          let cls = publicSeatSlots[k] ? "seat-lottery-inactive" : "seat-lottery-empty";
+          let cls = publicSeatSlots[k] ? "seat-lottery-inactive" : !isReserveTableUnlocked(tNum) ? "reserve-locked-dot" : "seat-lottery-empty";
           if (currentWinnerKey === k) cls = "lottery-dot-winner";
           else if (currentSweepKey === k) cls = "lottery-dot-sweep";
           else if (wonSeatSet.has(k)) cls = "bg-[#C86D65]";
           else if (p) cls = "lottery-dot-eligible";
 
-          const tip = publicSeatSlots[k] ? `${formatTableName(tNum)} ${displaySeatLabel(tNum,s)}號：${occupiedLabel1112(k)}${p?"（已報到具抽獎資格）":""}` : `${formatTableName(tNum)} ${displaySeatLabel(tNum,s)}號：空席`;
+          const tip = publicSeatSlots[k] ? `${formatTableName(tNum)} ${displaySeatLabel(tNum,s)}號：${occupiedLabel1112(k)}${p?"（已報到具抽獎資格）":""}` : `${formatTableName(tNum)} ${displaySeatLabel(tNum,s)}號：${isReserveTableUnlocked(tNum)?'空席':'預備桌尚未開放'}`;
           dots.push(`
             <span id="lot-seat-${k}" onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
               class="lot-seat-dot ${cls}">${displaySeatNo(tNum,s)}</span>
