@@ -2797,7 +2797,32 @@ body .reserve-table-locked .mini-special{color:#344558!important;}
 body .reserve-table-locked .round-table-lazy-susan{background:#EEF1F4!important;}
 .reserve-progress{font-weight:700;color:#35546D;font-size:12px;}
 </style>
-<style id="prize-order-149">#page-lottery #stagePrizeName{font-size:clamp(22px,3vw,46px)!important;overflow-wrap:anywhere;min-width:0;}#winnerCelebrationModal #winModalPrizeName{font-size:clamp(22px,3.5vw,48px)!important;overflow-wrap:anywhere;}#lotteryPrizeSelect{max-width:100%;}</style>
+<style id="prize-order-149">
+/* Award titles: size is relative to the actual stage content width, not viewport. */
+#page-lottery #stagePrizeName, #winnerCelebrationModal #winModalPrizeName {
+  container-type:inline-size; box-sizing:border-box; position:relative; display:block!important;
+  width:100%; max-width:100%!important; min-width:0; text-align:center;
+  overflow-wrap:normal!important; word-break:normal; font-size:inherit!important;
+  letter-spacing:0!important; line-height:1.16!important;
+}
+#page-lottery #stagePrizeName { margin:8px auto 0!important; padding:0 clamp(22px,2.3vw,38px)!important; }
+#page-lottery #stagePrizeName:before,#page-lottery #stagePrizeName:after {
+  position:absolute; top:50%; width:clamp(14px,2vw,24px)!important; height:clamp(23px,3.4vw,40px)!important; transform:translateY(-50%); opacity:.85;
+}
+#page-lottery #stagePrizeName:before{left:0} #page-lottery #stagePrizeName:after{right:0;transform:translateY(-50%) scaleX(-1)}
+#winnerCelebrationModal #winModalPrizeName { margin:0 auto!important; padding:0 2px!important; }
+#page-lottery #stagePrizeName .prize-main-line, #winnerCelebrationModal #winModalPrizeName .prize-main-line {
+ display:block; font-size:min(44px,var(--award-fit,12cqw))!important; font-weight:900!important; line-height:1.19!important; letter-spacing:.025em!important; white-space:nowrap;
+}
+#page-lottery #stagePrizeName .prize-sub-line, #winnerCelebrationModal #winModalPrizeName .prize-sub-line {
+ display:block; margin-top:.24em; font-size:min(29px,var(--donor-fit,9cqw))!important; font-weight:700!important; line-height:1.25!important; letter-spacing:.055em!important; white-space:nowrap;
+}
+#winnerCelebrationModal #winModalPrizeName .prize-main-line {font-size:min(43px,var(--award-fit,12cqw))!important;}
+#winnerCelebrationModal #winModalPrizeName .prize-sub-line {font-size:min(30px,var(--donor-fit,9cqw))!important;}
+#page-lottery #stagePrizeName .prize-extra-line, #winnerCelebrationModal #winModalPrizeName .prize-extra-line {margin-top:.08em;}
+#lotteryPrizeSelect{max-width:100%;}
+#stageSelectorRow .prize-order-note{display:block;font-size:11px;font-weight:500;line-height:1.4;color:#46677c;margin-top:4px;}
+</style>
 </head>
 <body data-page="register" class="min-h-screen flex flex-col">
 
@@ -3240,12 +3265,13 @@ body .reserve-table-locked .round-table-lazy-susan{background:#EEF1F4!important;
       <div id="stageSelectorRow">
         <label for="lotteryPrizeSelect" data-lottery-admin131 hidden>本輪抽獎獎項
           <select id="lotteryPrizeSelect" onchange="handlePrizePresetChange()"></select>
+          <span class="prize-order-note">依原訂順序排列，可自由選擇尚未抽出的獎項。</span>
         </label>
         <button type="button" id="stageFullscreenBtn" onclick="toggleStageFullscreen()">⛶ 全螢幕投影</button>
       </div>
       <section id="drawStage" aria-label="貴賓抽獎舞台">
         <div style="font-size:15px;letter-spacing:.22em;font-weight:800;color:#f5cb85">長庚科技大學 116 年旺年會 · 貴賓抽獎舞台</div>
-        <div id="stagePrizeName" class="serif-title">護理學院院長獎－周繡玲院長</div>
+        <div id="stagePrizeName" class="serif-title" style="--award-fit:12.8503cqw;--donor-fit:11cqw" aria-label="護理學院院長獎－周繡玲院長"><span class="prize-main-line">護理學院院長獎</span><span class="prize-sub-line">周繡玲院長</span></div>
         <div class="award-ribbon" aria-hidden="true"></div>
         <div id="stagePrizeAmount"></div>
         <p id="jackpotQuotaStatus" role="status"></p>
@@ -3809,22 +3835,168 @@ function phaseOpen(config,key,now=Date.now()){
     function usedCount(key,wins) {return wins.filter(w=>recordKey(w)===key).length;}
     const PRESET_PRIZES = [["護理學院院長獎－周繡玲院長", 1, null], ["護理系主任獎－黃湘萍主任", 1, null], ["護理系副主任獎－張怡雅副主任", 1, null], ["護理系副主任獎－吳美玲副主任", 1, null], ["護理系副主任獎－陳妙絹副主任", 1, null], ["護理系副主任獎－陳淑卿副主任", 1, null], ["健康暨高齡照顧研發中心主任獎－趙莉芬主任", 1, null], ["教資中心主任獎－余怡珍主任", 1, null], ["通識中心主任獎－林志鴻主任", 1, null], ["體育室主任獎－高幸利主任", 1, null], ["人事主任獎－周鴻奇主任", 1, null], ["會計主任獎－江幸瑾主任", 1, null], ["總務長獎－孫三能總務長", 1, null], ["研發長獎－林鴻銘研發長", 1, null], ["國際長獎－張曉雲國際長", 1, null], ["圖資處長獎－許青雲處長", 1, null], ["進推處長獎－劉倩君處長", 1, null], ["永續長獎－林嘉玲處長", 1, null], ["民生學院院長獎－謝喜龍院長", 1, null], ["高照系主任獎－張淑紅系主任", 1, null], ["幼保系主任獎－常雅珍系主任", 1, null], ["妝品系主任獎－林傳福系主任", 1, null], ["保營系主任獎－吳淑如系主任", 1, null], ["主任秘書獎－楊文進主秘", 1, null], ["教務長獎－簡淑慧教務長", 1, null], ["副教務長獎－黃俊薰副教務長", 1, null], ["學務長獎－劉杏元學務長", 1, null], ["副學務長獎－李育齊副學務長", 1, null], ["副校長獎－黃聰龍副校長", 1, null], ["校長獎－范君瑜校長", 1, null]];
     function legacyWins149(wins){return wins.filter(w=>!PRESET_PRIZES.some(p=>p[0]===w.prize));}
-    function nextPrize149(wins){return activePrizes().find(p=>remainingPrize(p,wins)>0);}
     function formatPrizeAmount(amount){return amount==null?"":"NT$ "+amount.toLocaleString("zh-TW");}
     // 固定清單：忽略歷史版本自訂獎項及名額，只讀取既有得獎紀錄。
     function normalizePrizes(_prizes,_wins) {return PRESET_PRIZES.map(([name,quota,amount])=>({id:prizeKey(name),name,quota,amount}));}
     function activePrizes(){return normalizePrizes(livePrizes,luckyDrawWinners);}
     function selectedPrize(){return activePrizes().find(p=>p.id===document.getElementById("lotteryPrizeSelect").value);}
+    // Presentation only: full prize names and Firestore identifiers remain unchanged.
+    const AWARD_TITLE_LAYOUTS = {
+  "護理學院院長獎－周繡玲院長": [
+    "護理學院院長獎",
+    "周繡玲院長"
+  ],
+  "護理系主任獎－黃湘萍主任": [
+    "護理系主任獎",
+    "黃湘萍主任"
+  ],
+  "護理系副主任獎－張怡雅副主任": [
+    "護理系副主任獎",
+    "張怡雅副主任"
+  ],
+  "護理系副主任獎－吳美玲副主任": [
+    "護理系副主任獎",
+    "吳美玲副主任"
+  ],
+  "護理系副主任獎－陳妙絹副主任": [
+    "護理系副主任獎",
+    "陳妙絹副主任"
+  ],
+  "護理系副主任獎－陳淑卿副主任": [
+    "護理系副主任獎",
+    "陳淑卿副主任"
+  ],
+  "健康暨高齡照顧研發中心主任獎－趙莉芬主任": [
+    "健康暨高齡照顧",
+    "研發中心主任獎",
+    "趙莉芬主任"
+  ],
+  "教資中心主任獎－余怡珍主任": [
+    "教資中心主任獎",
+    "余怡珍主任"
+  ],
+  "通識中心主任獎－林志鴻主任": [
+    "通識中心主任獎",
+    "林志鴻主任"
+  ],
+  "體育室主任獎－高幸利主任": [
+    "體育室主任獎",
+    "高幸利主任"
+  ],
+  "人事主任獎－周鴻奇主任": [
+    "人事主任獎",
+    "周鴻奇主任"
+  ],
+  "會計主任獎－江幸瑾主任": [
+    "會計主任獎",
+    "江幸瑾主任"
+  ],
+  "總務長獎－孫三能總務長": [
+    "總務長獎",
+    "孫三能總務長"
+  ],
+  "研發長獎－林鴻銘研發長": [
+    "研發長獎",
+    "林鴻銘研發長"
+  ],
+  "國際長獎－張曉雲國際長": [
+    "國際長獎",
+    "張曉雲國際長"
+  ],
+  "圖資處長獎－許青雲處長": [
+    "圖資處長獎",
+    "許青雲處長"
+  ],
+  "進推處長獎－劉倩君處長": [
+    "進推處長獎",
+    "劉倩君處長"
+  ],
+  "永續長獎－林嘉玲處長": [
+    "永續長獎",
+    "林嘉玲處長"
+  ],
+  "民生學院院長獎－謝喜龍院長": [
+    "民生學院院長獎",
+    "謝喜龍院長"
+  ],
+  "高照系主任獎－張淑紅系主任": [
+    "高照系主任獎",
+    "張淑紅系主任"
+  ],
+  "幼保系主任獎－常雅珍系主任": [
+    "幼保系主任獎",
+    "常雅珍系主任"
+  ],
+  "妝品系主任獎－林傳福系主任": [
+    "妝品系主任獎",
+    "林傳福系主任"
+  ],
+  "保營系主任獎－吳淑如系主任": [
+    "保營系主任獎",
+    "吳淑如系主任"
+  ],
+  "主任秘書獎－楊文進主秘": [
+    "主任秘書獎",
+    "楊文進主秘"
+  ],
+  "教務長獎－簡淑慧教務長": [
+    "教務長獎",
+    "簡淑慧教務長"
+  ],
+  "副教務長獎－黃俊薰副教務長": [
+    "副教務長獎",
+    "黃俊薰副教務長"
+  ],
+  "學務長獎－劉杏元學務長": [
+    "學務長獎",
+    "劉杏元學務長"
+  ],
+  "副學務長獎－李育齊副學務長": [
+    "副學務長獎",
+    "李育齊副學務長"
+  ],
+  "副校長獎－黃聰龍副校長": [
+    "副校長獎",
+    "黃聰龍副校長"
+  ],
+  "校長獎－范君瑜校長": [
+    "校長獎",
+    "范君瑜校長"
+  ]
+};
+    function applyPrizeTitleLayout149(elementId,name){
+      const el=document.getElementById(elementId); if(!el)return;
+      const raw=String(name||'').trim(), mapped=AWARD_TITLE_LAYOUTS[raw];
+      const parts=mapped||raw.split('－');
+      const hasDonor=parts.length>1, mains=hasDonor?parts.slice(0,-1):parts;
+      const donor=hasDonor?parts[parts.length-1]:'';
+      const maxLen=Math.max(1,...mains.map(x=>Array.from(x).length));
+      // Leave a small margin for glyph spacing and browser font fallback.
+      el.style.setProperty('--award-fit',`${(94/(maxLen*1.045)).toFixed(4)}cqw`);
+      el.style.setProperty('--donor-fit',`${Math.min(11,93/(Math.max(1,Array.from(donor).length)*1.075)).toFixed(4)}cqw`);
+      const nodes=mains.map((text,i)=>{const span=document.createElement('span');span.className='prize-main-line'+(i?' prize-extra-line':'');span.textContent=text;return span;});
+      if(donor){const span=document.createElement('span');span.className='prize-sub-line';span.textContent=donor;nodes.push(span);}
+      el.replaceChildren(...nodes);el.setAttribute('aria-label',raw);el.dataset.fullText=raw;
+    }
+    // Keep the operator's selection through syncs. After a completed award,
+    // suggest the next available item in list order, wrapping to skipped awards.
+    function chooseAvailablePrize149(prizes,wins,previousId,spinning=false){
+      const previous=prizes.find(p=>p.id===previousId);
+      if(previous&&(spinning||remainingPrize(previous,wins)>0))return previous;
+      const idx=prizes.findIndex(p=>p.id===previousId);
+      const ordered=idx<0?prizes:[...prizes.slice(idx+1),...prizes.slice(0,idx+1)];
+      return ordered.find(p=>remainingPrize(p,wins)>0);
+    }
     function remainingPrize(p,wins){return Math.max(0,p.quota-wins.filter(w=>w.prize===p.name).length);}
     // V11.31: only a verified non-anonymous admin session may operate the draw.
     function lotteryAdminSession131(){const u=auth?.currentUser;return Boolean(isAdminAuthenticated&&u&&!u.isAnonymous&&u.uid===handledAuthUid52);}
     function refreshPrizeQuota(){
       const select=document.getElementById("lotteryPrizeSelect"), prizes=activePrizes();
-      const wins=luckyDrawWinners, available=nextPrize149(wins), legacy=legacyWins149(wins);
-      select.replaceChildren(...prizes.map((p,i)=>{const opt=document.createElement("option");opt.value=p.id;const left=remainingPrize(p,wins);opt.textContent=`${String(i+1).padStart(2,'0')}. ${p.name}（${left===0?"已抽完":`剩 ${left} / ${p.quota} 名`}）`;opt.disabled=left===0||p.id!==available?.id;return opt;}));
+      const wins=luckyDrawWinners, available=chooseAvailablePrize149(prizes,wins,select.value,isLotterySpinning), legacy=legacyWins149(wins);
+      select.replaceChildren(...prizes.map((p,i)=>{const opt=document.createElement("option");opt.value=p.id;const left=remainingPrize(p,wins);opt.textContent=`${String(i+1).padStart(2,'0')}. ${p.name}（${left===0?"已抽完":`剩 ${left} / ${p.quota} 名`}）`;opt.disabled=left===0;return opt;}));
       select.value=available?.id||"";
       const p=available, left=p?remainingPrize(p,wins):0;
-      document.getElementById("stagePrizeName").textContent=p?.name||"所有獎項已抽完";document.getElementById("drawStage").classList.toggle("president-stage",p?.id==="jackpot");
+      applyPrizeTitleLayout149("stagePrizeName", p?.name||"所有獎項已抽完");document.getElementById("drawStage").classList.toggle("president-stage",p?.id==="jackpot");
       document.getElementById("stagePrizeAmount").textContent=p?.amount==null?"":"獎金 "+formatPrizeAmount(p.amount);
       document.getElementById("jackpotQuotaStatus").textContent=p?`第 ${prizes.findIndex(x=>x.id===p.id)+1} / ${prizes.length} 個獎項　｜　剩餘 ${left} 名`:"30 個獎項皆已抽完";
       const btn=document.getElementById("btnStartLottery"), cue=document.getElementById("stageCue");
@@ -3833,7 +4005,7 @@ function phaseOpen(config,key,now=Date.now()){
       btn.dataset.state=state;btn.disabled=state!=="ready";btn.hidden=!lotteryAdminSession131();
       const viewer=document.getElementById('lotteryViewerStatus131');viewer.hidden=lotteryAdminSession131();
       if(!lotteryAdminSession131()){
-        document.getElementById('stagePrizeName').textContent='幸運抽獎';document.getElementById('stagePrizeAmount').textContent='';document.getElementById('jackpotQuotaStatus').textContent='';document.getElementById('drawStage').classList.remove('president-stage');
+        applyPrizeTitleLayout149('stagePrizeName','幸運抽獎');document.getElementById('stagePrizeAmount').textContent='';document.getElementById('jackpotQuotaStatus').textContent='';document.getElementById('drawStage').classList.remove('president-stage');
         viewer.textContent=!configReady||!isCloudConnected?'等待雲端同步':phaseAllowed('lottery')?'等待長官抽獎':'抽獎尚未開放';
         cue.classList.remove('countdown');cue.textContent='得獎名單將於抽獎完成後更新。';return;
       }
@@ -4200,7 +4372,7 @@ function phaseOpen(config,key,now=Date.now()){
       }
       if(action==='waitlist'){require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');await setDoc(baseRef('waitlist_entries',d.fAccount),{...d,email:d.email.toLowerCase(),ownerUid:uid,createdAt:Date.now()});return {ok:true};}
       if(action==='checkin')return selfCheckin118(d);
-      if(action==='draw'){adminOnly();require52(lotteryAdminSession131()&&await adminRole52(user)&&auth.currentUser?.uid===uid&&lotteryAdminSession131(),'管理員授權已失效，請重新登入');require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!legacyWins149(prev).length,'請先核對舊版中獎紀錄');require52(nextPrize149(prev)?.name===d.prize,'抽獎順序已更新，請重新確認本輪獎項');require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const lock=readData(await t.get(fRef52(winner.fAccount)));require52(lock,'得獎者報名鎖定資料不存在，未寫入抽獎結果');const registration=readData(await t.get(regRef52(lockRegId52(lock))));require52(registration&&registration.fAccount===winner.fAccount&&registration.name===winner.name&&seatKey52(registration.mainSeat)===seatKey52(winner)&&validWinnerRegId(registration.regId),'得獎者報名編號或座位資料不一致，未寫入抽獎結果');const win={regId:registration.regId,id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
+      if(action==='draw'){adminOnly();require52(lotteryAdminSession131()&&await adminRole52(user)&&auth.currentUser?.uid===uid&&lotteryAdminSession131(),'管理員授權已失效，請重新登入');require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!legacyWins149(prev).length,'請先核對舊版中獎紀錄');require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const lock=readData(await t.get(fRef52(winner.fAccount)));require52(lock,'得獎者報名鎖定資料不存在，未寫入抽獎結果');const registration=readData(await t.get(regRef52(lockRegId52(lock))));require52(registration&&registration.fAccount===winner.fAccount&&registration.name===winner.name&&seatKey52(registration.mainSeat)===seatKey52(winner)&&validWinnerRegId(registration.regId),'得獎者報名編號或座位資料不一致，未寫入抽獎結果');const win={regId:registration.regId,id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
       if(action==='revokeWinner'){
         adminOnly();await getDocFromServer(baseRef('system_state','rules_v1129'));require52(typeof d.prize==='string'&&d.prize.length>0&&!d.prize.includes('/'),'獎項不符');
         const prizeRef=baseRef('prize_results',d.prize);
@@ -6447,7 +6619,7 @@ function phaseOpen(config,key,now=Date.now()){
       tickerEl.firstElementChild.textContent = `🎉 恭喜 ${winner.name}（${winnerFLabel(winner)}｜${formatTableName(winner.table)} ${displaySeatOf(winner)} 號席）獲得【${prizeName}】！`;
 
       // 彈出恭賀視窗
-      document.getElementById("winModalPrizeName").textContent = prizeName;
+      applyPrizeTitleLayout149("winModalPrizeName", prizeName);
       document.getElementById("winModalPrizeAmount").textContent = prize.amount==null?"":"獎金 "+formatPrizeAmount(prize.amount);
       document.getElementById("winModalPersonName").textContent = winner.name;
       document.getElementById("winModalSeatInfo").textContent = `${formatTableName(winner.table)}・${displaySeatOf(winner)} 號席`;
