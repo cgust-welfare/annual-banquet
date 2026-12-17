@@ -4404,7 +4404,7 @@ function phaseOpen(config,key,now=Date.now()){
           const selected=r.seatKeys.filter(k=>d.target==='ALL'||d.target===k);
           for(const k of selected)require52(['已預訂','已預訂・素食'].includes(p.slots[k]),'報名紀錄存在，但座位圖沒有相應的預訂座位，請管理員核對');
           const changed=selected.filter(k=>lit[k]!==true);
-          if(!changed.length){if(selected.includes(main))require52(!!staff[main],'座位已亮燈，但公開報到名單缺少本人紀錄，請管理員核對');return {...r,_docId:regDocId};}
+          if(!changed.length){if(selected.includes(main))require52(!!staff[main],'座位已亮燈，但公開報到名單缺少本人紀錄，請管理員核對');return {...r,_docId:regDocId,_ciNewKeys156:[]};}
           const batch=writeBatch(db);
           const fields=[new FieldPath('checkinMutation'),{id:regDocId,nonce:opaqueId52()}];
           for(const k of changed)fields.push(new FieldPath('checkedInSlots',k),true);
@@ -4416,7 +4416,7 @@ function phaseOpen(config,key,now=Date.now()){
           }
           batch.update(pubRef52(),...fields);
           stage='提交原子批次報到（座位亮燈／本人抽獎資格）';
-          try{await batch.commit();return {...r,_docId:regDocId};}
+          try{await batch.commit();return {...r,_docId:regDocId,_ciNewKeys156:changed};}
           catch(e){
             // Retry only if another device actually changed one of our selected seats.
             if(attempt===0&&e.code==='permission-denied'){
@@ -4581,7 +4581,7 @@ function phaseOpen(config,key,now=Date.now()){
       isRegistrationOpen=phaseAllowed('registration');
       const canCheck=phaseAllowed('checkin');
       document.getElementById('checkinFAccountInput').disabled=!canCheck;
-      document.getElementById('btnLookupCheckin').disabled=!canCheck||checkinLookupBusy;
+      document.getElementById('btnLookupCheckin').disabled=!canCheck||checkinLookupBusy||checkinSubmitting118;
       if(!canCheck){checkinRecord118=null;ciSetStep155(1);document.getElementById('checkinResultCard').textContent=!configReady||!isCloudConnected?'正在同步雲端報到設定，請稍候。':'報到尚未開放或已關閉。';}
       else if(!checkinLookupBusy&&!checkinSubmitting118&&!checkinRecord118&&/尚未開放|同步雲端報到/.test(document.getElementById('checkinResultCard').textContent))document.getElementById('checkinResultCard').textContent='請輸入 F 帳號，確認本人及已抵達的陪同者。';
       document.getElementById('btnOpenWaitlist').disabled=!isRegistrationOpen;
@@ -6171,7 +6171,15 @@ function phaseOpen(config,key,now=Date.now()){
           `;
           return;
         }
-        if(phaseAllowed("checkin")){checkinRecord118=reg;document.getElementById("checkinFAccountInput").value="";renderCheckinActionCard(reg);focusCheckinSeat(reg.mainSeat);}
+        // Re-read the server state even when this is a different browser/device.
+        const status=readData(await getDocFromServer(pubRef52()));
+        require52(status,'無法取得最新報到狀態，請再試一次');
+        if(phaseAllowed("checkin")){
+          publicData=status;syncViews52();
+          checkinRecord118={...reg,_ciNewKeys156:[]};document.getElementById("checkinFAccountInput").value="";
+          renderCheckinActionCard(checkinRecord118);focusCheckinSeat(reg.mainSeat);
+          if(status.checkedInSlots?.[seatKey52(reg.mainSeat)]===true)showToast('您已完成本人報到，無須重複報到。');
+        }
       } catch (e) {
         console.error("Check-in lookup error:", e);
         cardEl.textContent="未取得報名紀錄，請確認資料後重新查詢。";
@@ -6186,11 +6194,14 @@ function phaseOpen(config,key,now=Date.now()){
     function renderCheckinActionCard(reg) {
       const cardEl = document.getElementById("checkinResultCard");
       const mainKey = `${reg.mainSeat.table}-${reg.mainSeat.seat}`;
-      const isMainLit = Boolean(checkedInSlots[mainKey] || checkedInStaff[reg.fAccount]);
+      const isMainLit = checkedInSlots[mainKey]===true;
+      const newlyLit = new Set(reg._ciNewKeys156||[]);
+      // A successful transaction is distinct from an already-lit seat.
+      const mainNew = isMainLit && newlyLit.has(mainKey);
 
       const seatedGuests = (reg.guests || []).filter(g => g.needsSeat && g.seatInfo);
-      const allLit = isMainLit && seatedGuests.every(g => Boolean(checkedInSlots[`${g.seatInfo.table}-${g.seatInfo.seat}`]));
-      ciSetStep155(isMainLit?3:2);
+      const allLit = isMainLit && seatedGuests.every(g => checkedInSlots[`${g.seatInfo.table}-${g.seatInfo.seat}`]===true);
+      ciSetStep155(allLit?3:2);
 
       const checkinAliases=reg._ciProjection155?Object.fromEntries(reg.seatKeys.filter(k=>k!==mainKey).map((k,i)=>[k,`陪同者 ${i+1}`])):registrationAliases1112(reg);
       const guestRowsHtml = (reg.guests || []).map((g,i) => {
@@ -6203,7 +6214,7 @@ function phaseOpen(config,key,now=Date.now()){
           `;
         }
         const gKey = `${g.seatInfo.table}-${g.seatInfo.seat}`;
-        const isGLit = Boolean(checkedInSlots[gKey]);
+        const isGLit = checkedInSlots[gKey]===true;
         return `
           <div class="flex items-center justify-between py-2 px-3 rounded-lg ${isGLit ? "bg-[#FFF7E6] border-[#E6C794]" : "bg-[#FFFFFF] border-[#DCEAF4]"} border text-xs gap-2">
             <div>
@@ -6211,7 +6222,7 @@ function phaseOpen(config,key,now=Date.now()){
               <span class="text-[#46677C] ml-1">${formatTableName(g.seatInfo.table)} ${displaySeatOf(g.seatInfo)} 號${dietTag(g.seatInfo)}</span>
             </div>
             ${isGLit
-              ? `<span class="px-2.5 py-1 rounded-lg bg-[#F59E0B] text-[#FFFFFF] font-bold">✨ 已亮燈</span>`
+              ? `<span class="px-2.5 py-1 rounded-lg bg-[#F59E0B] text-[#FFFFFF] font-bold">✓ 已報到</span>`
               : `<button type="button" onclick="confirmCurrentCheckin( '${gKey}')" class="px-2.5 py-1 rounded-lg bg-[#6E8B74] hover:bg-[#5A7560] text-[#FFFFFF] font-bold cursor-pointer">確認報到</button>`
             }
           </div>
@@ -6225,7 +6236,7 @@ function phaseOpen(config,key,now=Date.now()){
               <div class="text-base font-bold text-[#193D58]">${escapeHtml(reg._ciProjection155?reg.name:maskMiddleName(reg.name))}</div>
             </div>
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${allLit ? "bg-[#E9F0EA] text-[#4E6B54]" : "bg-[#FFF3DF] text-[#8A5A19]"}">
-              ${allLit ? "全組已報到亮燈" : "待完成簽到"}
+              ${allLit ? "全組已報到" : isMainLit ? "本人已報到・陪同者可補報到" : "待完成簽到"}
             </span>
           </div>
 
@@ -6237,7 +6248,7 @@ function phaseOpen(config,key,now=Date.now()){
                 <div class="text-xs text-[#46677C]">${formatTableName(reg.mainSeat.table)} ${displaySeatOf(reg.mainSeat)} 號席${dietTag(reg.mainSeat)}</div>
               </div>
               ${isMainLit
-                ? `<span class="px-3 py-1 rounded-lg bg-[#F59E0B] text-[#FFFFFF] text-xs font-bold shrink-0">✨ 已報到亮燈</span>`
+                ? `<span class="px-3 py-1 rounded-lg bg-[#F59E0B] text-[#FFFFFF] text-xs font-bold shrink-0">✓ 已報到</span>`
                 : `<button type="button" onclick="confirmCurrentCheckin( '${mainKey}')" class="px-3 py-1.5 rounded-lg bg-[#397DA8] hover:bg-[#27658E] text-[#FFFFFF] text-xs font-bold cursor-pointer shrink-0">確認本人報到</button>`
               }
             </div>
@@ -6245,11 +6256,11 @@ function phaseOpen(config,key,now=Date.now()){
             ${guestRowsHtml}
           </div>
 
-          ${isMainLit?`<div class="checkin-success155">✓ 本人報到成功｜已取得抽獎資格</div>`:""}
+          ${isMainLit?`<div class="checkin-success155" role="status">${mainNew?'✓ 本人報到成功｜已取得抽獎資格':'✓ 您已完成本人報到，無須重複報到。'}${!allLit?'<div class="text-xs mt-1">尚未報到的陪同者抵達後，可個別補辦報到。</div>':''}</div>`:""}
           ${!allLit && seatedGuests.length ? `
             <button type="button" onclick="confirmCurrentCheckin( 'ALL')"
               class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#D99B38] to-[#397DA8] hover:opacity-95 text-[#FFFFFF] text-sm font-bold shadow-sm cursor-pointer">
-              ✨ 確認全組報到（全員已抵達）
+              ${isMainLit?"確認其餘陪同者報到（均已抵達）":"✨ 確認全組報到（全員已抵達）"}
             </button>
           ` : allLit ? `
             <div class="text-center text-xs font-bold text-[#4E6B54] bg-[#E9F0EA] py-2 rounded-lg">
@@ -6262,27 +6273,28 @@ function phaseOpen(config,key,now=Date.now()){
 
     window.confirmCurrentCheckin = function(target){
       if(!checkinRecord118)return showToast('請先查詢報到資料。');
-      if(target==='ALL'&&checkinRecord118.seatKeys.length>1&&!confirm('請確認本人及所有陪同者均已抵達會場，是否完成全組報到？'))return;
+      if(target==='ALL'&&checkinRecord118.seatKeys.length>1&&!confirm('請確認尚未報到的成員均已抵達會場，是否完成其報到？'))return;
       return confirmCheckInMembers(checkinRecord118.fAccount,target);
     };
     window.confirmCheckInMembers = async function(fAccount, targetKeyOrAll) {
       if(checkinSubmitting118)return;
       if(!phaseAllowed("checkin"))return showToast("報到尚未開放或已關閉。");
       const fAccUpper = fAccount.toUpperCase();
-      checkinSubmitting118=true;ciNotice1111('');
+      checkinSubmitting118=true;ciNotice1111('');document.getElementById('btnLookupCheckin').disabled=true;for(const b of document.querySelectorAll('#checkinResultCard button'))b.disabled=true;
       try {
         const reg=await callBackend("checkin",{fAccount:fAccUpper,target:targetKeyOrAll});
         try{const snap=await getDocFromServer(pubRef52());if(snap.exists()){publicData=snap.data();syncViews52();}}catch(e){console.warn('報到已提交，等待即時同步',e);}
         const focusSeat=targetKeyOrAll==='ALL'?reg.mainSeat:[reg.mainSeat,...(reg.guests||[]).map(g=>g.seatInfo).filter(Boolean)].find(st=>seatKey52(st)===targetKeyOrAll)||reg.mainSeat;
         focusCheckinSeat(focusSeat);
-        showToast(targetKeyOrAll==='ALL'||targetKeyOrAll===seatKey52(reg.mainSeat)?"本人報到成功！已取得抽獎資格。":"陪同者報到成功！");
+        const added=reg._ciNewKeys156||[];
+        showToast(!added.length?'您所選的人員已完成報到，無須重複報到。':added.includes(seatKey52(reg.mainSeat))?'本人報到成功！已取得抽獎資格。':`陪同者報到成功！（本次新增 ${added.length} 席）`);
         if(phaseAllowed("checkin")){checkinRecord118=reg;renderCheckinActionCard(reg);}
       } catch (e) {
         console.error("Confirm check-in error:", e);
         const stage=e.checkinStage||'報到交易';const code=e.code||'local-error';
         ciNotice1111('報到未完成\n失敗階段：'+stage+'\n錯誤代碼：'+code+'\n目前場次：'+appId+'\n登入方式：'+(isAdminAuthenticated?'管理員':'一般報到')+'\n'+(code==='permission-denied'?(stage.includes('規則版本')?'雲端規則尚未通過查驗；請確認 Rules 已發布至正確專案。':'雲端規則已通過查驗（若失敗階段在規則查驗之後）；請管理員核對該場次的公開亮燈及私有名單狀態，不要重新報名。'):'原因：'+(e.message||'請管理員核對資料。')));
         showToast('報到未完成，請查看報到區下方的詳細訊息。');
-      }finally{checkinSubmitting118=false;}
+      }finally{checkinSubmitting118=false;document.getElementById('btnLookupCheckin').disabled=!phaseAllowed('checkin')||checkinLookupBusy;if(phaseAllowed('checkin')&&checkinRecord118)renderCheckinActionCard(checkinRecord118);}
     };
 
     function checkinPublicName(item){
